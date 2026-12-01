@@ -428,13 +428,13 @@ fn row_name(r: &Results, show_language: bool) -> String {
 }
 
 /// One row per version, with the pass rate of each of the Standard,
-/// Optional and Compound tiers and the generation date. A tier with no
-/// groups leaves its cell blank; a row with none in any of the three is
-/// left out. Empty if nothing qualifies.
+/// Optional, Compound and SchemaStore tiers and the generation date. A tier
+/// with no groups leaves its cell blank; a row with none in any of the four
+/// is left out. Empty if nothing qualifies.
 fn scoreboard_headline(all: &[&Results], show_language: bool) -> String {
     let mut rows = String::new();
     for r in all {
-        let cells: Vec<String> = [Tier::Standard, Tier::Optional, Tier::Compound]
+        let cells: Vec<String> = [Tier::Standard, Tier::Optional, Tier::Compound, Tier::SchemaStore]
             .into_iter()
             .map(|tier| {
                 let groups = groups_in(r, tier);
@@ -458,7 +458,7 @@ fn scoreboard_headline(all: &[&Results], show_language: bool) -> String {
     if rows.is_empty() {
         return rows;
     }
-    format!("| | Standard | Optional | Compound | Generated |\n|---|:---:|:---:|:---:|---|\n{rows}")
+    format!("| | Standard | Optional | Compound | SchemaStore | Generated |\n|---|:---:|:---:|:---:|:---:|---|\n{rows}")
 }
 
 /// One row per version with Upcoming groups: the pass rate and one glyph
@@ -508,43 +508,6 @@ fn scoreboard_upcoming(sections: &[(Vec<&Results>, bool)]) -> String {
     format!("| | Pass | Per group |\n|---|:---:|---|\n{rows}")
 }
 
-/// Groups that reached the run step: the tool produced code and it
-/// compiled (for a validator, it accepted the schema).
-fn reached_run(groups: &[&GroupResult]) -> usize {
-    groups
-        .iter()
-        .filter(|g| !matches!(g.bucket, Bucket::GenerationPanic | Bucket::GenerationError | Bucket::CompileFail))
-        .count()
-}
-
-/// One row per version with SchemaStore groups: the group count, the pass
-/// rate, the share of groups that reached the run step, and the per-case
-/// match rate over every case. Empty if no row has any.
-fn scoreboard_schemastore(sections: &[(Vec<&Results>, bool)]) -> String {
-    let mut rows = String::new();
-    for (all, show_language) in sections {
-        for r in all {
-            let groups = groups_in(r, Tier::SchemaStore);
-            if groups.is_empty() {
-                continue;
-            }
-            let (matched, _, total) = case_stats(&groups);
-            rows.push_str(&format!(
-                "| {} | {} | {} | {} | {} |\n",
-                row_name(r, *show_language),
-                groups.len(),
-                pass_rate(count(&groups, Bucket::Pass), groups.len()),
-                pass_rate(reached_run(&groups), groups.len()),
-                pass_rate(matched, total)
-            ));
-        }
-    }
-    if rows.is_empty() {
-        return rows;
-    }
-    format!("| | Schemas | Pass | Compiled | Case match |\n|---|---:|:---:|:---:|:---:|\n{rows}")
-}
-
 /// Scoreboard order: by tool, newest version first (`row_order`). Rows whose
 /// versions tie differ only past the version, which for a git pin is the
 /// build metadata (`0.0.6+<sha>`) semver says not to order by; the one first
@@ -582,10 +545,9 @@ fn superseded<'a>(rows: &[&'a Results]) -> Vec<(&'a Results, &'a Results)> {
 ///
 /// A "Rust" and an "Other languages" section each have one table, a row per
 /// generator version linking to its page under `results/<version>/`, with
-/// the pass rate of the Standard, Optional and Compound tiers. An
-/// "Upcoming" section has one table over the rows of both, with the
-/// Upcoming pass rate and per-group glyphs, and a "SchemaStore" section
-/// likewise, with its rates. Then "The tools" and "Notes".
+/// the pass rate of the Standard, Optional, Compound and SchemaStore tiers.
+/// An "Upcoming" section has one table over the rows of both, with the
+/// Upcoming pass rate and per-group glyphs. Then "The tools" and "Notes".
 pub fn render_scoreboard(all: &[Results]) -> String {
     let mut s = String::new();
     s.push_str("# JSON Schema codegen bakeoff\n\n");
@@ -605,7 +567,7 @@ pub fn render_scoreboard(all: &[Results]) -> String {
         }
         s.push_str(&format!("## {title}\n\n"));
         if !explained {
-            s.push_str("Standard is the suite outside `optional/`, less the format cases tagged `format-assertion` and the `v1` cases; Optional is `optional/` plus the format cases the suite tags `format-assertion`; Compound is our own groups under `compound/`, which the validator rows must pass in full.\n\n");
+            s.push_str("Standard is the suite outside `optional/`, less the format cases tagged `format-assertion` and the `v1` cases; Optional is `optional/` plus the format cases the suite tags `format-assertion`; Compound is our own groups under `compound/`, which the validator rows must pass in full; SchemaStore is one group per [SchemaStore](https://github.com/SchemaStore/schemastore) schema, with its test and negative-test files as the cases.\n\n");
             explained = true;
         }
         s.push_str(&table);
@@ -616,13 +578,6 @@ pub fn render_scoreboard(all: &[Results]) -> String {
         s.push_str("## Upcoming\n\n");
         s.push_str("Cases the suite marks for features of the unreleased JSON Schema v1, run under dialect `v1`. They are not part of the tables above.\n\n");
         s.push_str(&upcoming);
-        s.push('\n');
-    }
-    let schemastore = scoreboard_schemastore(&sections);
-    if !schemastore.is_empty() {
-        s.push_str("## SchemaStore\n\n");
-        s.push_str("Real-world schemas from [SchemaStore](https://github.com/SchemaStore/schemastore), one group per schema with its test and negative-test instance files as the cases. Pass is the share of schemas whose every case matched; Compiled is the share for which the tool produced code that compiled (for a validator, accepted the schema); Case match is the share of all instance files with the expected verdict. They are not part of the tables above.\n\n");
-        s.push_str(&schemastore);
         s.push('\n');
     }
     if shown.iter().any(|r| !r.description.is_empty()) {
@@ -1141,7 +1096,7 @@ mod tests {
     }
 
     #[test]
-    fn scoreboard_schemastore_section() {
+    fn scoreboard_schemastore_column() {
         let mut rust = with_schemastore();
         rust.typify = "zzz 1.0.0".to_string();
         rust.version = "zzz-1.0.0".to_string();
@@ -1152,21 +1107,13 @@ mod tests {
         js.language = "javascript".to_string();
         js.kind = "validator".to_string();
         let out = render_scoreboard(&[sample_results(), js, rust]);
-        let ss = section(&out, "## SchemaStore");
-        assert!(ss.contains("| | Schemas | Pass | Compiled | Case match |\n|---|---:|:---:|:---:|:---:|\n"));
-        // 2 of 4 pass, 3 of 4 reached the run step, 3 of 5 cases matched.
-        assert_eq!(
-            cells(line_for(ss, "zzz 1.0.0")),
-            ["[zzz 1.0.0](results/zzz-1.0.0/README.md)", "4", "50.0%", "75.0%", "60.0%"]
-        );
-        assert_eq!(cells(line_for(ss, "ajv 8.0.0 (js)"))[0], "[ajv 8.0.0 (js)](results/ajv-8.0.0/README.md) [𝓥](#notes)");
-        assert!(ss.find("zzz 1.0.0").unwrap() < ss.find("ajv 8.0.0").unwrap());
-        assert!(!ss.contains("typify"));
-        // Headline tables don't change.
-        assert_eq!(cells(line_for(section(&out, "## Rust"), "zzz 1.0.0"))[1..4], ["14.3%", "0.0%", ""]);
-        assert!(!out.contains("## Upcoming"));
-        assert!(out.find("## Other languages").unwrap() < out.find("## SchemaStore").unwrap());
-        assert!(!render_scoreboard(&[sample_results()]).contains("## SchemaStore"));
+        let rust = section(&out, "## Rust");
+        // 2 of 4 SchemaStore groups pass; a row with none leaves it blank.
+        assert_eq!(cells(line_for(rust, "zzz 1.0.0"))[1..5], ["14.3%", "0.0%", "", "50.0%"]);
+        let other = section(&out, "## Other languages");
+        assert_eq!(cells(line_for(other, "typify 0.10.0-alpha.2"))[4], "");
+        assert_eq!(cells(line_for(other, "ajv 8.0.0 (js)"))[4], "50.0%");
+        assert!(!out.contains("## SchemaStore"));
     }
 
     fn with_compound() -> Results {
@@ -1386,15 +1333,15 @@ mod tests {
         other.typify = "zzz 1.0.0".to_string();
         other.version = "zzz-1.0.0".to_string();
         let out = render_scoreboard(&[sample_results(), other]);
-        assert!(out.contains("| | Standard | Optional | Compound | Generated |\n|---|:---:|:---:|:---:|---|\n"));
+        assert!(out.contains("| | Standard | Optional | Compound | SchemaStore | Generated |\n|---|:---:|:---:|:---:|:---:|---|\n"));
         let rows = section(&out, "## Other languages");
         assert_eq!(
             cells(line_for(rows, "typify 0.10.0-alpha.2")),
-            ["[typify 0.10.0-alpha.2](results/typify1/README.md)", "14.3%", "0.0%", "", "2026-10-10T00:00:00Z"]
+            ["[typify 0.10.0-alpha.2](results/typify1/README.md)", "14.3%", "0.0%", "", "", "2026-10-10T00:00:00Z"]
         );
         assert_eq!(
             cells(line_for(rows, "zzz 1.0.0")),
-            ["[zzz 1.0.0](results/zzz-1.0.0/README.md)", "14.3%", "0.0%", "50.0%", "2026-10-10T00:00:00Z"]
+            ["[zzz 1.0.0](results/zzz-1.0.0/README.md)", "14.3%", "0.0%", "50.0%", "", "2026-10-10T00:00:00Z"]
         );
         // No dialect columns and no Upcoming section without v1 groups.
         assert!(!out.contains("2020-12"));

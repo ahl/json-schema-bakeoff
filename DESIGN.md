@@ -230,8 +230,8 @@ Five tiers, in the order they are reported:
   `proposals/`. `--no-upcoming` skips it. It is reported in its own
   section, never as a column in the main tables.
 - SchemaStore: one group per SchemaStore schema (below).
-  `--no-schemastore` skips it. It is reported in its own section, never as
-  a column in the main tables.
+  `--no-schemastore` skips it. It is a column in the main tables, after
+  Compound.
 
 Optional, Compound, Upcoming and SchemaStore never enter the headline
 number.
