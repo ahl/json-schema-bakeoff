@@ -47,7 +47,8 @@ and are never regenerated.
 
 `harness/` orchestrates. `rust-batch/` is the shared build step for Rust
 output: a workspace of chunk crates, built a few at a time so rustc's
-memory stays bounded, each a worker behind one runner. Everything scratch is under `target/`; Adam deletes it freely.
+memory stays bounded, each a worker behind one runner. Everything scratch
+is under `target/`; Adam deletes it freely.
 
 To add a tool, use the `add-generator` skill (`.claude/skills/add-generator/`):
 it is the checklist plus every trap found so far. Every generator so far had
@@ -63,7 +64,7 @@ checklist; keep doing that.
 - `RESULTS.md`: Rust section then Other languages, each with one headline table
   (Standard, Optional, Compound, Generated), then one Upcoming section shared by
   both language sections, then one SchemaStore section likewise (schemas, pass
-  rate, generated rate, case match rate); rows are "name (lang)" outside Rust;
+  rate, compiled rate, case match rate); rows are "name (lang)" outside Rust;
   validator rows carry 𝓥 linking to a Notes footnote; "The tools" has one
   paragraph per tool with a homepage link; no bucket key and no regeneration
   instructions there (the key is on each per-tool page; the README has the
