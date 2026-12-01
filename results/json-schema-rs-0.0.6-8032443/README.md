@@ -13,7 +13,7 @@ CLAUDE.md, though the session tags its commits once carried are gone from
 the history. The published 0.0.6 (results in `archive/suite-1.041/`) refused
 any root that wasn't an object.
 
-_generated 2026-11-22T03:39:29Z_
+_generated 2026-12-01T04:31:58Z_
 
 **304 of 540 standard groups pass (56.3%)**
 
@@ -629,4 +629,206 @@ Per group:
 - `proposals/propertyDependencies/unevaluatedProperties.json::propertyDependencies with unevaluatedProperties (v1)` — `no json-schema-rs SpecVersion for dialect "v1"`
 - `unevaluatedItems.json::unevaluatedItems with $dynamicRef (v1)` — `no json-schema-rs SpecVersion for dialect "v1"`
 - `unevaluatedProperties.json::unevaluatedProperties with $dynamicRef (v1)` — `no json-schema-rs SpecVersion for dialect "v1"`
+
+## SchemaStore
+
+| ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Pass rate |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 688 | 61 | 3 | 0 | 0 | 5 | 12 | 0 | 769 | 89.5% |
+
+### Per-case match rate
+
+| Matched | Reached run | Rate (reached) | Total cases | Rate (all) |
+|---:|---:|---:|---:|---:|
+| 3555 | 3760 | 94.5% | 3954 | 89.9% |
+
+### Chart
+
+| File | ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Per group |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| schemastore/a* | 116 | 7 | 0 | 0 | 0 | 0 | 1 | 0 | 124 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅🙈✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅🙈🙈✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅❌✅🙈✅✅✅✅✅✅✅✅🙈✅✅✅✅🙈✅✅✅✅🙈✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/b* | 28 | 6 | 1 | 0 | 0 | 1 | 1 | 0 | 37 | ✅✅✅✅✅🙈✅❌🦀✅✅✅✅✅✅✅✅✅✅✅🙈🙈🙈✅✅✅✅🚧✅✅✅✅✅✅✅🙈🙈 |
+| schemastore/c* | 47 | 9 | 0 | 0 | 0 | 0 | 1 | 0 | 57 | 🙈✅✅✅✅✅✅✅✅🙈🙈🙈✅🙈🙈✅❌✅✅✅✅✅✅✅✅✅✅🙈✅🙈✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅🙈✅✅✅✅ |
+| schemastore/d* | 42 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 46 | ✅✅✅✅✅✅✅🙈🙈✅🙈✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅🙈✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/e* | 78 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 78 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/f* | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | ✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/g* | 33 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 39 | ✅✅✅✅✅✅✅✅✅✅✅✅✅🙈✅✅✅✅✅🙈🙈🙈✅✅✅🙈✅✅✅🙈✅✅✅✅✅✅✅✅✅ |
+| schemastore/h* | 21 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 22 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅🙈 |
+| schemastore/i* | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | ✅✅✅✅✅ |
+| schemastore/j* | 16 | 3 | 0 | 0 | 0 | 1 | 0 | 0 | 20 | ✅✅✅🦀✅✅✅✅✅✅✅✅✅✅✅✅🙈✅🙈🙈 |
+| schemastore/k* | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | ✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/l* | 19 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 21 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅🙈✅✅✅✅✅🙈 |
+| schemastore/m* | 43 | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 46 | ✅✅🙈✅✅✅✅✅✅✅✅✅🦀✅✅✅✅✅✅✅✅✅✅🚧✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/n* | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/o* | 14 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | ✅✅✅✅✅✅✅✅✅🙈✅✅✅✅✅ |
+| schemastore/p* | 40 | 6 | 1 | 0 | 0 | 0 | 2 | 0 | 49 | 🙈✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅❌✅✅✅🙈✅🙈✅✅✅🙈🙈✅✅✅✅✅✅🚧✅✅✅✅✅✅🙈✅✅✅✅✅✅❌ |
+| schemastore/q* | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | ✅✅✅✅ |
+| schemastore/r* | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/s* | 50 | 2 | 0 | 0 | 0 | 0 | 4 | 0 | 56 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅❌❌❌❌✅🙈✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅🙈✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/t* | 36 | 8 | 0 | 0 | 0 | 1 | 0 | 0 | 45 | ✅✅✅✅✅✅🙈🙈🙈✅✅✅✅✅✅✅✅✅✅✅✅🙈✅✅✅✅✅✅✅✅🙈🦀🙈✅✅✅🙈✅✅✅✅✅✅✅🙈 |
+| schemastore/u* | 7 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 9 | ✅✅✅✅✅✅🙈❌✅ |
+| schemastore/v* | 12 | 0 | 0 | 0 | 0 | 1 | 2 | 0 | 15 | ✅✅❌✅✅✅✅✅❌🦀✅✅✅✅✅ |
+| schemastore/w* | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | ✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/x* | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | ✅ |
+| schemastore/y* | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | ✅✅✅🙈 |
+| schemastore/z* | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | ✅🙈🙈✅🙈✅ |
+| **Total** | **688** | **61** | **3** | **0** | **0** | **5** | **12** | **0** | **769** |  |
+
+### Failures
+
+#### ❌ `generation_error` (12)
+
+9 distinct first-line errors; most common:
+
+- **3×** `schema at index 0: $ref "schema-org-thing.json" at root ("json-schema:///schema-org-thing.json") does not resolve: could not retrieve "json-schema:///schema-org…`
+- **2×** `schema at index 0: $ref "partial-cibuildwheel.json" at /properties/tool/properties/cibuildwheel ("https://json.schemastore.org/partial-cibuildwheel.json") does …`
+- **1×** `invalid JSON Schema: invalid type: string "Emojis are now supported natively", expected a boolean`
+- **1×** `invalid JSON Schema: invalid type: string "Present", expected a sequence`
+- **1×** `invalid JSON Schema: invalid type: string "Use 'catalog.providers.microsoftGraphOrg' instead.", expected a boolean`
+
+Per group:
+
+- `schemastore/app-config.json::Application Configuration Schema (7)` — `invalid JSON Schema: invalid type: string "Use 'catalog.providers.microsoftGraphOrg' instead.", expected a boolean`
+- `schemastore/bitrise.json::bitrise (7)` — `schema at index 0: $ref "bitrise-step.json" at /definitions/StepBundleModel/properties/steps/items/patternProperties/^(?!bundle::)(?!with$).* ("json-schema:///b…`
+- `schemastore/cibuildwheel.json::cibuildwheel (7)` — `schema at index 0: $ref "partial-cibuildwheel.json" at /properties/tool/properties/cibuildwheel ("https://json.schemastore.org/partial-cibuildwheel.json") does …`
+- `schemastore/phrase.json::JSON schema for Phrase configuration files (7)` — `invalid JSON Schema: invalid type: string "Emojis are now supported natively", expected a boolean`
+- `schemastore/pyproject.json::JSON schema for Python project metadata and configuration (7)` — `schema at index 0: $ref "partial-cibuildwheel.json" at /properties/tool/properties/cibuildwheel ("https://json.schemastore.org/partial-cibuildwheel.json") does …`
+- `schemastore/schema-org-action.json::JSON schema for schema.org / Action (7)` — `schema at index 0: $ref "schema-org-thing.json" at root ("json-schema:///schema-org-thing.json") does not resolve: could not retrieve "json-schema:///schema-org…`
+- `schemastore/schema-org-contact-point.json::JSON schema for schema.org / ContactPoint (7)` — `schema at index 0: $ref "schema-org-thing.json" at root ("json-schema:///schema-org-thing.json") does not resolve: could not retrieve "json-schema:///schema-org…`
+- `schemastore/schema-org-place.json::JSON schema for schema.org / Place (7)` — `schema at index 0: $ref "schema-org-thing.json" at root ("json-schema:///schema-org-thing.json") does not resolve: could not retrieve "json-schema:///schema-org…`
+- `schemastore/schema-org-thing.json::JSON schema for schema.org / Thing (7)` — `schema at index 0: $ref "jsonld.json" at root ("json-schema:///jsonld.json") does not resolve: could not retrieve "json-schema:///jsonld.json": no in-memory doc…`
+- `schemastore/utcm-monitor.json::configurationMonitor Schema (7)` — `invalid JSON Schema: invalid type: string "Present", expected a sequence`
+- `schemastore/vector.json::vector (2019-09)` — `schema at index 0: $ref "#/definitions/core::option::Option<vrl::compiler::datetime::TimeZone>" at /definitions/codecs::decoding::format::vrl::VrlDeserializerOp…`
+- `schemastore/vs-2017.3.host.json::JSON schema for IDE template host files (7)` — `schema at index 0: $ref "ide.host.json" at root ("json-schema:///ide.host.json") does not resolve: could not retrieve "json-schema:///ide.host.json": no in-memo…`
+
+#### 🦀 `compile_fail` (5)
+
+- `schemastore/bmml.json::BMML Business Model v2 (7)` — `error[E0404]: expected trait, found struct 'From'`
+- `schemastore/jest.json::jest (7)` — `error: expected identifier, found ':'`
+- `schemastore/mikrotik-mcp.json::MikroTik MCP configuration (7)` — `error[E0404]: expected trait, found struct 'From'`
+- `schemastore/ttheme-palette.json::ttheme palette (7)` — `error[E0404]: expected trait, found struct 'From'`
+- `schemastore/vs-nesting.json::JSON schema for Visual Studio's file nesting feature (7)` — `error: expected identifier, found ':'`
+
+#### 🚧 `false_reject` (3)
+
+- `schemastore/bukkit-plugin.json::JSON schema for Bukkit Plugin YAML (7)` — `test/bukkit-plugin/bukkit-plugin-test.json: {"inferno.burningdeaths":true,"inferno.burningdeaths.others":true,"inferno.flagrate":true} does not deserialize into…`
+  - cases: test/bukkit-plugin/bukkit-plugin-test.json (rejected)
+- `schemastore/minecraft-loot-table.json::Minecraft Data Pack Loot Table (7)` — `test/minecraft-loot-table/bastion-bridge.json: invalid type: integer '0', expected struct NumberProvider`
+  - cases: test/minecraft-loot-table/bastion-bridge.json (rejected)
+- `schemastore/prometheus-alertmanager.json::prometheus-alertmanager (7)` — `test/prometheus-alertmanager/alertmanager-empty.yaml: invalid type: null, expected struct Unnamed`
+  - cases: test/prometheus-alertmanager/alertmanager-empty.yaml (rejected)
+
+#### 🙈 `false_accept` (61)
+
+61 distinct first-line errors; most common:
+
+- **1×** `accepted 'negative_test/abc-supply-plan-14.4.0/abc-supply-plan-material-without-demand-row.json' though valid: false`
+- **1×** `accepted 'negative_test/algovoi-compliance-receipt-v1/empty-jurisdiction-flags.json' though valid: false`
+- **1×** `accepted 'negative_test/all-contributors/empty-contributions.json' though valid: false`
+- **1×** `accepted 'negative_test/appsettings/serilog-1.json' though valid: false`
+- **1×** `accepted 'negative_test/attw/incompatible-source.json' though valid: false`
+
+Per group:
+
+- `schemastore/abc-supply-plan-14.4.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-14.4.0/abc-supply-plan-material-without-demand-row.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-14.4.0/abc-supply-plan-material-without-demand-row.json (accepted)
+- `schemastore/algovoi-compliance-receipt-v1.json::AlgoVoi Compliance Receipt v1 (7)` — `accepted 'negative_test/algovoi-compliance-receipt-v1/empty-jurisdiction-flags.json' though valid: false`
+  - cases: negative_test/algovoi-compliance-receipt-v1/empty-jurisdiction-flags.json (accepted)
+- `schemastore/all-contributors.json::All Contributors configuration file (7)` — `accepted 'negative_test/all-contributors/empty-contributions.json' though valid: false`
+  - cases: negative_test/all-contributors/empty-contributions.json (accepted)
+- `schemastore/appsettings.json::JSON schema ASP.NET Core's appsettings.json file (7)` — `accepted 'negative_test/appsettings/serilog-1.json' though valid: false`
+  - cases: negative_test/appsettings/serilog-1.json (accepted), negative_test/appsettings/serilog-2.json (accepted)
+- `schemastore/attw.json::attw configuration (7)` — `accepted 'negative_test/attw/incompatible-source.json' though valid: false`
+  - cases: negative_test/attw/incompatible-source.json (accepted)
+- `schemastore/aurora-2.0.json::Aurora Agile Meta Framework (7)` — `accepted 'negative_test/aurora-2.0/invalid-additional-api-excluded-layers-duplicate.aurora.yaml' though valid: false`
+  - cases: negative_test/aurora-2.0/invalid-additional-api-excluded-layers-duplicate.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-additional-api-excluded-layers-empty.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-property-both-readonly-spellings.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-read-only-and-create-only.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-widget-missing-display-fields.aurora.yaml (accepted)
+- `schemastore/azure-deviceupdate-import-manifest-4.0.json::JSON Schema for Azure Device Update for IoT Hub 'Import Manifest' version 4.0 (7)` — `accepted 'negative_test/azure-deviceupdate-import-manifest-4.0/nosteps-importmanifest.json' though valid: false`
+  - cases: negative_test/azure-deviceupdate-import-manifest-4.0/nosteps-importmanifest.json (accepted), negative_test/azure-deviceupdate-import-manifest-4.0/toomanycompatinfo-importmanifest.json (accepted)
+- `schemastore/bigquery-table.json::bigquery-table (7)` — `accepted 'negative_test/bigquery-table/range-missing-element-type.bigquery.json' though valid: false`
+  - cases: negative_test/bigquery-table/range-missing-element-type.bigquery.json (accepted)
+- `schemastore/browser.i18n.json::browser.i18n messages.json translation file (7)` — `accepted 'negative_test/browser.i18n/key_cannot_start_with_two_at.json' though valid: false`
+  - cases: negative_test/browser.i18n/key_cannot_start_with_two_at.json (accepted)
+- `schemastore/buf.gen.json::buf.gen.yaml (7)` — `accepted 'negative_test/buf.gen/buf.gen.v1.unknown-top-level-key.yaml' though valid: false`
+  - cases: negative_test/buf.gen/buf.gen.v1.unknown-top-level-key.yaml (accepted), negative_test/buf.gen/buf.gen.v2.unknown-top-level-key.yaml (accepted)
+- `schemastore/buf.json::buf.yaml (7)` — `accepted 'negative_test/buf/buf.unknown-top-level-key.yaml' though valid: false`
+  - cases: negative_test/buf/buf.unknown-top-level-key.yaml (accepted), negative_test/buf/buf.v2.unknown-top-level-key.yaml (accepted)
+- `schemastore/bxci.schema-2.x.json::bxci.schema-2.x (7)` — `accepted 'negative_test/bxci.schema-2.x/bxci-stages-parallel-stage-no-stages.yml' though valid: false`
+  - cases: negative_test/bxci.schema-2.x/bxci-stages-parallel-stage-no-stages.yml (accepted), negative_test/bxci.schema-2.x/bxci-stages-singe-stage-no-steps.yml (accepted), negative_test/bxci.schema-2.x/bxci-stages-wrong-fail-fast.yml (accepted)
+- `schemastore/bxci.schema-3.x.json::bxci.schema-3.x (7)` — `accepted 'negative_test/bxci.schema-3.x/bxci-stages-parallel-stage-no-stages.yml' though valid: false`
+  - cases: negative_test/bxci.schema-3.x/bxci-stages-parallel-stage-no-stages.yml (accepted), negative_test/bxci.schema-3.x/bxci-stages-singe-stage-no-steps.yml (accepted), negative_test/bxci.schema-3.x/bxci-stages-wrong-fail-fast.yml (accepted)
+- `schemastore/cargo-config.json::cargo configuration (7)` — `accepted 'negative_test/cargo-config/conflicting-source.toml' though valid: false`
+  - cases: negative_test/cargo-config/conflicting-source.toml (accepted)
+- `schemastore/chart.json::Helm Chart.yaml (7)` — `accepted 'negative_test/chart/v2-with-depends-on.json' though valid: false`
+  - cases: negative_test/chart/v2-with-depends-on.json (accepted), negative_test/chart/v2-with-depends-on.yaml (accepted)
+- `schemastore/cheatsheets.json::A cheatsheet config schema (7)` — `accepted 'negative_test/cheatsheets/duplicate-tags.yml' though valid: false`
+  - cases: negative_test/cheatsheets/duplicate-tags.yml (accepted)
+- `schemastore/chezmoi.json::chezmoi configuration (7)` — `accepted 'negative_test/chezmoi/env-and-script-env.toml' though valid: false`
+  - cases: negative_test/chezmoi/env-and-script-env.toml (accepted), negative_test/chezmoi/git-template-conflict.toml (accepted), negative_test/chezmoi/hook-command-and-script.toml (accepted), negative_test/chezmoi/invalid-output-format-jsonc.toml (accepted), negative_test/chezmoi/invalid-output-format-toml.toml (accepted)
+- `schemastore/chrome-extension-locales-messages.json::chrome-extension-locales-messages (7)` — `accepted 'negative_test/chrome-extension-locales-messages/invalid-message-key.json' though valid: false`
+  - cases: negative_test/chrome-extension-locales-messages/invalid-message-key.json (accepted)
+- `schemastore/chrome-manifest.json::JSON schema for Google Chrome extension manifest files (7)` — `accepted 'negative_test/chrome-manifest/v3_browser_action_is_no_longer_in_the_root_issue_1986.json' though valid: false`
+  - cases: negative_test/chrome-manifest/v3_browser_action_is_no_longer_in_the_root_issue_1986.json (accepted), negative_test/chrome-manifest/v3_global_command_key_must_end_in_number.json (accepted), negative_test/chrome-manifest/v3_global_command_key_must_include_shift.json (accepted), negative_test/chrome-manifest/v3_page_action_is_no_longer_in_the_root_issue_1986.json (accepted), negative_test/chrome-manifest/v3_unknown_media_key.json (accepted)
+- `schemastore/claude-code-settings.json::Claude Code Settings (7)` — `accepted 'negative_test/claude-code-settings/invalid-env-variable-name.json' though valid: false`
+  - cases: negative_test/claude-code-settings/invalid-env-variable-name.json (accepted), negative_test/claude-code-settings/invalid-vim-insert-mode-remap.json (accepted)
+- `schemastore/cloud-run-v1.json::Cloud Run Admin API (7)` — `accepted 'negative_test/cloud-run-v1/incorrect-name.yaml' though valid: false`
+  - cases: negative_test/cloud-run-v1/incorrect-name.yaml (accepted), negative_test/cloud-run-v1/incorrect-port.yaml (accepted)
+- `schemastore/crucible-code-schema.json::crucible configuration (7)` — `accepted 'negative_test/crucible-code-schema/duplicate-sandbox-path.json' though valid: false`
+  - cases: negative_test/crucible-code-schema/duplicate-sandbox-path.json (accepted), negative_test/crucible-code-schema/too-many-mcp-arguments.json (accepted), negative_test/crucible-code-schema/too-many-mcp-environment-values.json (accepted), negative_test/crucible-code-schema/too-many-mcp-inherited-names.json (accepted), negative_test/crucible-code-schema/too-many-mcp-servers.json (accepted)
+- `schemastore/dep-sync.json::dep_sync workspace manifest (7)` — `accepted 'negative_test/dep-sync/null-boolean.yaml' though valid: false`
+  - cases: negative_test/dep-sync/null-boolean.yaml (accepted)
+- `schemastore/dependabot-2.0.json::GitHub Dependabot v2 config (7)` — `accepted 'negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name-no-subkeys.json' though valid: false`
+  - cases: negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name-no-subkeys.json (accepted), negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name-no-subkeys.yaml (accepted), negative_test/dependabot-2.0/package-ecosystem-tool-name-not-yaml-value-elm-package.json (accepted), negative_test/dependabot-2.0/package-ecosystem-tool-name-not-yaml-value-hex.json (accepted), negative_test/dependabot-2.0/package-ecosystem-tool-name-not-yaml-value-pip-compile.json (accepted), negative_test/dependabot-2.0/package-ecosystem-tool-name-not-yaml-value-pipenv.json (accepted), … and 6 more
+- `schemastore/deployed.json::deployed cli (7)` — `accepted 'negative_test/deployed/.deployed.json' though valid: false`
+  - cases: negative_test/deployed/.deployed.json (accepted)
+- `schemastore/drupal-info.json::JSON schema for Drupal extension info file (7)` — `accepted 'negative_test/drupal-info/theme-info-wrong-library-name.yml' though valid: false`
+  - cases: negative_test/drupal-info/theme-info-wrong-library-name.yml (accepted)
+- `schemastore/github-action.json::github-action (7)` — `accepted 'negative_test/github-action/composite-output-missing-value.json' though valid: false`
+  - cases: negative_test/github-action/composite-output-missing-value.json (accepted), negative_test/github-action/javascript-output-with-value.json (accepted)
+- `schemastore/github-issue-forms.json::GitHub issue forms config file schema (7)` — `accepted 'negative_test/github-issue-forms/check_additionalProperties_at_attribute.json' though valid: false`
+  - cases: negative_test/github-issue-forms/check_additionalProperties_at_attribute.json (accepted), negative_test/github-issue-forms/check_additionalProperties_at_body.json (accepted), negative_test/github-issue-forms/wrong_render_name.yml (accepted)
+- `schemastore/github-pages-jekyll.json::GitHub Pages Jekyll config schema (7)` — `accepted 'negative_test/github-pages-jekyll/unsupported-source.yml' though valid: false`
+  - cases: negative_test/github-pages-jekyll/unsupported-source.yml (accepted)
+- `schemastore/github-prompt.json::GitHub Models prompt file (7)` — `accepted 'negative_test/github-prompt/empty-messages.json' though valid: false`
+  - cases: negative_test/github-prompt/empty-messages.json (accepted)
+- `schemastore/github-workflow.json::github-workflow (7)` — `accepted 'negative_test/github-workflow/image-version-unknown-key.yaml' though valid: false`
+  - cases: negative_test/github-workflow/image-version-unknown-key.yaml (accepted), negative_test/github-workflow/issue-comment-invalid-type.yaml (accepted), negative_test/github-workflow/workflow_dispatch-inputs-bool-default-.yaml (accepted), negative_test/github-workflow/workflow_dispatch-inputs-choice-without-options.yaml (accepted), negative_test/github-workflow/workflow_dispatch-inputs-string-default-bool.yaml (accepted)
+- `schemastore/global.json::JSON schema for the .NET global configuration file (7)` — `accepted 'negative_test/global/rollforward-requires-version.json' though valid: false`
+  - cases: negative_test/global/rollforward-requires-version.json (accepted)
+- `schemastore/hws-config.json::Hardware Sentry configuration file (7)` — `accepted 'negative_test/hws-config/hws-config.yaml' though valid: false`
+  - cases: negative_test/hws-config/hws-config.yaml (accepted)
+- `schemastore/jsone.json::JSON-e templates (2019-09)` — `accepted 'negative_test/jsone/let-bad-varname.yaml' though valid: false`
+  - cases: negative_test/jsone/let-bad-varname.yaml (accepted), negative_test/jsone/let-without-in.yaml (accepted)
+- `schemastore/jsontron-0.1.json::Jsontron 0.1 (2020-12)` — `accepted 'negative_test/jsontron-0.1/rules-empty-array.json' though valid: false`
+  - cases: negative_test/jsontron-0.1/rules-empty-array.json (accepted)
+- `schemastore/jsontron-0.2.json::Jsontron 0.2 (2020-12)` — `accepted 'negative_test/jsontron-0.2/let-invalid-identifier.json' though valid: false`
+  - cases: negative_test/jsontron-0.2/let-invalid-identifier.json (accepted), negative_test/jsontron-0.2/let-reserved-root.json (accepted), negative_test/jsontron-0.2/rules-empty-array.json (accepted)
+- `schemastore/litertlm_manifest.json::litertlm deployment manifest (7)` — `accepted 'negative_test/litertlm_manifest/empty-backends.json' though valid: false`
+  - cases: negative_test/litertlm_manifest/empty-backends.json (accepted)
+- `schemastore/luaurc.json::luaurc (7)` — `accepted 'negative_test/luaurc/invalid-alias.json' though valid: false`
+  - cases: negative_test/luaurc/invalid-alias.json (accepted), negative_test/luaurc/invalid-alias1.json (accepted), negative_test/luaurc/invalid-alias2.json (accepted)
+- `schemastore/mail-servers-config.json::Mail Servers Configuration (7)` — `accepted 'negative_test/mail-servers-config/empty-object.json' though valid: false`
+  - cases: negative_test/mail-servers-config/empty-object.json (accepted)
+- `schemastore/openhab-5.1.json::openHAB 5.1 (2020-12)` — `accepted 'negative_test/openhab-5.1/002_dimension_invalid_item.yml' though valid: false`
+  - cases: negative_test/openhab-5.1/002_dimension_invalid_item.yml (accepted), negative_test/openhab-5.1/003_dimension_invalid_group.yml (accepted), negative_test/openhab-5.1/004_thing_channel_dimension.yml (accepted), negative_test/openhab-5.1/005_thing_channel_type_invalid1.yml (accepted), negative_test/openhab-5.1/006_thing_channel_type_invalid2.yml (accepted), negative_test/openhab-5.1/007_thing_channel_type_invalid3.yml (accepted)
+- `schemastore/package.json::JSON schema for NPM package.json files (7)` — `accepted 'negative_test/package/imports-no-char-test.json' though valid: false`
+  - cases: negative_test/package/imports-no-char-test.json (accepted)
+- `schemastore/pnpm-workspace.json::pnpm Workspace Specification (7)` — `accepted 'negative_test/pnpm-workspace/include-config-dependency-wildcard.yaml' though valid: false`
+  - cases: negative_test/pnpm-workspace/include-config-dependency-wildcard.yaml (accepted)
+- `schemastore/popxf-1.0.json::Specification of Fields in the 'POPxf' 'JSON' Format (7)` — `accepted 'negative_test/popxf-1.0/bad_key_observable_central.json' though valid: false`
+  - cases: negative_test/popxf-1.0/bad_key_observable_central.json (accepted), negative_test/popxf-1.0/bad_keys_observable_uncertainties.json (accepted), negative_test/popxf-1.0/bad_observable_central_key.json (accepted), negative_test/popxf-1.0/bad_observable_central_scale_array_FOP.json (accepted), negative_test/popxf-1.0/bad_observable_uncertainties_scale_array_FOP.json (accepted), negative_test/popxf-1.0/missing_observable_expressions.json (accepted), … and 2 more
+- `schemastore/powerpages.config.json::JSON schema for the Power Pages configuration file (7)` — `accepted 'negative_test/powerpages.config/angular-with-build-format.json' though valid: false`
+  - cases: negative_test/powerpages.config/angular-with-build-format.json (accepted), negative_test/powerpages.config/astro-missing-build-format.json (accepted), negative_test/powerpages.config/invalid-build-format.json (accepted), negative_test/powerpages.config/missing-framework-options.json (accepted), negative_test/powerpages.config/react-with-build-format.json (accepted), negative_test/powerpages.config/unknown-astro-option.json (accepted), … and 1 more
+- `schemastore/pre-commit-config.json::JSON schema for .pre-commit-config.yaml (7)` — `accepted 'negative_test/pre-commit-config/local-missing-entry.json' though valid: false`
+  - cases: negative_test/pre-commit-config/local-missing-entry.json (accepted)
+- `schemastore/publiccode.json::JSON schema for publiccode.yml (7)` — `accepted 'negative_test/publiccode/contract-without-contractors.json' though valid: false`
+  - cases: negative_test/publiccode/contract-without-contractors.json (accepted), negative_test/publiccode/contractors-with-community-maintenance.json (accepted), negative_test/publiccode/empty-available-languages.json (accepted), negative_test/publiccode/missing-features.json (accepted), negative_test/publiccode/missing-long-description.json (accepted)
+- `schemastore/sergen.json::Serenity Code Generator (sergen) Configuration (7)` — `accepted 'negative_test/sergen/unique-app-setting-files.json' though valid: false`
+  - cases: negative_test/sergen/unique-app-setting-files.json (accepted), negative_test/sergen/unique-include-foreign-fields.json (accepted), negative_test/sergen/unique-remove-foreign-fields.json (accepted)
+- `schemastore/specmatic.json::Specmatic Configuration (7)` — `accepted 'negative_test/specmatic/auth-bearer-env-wrong-type.json' though valid: false`
+  - cases: negative_test/specmatic/auth-bearer-env-wrong-type.json (accepted), negative_test/specmatic/auth-bearer-file-wrong-type.json (accepted), negative_test/specmatic/consumes-basepath-wrong-type.json (accepted), negative_test/specmatic/consumes-baseurl-wrong-type.json (accepted), negative_test/specmatic/consumes-host-wrong-type.json (accepted), negative_test/specmatic/consumes-object-additional-properties.json (accepted), … and 49 more
+- `schemastore/tfpowershell-datasource.json::Terraform PowerShell provider data source manifest (7)` — `accepted 'negative_test/tfpowershell-datasource/empty-attributes.json' though valid: false`
+  - cases: negative_test/tfpowershell-datasource/empty-attributes.json (accepted), negative_test/tfpowershell-datasource/invalid-attribute-name.json (accepted)
+- `schemastore/tfpowershell-provider.json::Terraform PowerShell provider block manifest (7)` — `accepted 'negative_test/tfpowershell-provider/empty-attributes.json' though valid: false`
+  - cases: negative_test/tfpowershell-provider/empty-attributes.json (accepted), negative_test/tfpowershell-provider/invalid-attribute-name.json (accepted)
+- … and 11 more
 

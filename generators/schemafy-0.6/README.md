@@ -116,14 +116,17 @@ deserializes and comes out a false accept, while
   a stack overflow aborts the process regardless of stack size or
   `catch_unwind`. `generate` is therefore a supervisor over a
   `generate-worker` subprocess that streams one status line per group; a
-  worker that dies costs that one group (recorded as a panic with the
-  runtime's message) rather than the whole run. This is the same
-  restart-past-the-cursor shape the harness uses for runner processes, and
-  it is the one structural difference from the typify generators. Five
-  groups in the suite reach it, all in `unevaluatedProperties.json`
-  (2020-12): a root with `type: "object"`, `properties`,
-  and an `allOf` whose merged subschema contributes no properties of its own
-  sends `Expander`'s `allOf` merging into unbounded recursion. (A plainly
+  worker that dies has that one group recorded as a panic, with the
+  runtime's message, and the run goes on. A stack overflow is recorded as
+  `stack overflow: schemafy overflowed its 256 MiB stack (...)`, since the
+  runtime names the thread by an OS thread id that differs from run to run.
+  This is the same restart-past-the-cursor design the harness uses for
+  runner processes, and the typify generators supervise a worker the same
+  way. Five groups in the suite reach it, all in
+  `unevaluatedProperties.json` (2020-12): a root with `type: "object"`,
+  `properties`, and an `allOf` whose merged subschema contributes no
+  properties of its own sends `Expander`'s `allOf` merging into unbounded
+  recursion. Eleven SchemaStore schemas overflow too. (A plainly
   self-referential `$ref`, by contrast, does *not* overflow — schemafy turns
   it into a `Box<T>` field.)
 

@@ -7,7 +7,7 @@ on `type`: a typed schema picks up bounds, lengths, patterns, enums and
 says. It has no `$ref` resolver. Unmaintained since March 2026; 2.8.1 is the
 last release, and it runs on zod 4 here.
 
-_generated 2026-11-22T02:41:31Z_
+_generated 2026-11-30T20:38:04Z_
 
 **173 of 540 standard groups pass (32.0%)**
 
@@ -583,4 +583,298 @@ Per group:
   - cases: with unevaluated items (accepted)
 - `unevaluatedProperties.json::unevaluatedProperties with $dynamicRef (v1)` — `accepted 'with unevaluated properties' though valid: false`
   - cases: with unevaluated properties (accepted)
+
+## SchemaStore
+
+| ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Pass rate |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 543 | 172 | 41 | 13 | 0 | 0 | 0 | 0 | 769 | 70.6% |
+
+### Per-case match rate
+
+| Matched | Reached run | Rate (reached) | Total cases | Rate (all) |
+|---:|---:|---:|---:|---:|
+| 2774 | 3954 | 70.2% | 3954 | 70.2% |
+
+### Chart
+
+| File | ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Per group |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| schemastore/a* | 74 | 41 | 8 | 1 | 0 | 0 | 0 | 0 | 124 | 🙈🙈🙈🙈✅✅✅✅✅🙈✅✅✅✅✅✅✅✅✅🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈✅🙈🙈🤪✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅🚧🚧🚧✅✅✅✅✅✅✅🙈✅🙈✅✅✅✅✅✅✅✅✅✅🙈✅✅✅🚧🙈✅🚧🚧🙈🙈✅✅✅🙈🙈✅🙈✅🙈✅🚧🚧✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/b* | 23 | 12 | 2 | 0 | 0 | 0 | 0 | 0 | 37 | 🙈✅✅✅🙈🙈✅✅🙈🚧✅✅🙈✅🙈✅✅✅✅✅✅🙈🙈✅✅✅✅🙈✅✅🚧✅✅✅🙈🙈🙈 |
+| schemastore/c* | 40 | 16 | 0 | 1 | 0 | 0 | 0 | 0 | 57 | 🙈✅✅🙈✅✅✅✅✅🙈🙈🙈✅✅🙈✅🙈✅✅✅✅✅✅🙈✅✅✅🙈✅🙈✅🙈✅✅✅🙈🙈🤪🙈✅✅✅✅✅✅🙈✅✅✅✅✅✅🙈✅✅✅✅ |
+| schemastore/d* | 39 | 6 | 1 | 0 | 0 | 0 | 0 | 0 | 46 | ✅✅🙈✅✅✅✅🙈🙈✅✅✅✅✅✅✅✅✅✅✅✅🙈✅✅✅✅🙈✅✅🚧✅✅🙈✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/e* | 52 | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 78 | ✅✅✅✅🙈✅✅✅✅✅✅✅✅✅🙈🙈🙈🙈🙈🙈🙈🙈🙈✅✅✅🙈🙈🙈✅✅✅🙈🙈🙈🙈🙈🙈✅✅✅✅✅✅✅✅✅🙈🙈🙈✅✅✅🙈🙈🙈✅✅✅✅✅🙈✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/f* | 5 | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 10 | ✅✅✅✅🚧🚧🙈🙈🙈✅ |
+| schemastore/g* | 29 | 6 | 2 | 2 | 0 | 0 | 0 | 0 | 39 | ✅✅✅✅✅✅✅✅✅✅🙈✅✅🚧✅🙈✅🙈✅🤪🤪✅✅✅✅🚧🙈✅✅🙈✅✅🙈✅✅✅✅✅✅ |
+| schemastore/h* | 19 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 22 | ✅✅✅✅✅✅✅✅✅🙈🙈✅✅✅✅🚧✅✅✅✅✅✅ |
+| schemastore/i* | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | ✅✅✅✅🙈 |
+| schemastore/j* | 14 | 4 | 2 | 0 | 0 | 0 | 0 | 0 | 20 | 🙈✅✅✅🙈✅✅✅✅✅✅🚧🚧✅✅✅🙈✅✅🙈 |
+| schemastore/k* | 11 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | ✅✅✅✅✅✅✅✅🙈✅✅✅🙈 |
+| schemastore/l* | 18 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 21 | ✅✅✅✅✅✅✅✅✅✅✅✅✅🙈🙈✅✅🙈✅✅✅ |
+| schemastore/m* | 35 | 7 | 3 | 1 | 0 | 0 | 0 | 0 | 46 | 🤪🚧🙈✅✅🙈✅✅✅✅✅✅🙈✅✅✅✅🚧✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅🙈🙈✅✅✅🙈🙈🚧✅✅✅ |
+| schemastore/n* | 12 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 15 | ✅🙈✅✅✅✅✅✅🚧🚧✅✅✅✅✅ |
+| schemastore/o* | 13 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 15 | ✅✅✅✅✅✅✅✅✅🤪🚧✅✅✅✅ |
+| schemastore/p* | 32 | 10 | 3 | 4 | 0 | 0 | 0 | 0 | 49 | 🤪✅✅🙈🙈🙈✅✅✅✅✅✅🙈✅✅✅✅🚧✅✅🤪✅🙈✅✅✅🙈🙈✅✅✅✅✅✅🙈🚧🚧✅✅✅✅🤪✅✅🙈🙈✅✅🤪 |
+| schemastore/q* | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | ✅🙈✅✅ |
+| schemastore/r* | 16 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 20 | ✅✅✅✅✅✅✅✅🚧🚧✅✅✅✅🙈✅✅✅✅🙈 |
+| schemastore/s* | 47 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 56 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅🚧🙈🚧✅✅✅✅🙈✅✅✅🙈✅🚧✅✅✅✅✅✅🙈✅✅✅✅✅✅🙈🙈✅✅✅ |
+| schemastore/t* | 31 | 8 | 3 | 3 | 0 | 0 | 0 | 0 | 45 | ✅✅✅🚧✅✅🙈🙈🙈✅✅✅✅✅🚧✅✅✅✅✅🚧✅✅✅✅🙈✅✅✅✅🙈🤪🤪✅✅✅🙈✅✅🤪✅✅🙈✅🙈 |
+| schemastore/u* | 5 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 9 | ✅🙈🙈✅✅✅🙈✅🚧 |
+| schemastore/v* | 12 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 15 | 🙈✅✅✅✅✅🙈✅✅🚧✅✅✅✅✅ |
+| schemastore/w* | 8 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 12 | 🙈✅🙈✅🙈🚧✅✅✅✅✅✅ |
+| schemastore/x* | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 🚧 |
+| schemastore/y* | 1 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 4 | 🙈🚧✅🙈 |
+| schemastore/z* | 0 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 6 | 🚧🙈🙈🙈🙈🙈 |
+| **Total** | **543** | **172** | **41** | **13** | **0** | **0** | **0** | **0** | **769** |  |
+
+### Failures
+
+#### 🤪 `mixed` (13)
+
+13 distinct first-line errors; most common:
+
+- **1×** `test/actionlint/null-values.yaml: ZodError: config-variables: Invalid input: Should pass single schema. Passed 2; self-hosted-runner: Invalid input: Should pass…`
+- **1×** `test/codex-plugin-manifest/inline-mcp.json: ZodError: mcpServers: Invalid input: Should pass single schema. Passed 2`
+- **1×** `test/github-issue-forms/official-example.json: ZodError: assignees: Invalid input: Should pass single schema. Passed 2`
+- **1×** `test/github-pages-jekyll/remote-theme.yml: ZodError: theme: Invalid input: Should pass single schema. Passed 2`
+- **1×** `test/madge/permissive.json: ZodError: detectiveOptions: Invalid input: Should pass single schema. Passed 2; graphVizOptions: Invalid input: Should pass single s…`
+
+Per group:
+
+- `schemastore/actionlint.json::actionlint configuration (7)` — `test/actionlint/null-values.yaml: ZodError: config-variables: Invalid input: Should pass single schema. Passed 2; self-hosted-runner: Invalid input: Should pass…`
+  - cases: test/actionlint/null-values.yaml (rejected), negative_test/actionlint/invalid-ignore-shape.yaml (accepted), negative_test/actionlint/unknown-path-key.yaml (accepted)
+- `schemastore/codex-plugin-manifest.json::Codex plugin manifest (7)` — `test/codex-plugin-manifest/inline-mcp.json: ZodError: mcpServers: Invalid input: Should pass single schema. Passed 2`
+  - cases: test/codex-plugin-manifest/inline-mcp.json (rejected), negative_test/codex-plugin-manifest/invalid-logo-dark-type.json (accepted), negative_test/codex-plugin-manifest/remote-logo-url-dark.json (accepted)
+- `schemastore/github-issue-forms.json::GitHub issue forms config file schema (7)` — `test/github-issue-forms/official-example.json: ZodError: assignees: Invalid input: Should pass single schema. Passed 2`
+  - cases: test/github-issue-forms/official-example.json (rejected), test/github-issue-forms/official-example_3.yml (rejected), negative_test/github-issue-forms/check_additionalProperties_at_attribute.json (accepted), negative_test/github-issue-forms/check_additionalProperties_at_body.json (accepted), negative_test/github-issue-forms/check_unknown_type.json (accepted), negative_test/github-issue-forms/wrong_render_name.yml (accepted)
+- `schemastore/github-pages-jekyll.json::GitHub Pages Jekyll config schema (7)` — `test/github-pages-jekyll/remote-theme.yml: ZodError: theme: Invalid input: Should pass single schema. Passed 2`
+  - cases: test/github-pages-jekyll/remote-theme.yml (rejected), negative_test/github-pages-jekyll/unsupported-plugin.yml (accepted), negative_test/github-pages-jekyll/unsupported-theme.yml (accepted)
+- `schemastore/madge.json::Madge configuration (7)` — `test/madge/permissive.json: ZodError: detectiveOptions: Invalid input: Should pass single schema. Passed 2; graphVizOptions: Invalid input: Should pass single s…`
+  - cases: test/madge/permissive.json (rejected), negative_test/madge/detective-options-wrong-type.json (accepted), negative_test/madge/exclude-regexp-invalid.json (accepted), negative_test/madge/graphviz-options-wrong-type.json (accepted)
+- `schemastore/openhab-5.1.json::openHAB 5.1 (2020-12)` — `test/openhab-5.1/documentation_tests.yml: ZodError: items.FullItem: Invalid input: Should NOT be valid against schema; items.GroupFuncWithParameters: Invalid in…`
+  - cases: test/openhab-5.1/documentation_tests.yml (rejected), negative_test/openhab-5.1/004_thing_channel_dimension.yml (accepted), negative_test/openhab-5.1/005_thing_channel_type_invalid1.yml (accepted), negative_test/openhab-5.1/006_thing_channel_type_invalid2.yml (accepted), negative_test/openhab-5.1/007_thing_channel_type_invalid3.yml (accepted)
+- `schemastore/package.json::JSON schema for NPM package.json files (7)` — `test/package/custom-condition-names.json: ZodError: exports: Invalid input: Should pass single schema. Passed 3`
+  - cases: test/package/custom-condition-names.json (rejected), test/package/devEngines.json (rejected), test/package/empty-exports.json (rejected), test/package/exports-test.json (rejected), test/package/exports-test2.json (rejected), test/package/exports-test3.json (rejected), … and 20 more
+- `schemastore/pnpm-workspace.json::pnpm Workspace Specification (7)` — `test/pnpm-workspace/pnpm-workspace.yaml: ZodError: include.../pnpm-settings.yml: Invalid input: Key matching regex /../pnpm-settings.yml/ must match schema; inc…`
+  - cases: test/pnpm-workspace/pnpm-workspace.yaml (rejected), negative_test/pnpm-workspace/include-config-dependency-wildcard.yaml (accepted), negative_test/pnpm-workspace/include-delegation-type.yaml (accepted), negative_test/pnpm-workspace/virtual-store-type-env-empty.yaml (accepted), negative_test/pnpm-workspace/virtual-store-type-env-unbraced.yaml (accepted), negative_test/pnpm-workspace/virtual-store-type-unknown.yaml (accepted)
+- `schemastore/publiccode.json::JSON schema for publiccode.yml (7)` — `test/publiccode/deprecated-keys.json: ZodError: intendedAudience.countries.0: Invalid input: Should pass single schema. Passed 2; intendedAudience.countries.1: …`
+  - cases: test/publiccode/deprecated-keys.json (rejected), test/publiccode/extended.json (rejected), negative_test/publiccode/contract-without-contractors.json (accepted), negative_test/publiccode/contractors-with-community-maintenance.json (accepted), negative_test/publiccode/funding-organisation-without-name.json (accepted)
+- `schemastore/pyproject.json::JSON schema for Python project metadata and configuration (7)` — `test/pyproject/01-setuptools.toml: ZodError: project.name: Invalid input: Should NOT be valid against schema; project.readme: Invalid input: Should pass single …`
+  - cases: test/pyproject/01-setuptools.toml (rejected), test/pyproject/02-setuptools.toml (rejected), test/pyproject/03-setuptools.toml (rejected), test/pyproject/04-setuptools.toml (rejected), test/pyproject/05-setuptools.toml (rejected), test/pyproject/06-setuptools.toml (rejected), … and 64 more
+- `schemastore/ttheme-palette.json::ttheme palette (7)` — `test/ttheme-palette/gojo.toml: ZodError: subject: Invalid input: Should NOT be valid against schema`
+  - cases: test/ttheme-palette/gojo.toml (rejected), test/ttheme-palette/rasis.toml (rejected), test/ttheme-palette/rei-copy.toml (rejected), test/ttheme-palette/with-extras.toml (rejected), negative_test/ttheme-palette/uppercase-color.toml (accepted)
+- `schemastore/ttheme-work.json::ttheme work (7)` — `test/ttheme-work/evangelion.toml: ZodError: lead: Invalid input: Should NOT be valid against schema`
+  - cases: test/ttheme-work/evangelion.toml (rejected), negative_test/ttheme-work/danbooru-with-a-space.toml (accepted), negative_test/ttheme-work/sites-without-danbooru.toml (accepted)
+- `schemastore/typo3-rte-preset.json::TYPO3 CKEditor preset (7)` — `test/typo3-rte-preset/MySitepackage.yaml: ZodError: <root>: Invalid input`
+  - cases: test/typo3-rte-preset/MySitepackage.yaml (rejected), negative_test/typo3-rte-preset/toolbar-group-missing-items.yaml (accepted)
+
+#### 🚧 `false_reject` (41)
+
+41 distinct first-line errors; most common:
+
+- **1×** `test/airlock-microgateway-3.0/config.json: ZodError: apps.0.mappings.0.entry_path: Invalid input; apps.0.virtual_host: Invalid input; session: Invalid input`
+- **1×** `test/airlock-microgateway-3.1/config.json: ZodError: apps.0.mappings.0.entry_path: Invalid input; apps.0.virtual_host: Invalid input; session: Invalid input`
+- **1×** `test/airlock-microgateway-3.2/config.json: ZodError: apps.0.mappings.0.entry_path: Invalid input; apps.0.virtual_host: Invalid input; session: Invalid input`
+- **1×** `test/artifacthub-repo/full.json: ZodError: repositoryID: Invalid UUID`
+- **1×** `test/aspire-8.0/AWS.json: ZodError: resources.AspireSampleDevResources: Invalid input: Should pass single schema. Passed 4; resources.Frontend: Invalid input: S…`
+
+Per group:
+
+- `schemastore/airlock-microgateway-3.0.json::airlock-microgateway-3.0 (7)` — `test/airlock-microgateway-3.0/config.json: ZodError: apps.0.mappings.0.entry_path: Invalid input; apps.0.virtual_host: Invalid input; session: Invalid input`
+  - cases: test/airlock-microgateway-3.0/config.json (rejected)
+- `schemastore/airlock-microgateway-3.1.json::airlock-microgateway-3.1 (7)` — `test/airlock-microgateway-3.1/config.json: ZodError: apps.0.mappings.0.entry_path: Invalid input; apps.0.virtual_host: Invalid input; session: Invalid input`
+  - cases: test/airlock-microgateway-3.1/config.json (rejected)
+- `schemastore/airlock-microgateway-3.2.json::airlock-microgateway-3.2 (7)` — `test/airlock-microgateway-3.2/config.json: ZodError: apps.0.mappings.0.entry_path: Invalid input; apps.0.virtual_host: Invalid input; session: Invalid input`
+  - cases: test/airlock-microgateway-3.2/config.json (rejected)
+- `schemastore/artifacthub-repo.json::An Artifact Hub config file (7)` — `test/artifacthub-repo/full.json: ZodError: repositoryID: Invalid UUID`
+  - cases: test/artifacthub-repo/full.json (rejected), test/artifacthub-repo/repositoryID.json (rejected)
+- `schemastore/aspire-8.0.json::aspire-8.0 (7)` — `test/aspire-8.0/AWS.json: ZodError: resources.AspireSampleDevResources: Invalid input: Should pass single schema. Passed 4; resources.Frontend: Invalid input: S…`
+  - cases: test/aspire-8.0/AWS.json (rejected), test/aspire-8.0/AspireEventHub.json (rejected), test/aspire-8.0/AspireTestProject.json (rejected), test/aspire-8.0/AzureContainerApps.json (rejected), test/aspire-8.0/AzureFunctionsEndToEnd.json (rejected), test/aspire-8.0/AzureSearch.json (rejected), … and 61 more
+- `schemastore/assetlinks.json::Google Digital Assetlinks (7)` — `test/assetlinks/assetlinks.json: ZodError: 0.target: Invalid input: Should pass single schema. Passed 2; 1.target: Invalid input: Should pass single schema. Pas…`
+  - cases: test/assetlinks/assetlinks.json (rejected)
+- `schemastore/azure-deviceupdate-update-manifest-4.json::JSON Schema for Azure Device Update for IoT Hub 'Update Manifest' version 4.0 (7)` — `test/azure-deviceupdate-update-manifest-4/full-updatemanifest.json: ZodError: <root>: Invalid input: Should pass single schema. Passed 2`
+  - cases: test/azure-deviceupdate-update-manifest-4/full-updatemanifest.json (rejected), test/azure-deviceupdate-update-manifest-4/mini-updatemanifest.json (rejected)
+- `schemastore/azure-deviceupdate-update-manifest-5.json::JSON Schema for Azure Device Update for IoT Hub 'Update Manifest' version 4.0 (7)` — `test/azure-deviceupdate-update-manifest-5/full-updatemanifest.json: ZodError: <root>: Invalid input: Should pass single schema. Passed 2`
+  - cases: test/azure-deviceupdate-update-manifest-5/full-updatemanifest.json (rejected), test/azure-deviceupdate-update-manifest-5/mini-updatemanifest.json (rejected)
+- `schemastore/bootstraprc.json::JSON schema for Webpack's bootstrap-loader configuration file (7)` — `test/bootstraprc/bootstraprc-test.json: ZodError: <root>: Invalid input`
+  - cases: test/bootstraprc/bootstraprc-test.json (rejected), test/bootstraprc/bootstraprc-test2.json (rejected), test/bootstraprc/bootstraprc-test3.json (rejected)
+- `schemastore/bunfig.json::Bun configuration (7)` — `test/bunfig/bunfig-variants.toml: ZodError: serve.static.env: Invalid input: Should pass single schema. Passed 2`
+  - cases: test/bunfig/bunfig-variants.toml (rejected)
+- `schemastore/drone.json::Drone CI configuration file (7)` — `test/drone/environment_boolean_value.yml: ZodError: <root>: Invalid input: Should pass single schema. Passed 3`
+  - cases: test/drone/environment_boolean_value.yml (rejected), test/drone/kubernetes.json (rejected), test/drone/kubernetes_volumes.yaml (rejected), test/drone/secret.json (rejected), test/drone/secret_vault.json (rejected), test/drone/template.json (rejected), … and 2 more
+- `schemastore/flatpak-manifest.json::flatpak-builder manifest (7)` — `test/flatpak-manifest/com.example.MyApp.json: ZodError: <root>: Invalid input: Should pass single schema. Passed 2`
+  - cases: test/flatpak-manifest/com.example.MyApp.json (rejected), test/flatpak-manifest/com.example.ProprietaryApp.json (rejected), test/flatpak-manifest/org.example.LegacyApp.json (rejected), test/flatpak-manifest/org.example.Sdk.json (rejected)
+- `schemastore/fly.json::Fly.io config schema (fly.toml) (7)` — `test/fly/fly.json: ZodError: metrics: Invalid input: Should pass single schema. Passed 2; mounts: Invalid input: Should pass single schema. Passed 2; services: …`
+  - cases: test/fly/fly.json (rejected)
+- `schemastore/github-action.json::github-action (7)` — `test/github-action/composite-run-steps.json: ZodError: runs: Invalid input: Should pass single schema. Passed 3`
+  - cases: test/github-action/composite-run-steps.json (rejected), test/github-action/docker.json (rejected), test/github-action/javascript.json (rejected), test/github-action/output-id-runs.json (rejected), test/github-action/outputs-empty.json (rejected)
+- `schemastore/github-workflow.json::github-workflow (7)` — `test/github-workflow/1162.yaml: ZodError: jobs.check_run: Invalid input: Should pass single schema. Passed 2; jobs.check_run: Invalid input: Key matching regex …`
+  - cases: test/github-workflow/1162.yaml (rejected), test/github-workflow/1567.yaml (rejected), test/github-workflow/2579-1.yaml (rejected), test/github-workflow/2579-2.yaml (rejected), test/github-workflow/918.yaml (rejected), test/github-workflow/919.yaml (rejected), … and 38 more
+- `schemastore/host.json::JSON schema for Azure Functions host.json files (7)` — `test/host/host.v1.json: ZodError: <root>: Invalid input: Should pass single schema. Passed 2`
+  - cases: test/host/host.v1.json (rejected), test/host/host.v2.json (rejected), test/host/host.v2.servicebus-v5.json (rejected)
+- `schemastore/jscpd.json::jscpd (7)` — `test/jscpd/jscpd-current.json: ZodError: format: Invalid input: Should pass single schema. Passed 2`
+  - cases: test/jscpd/jscpd-current.json (rejected), test/jscpd/jscpd.json (rejected)
+- `schemastore/jscsrc.json::JSON schema for JSCS configuration files (7)` — `test/jscsrc/jscsrc-test.json: ZodError: disallowDanglingUnderscores: Invalid input: Should pass single schema. Passed 2; disallowEmptyBlocks: Invalid input: Sho…`
+  - cases: test/jscsrc/jscsrc-test.json (rejected)
+- `schemastore/maestro-flow.json::Maestro Flow (7)` — `test/maestro-flow/flow-commands.yaml: ZodError: <root>: Invalid input: Should pass single schema. Passed 2`
+  - cases: test/maestro-flow/flow-commands.yaml (rejected), test/maestro-flow/flow-control.yaml (rejected), test/maestro-flow/flow-device-and-media.yaml (rejected), test/maestro-flow/flow-header.yaml (rejected), test/maestro-flow/flow-hooks.yaml (rejected), test/maestro-flow/flow-login-helper.yaml (rejected), … and 2 more
+- `schemastore/minecraft-custom-main-menu-mod.json::Minecraft Custom Main Menu Mod Schema (7)` — `test/minecraft-custom-main-menu-mod/default.json: ZodError: other: Invalid input: Should NOT be valid against schema`
+  - cases: test/minecraft-custom-main-menu-mod/default.json (rejected), test/minecraft-custom-main-menu-mod/enigmatica2expert.json (rejected)
+- `schemastore/mprocs-0.6.4.json::mprocs Configuration Schema (7)` — `test/mprocs-0.6.4/0001.json: ZodError: procs.next.shell: Invalid input: Should pass single schema. Passed 2; procs.proxy.shell: Invalid input: Should pass singl…`
+  - cases: test/mprocs-0.6.4/0001.json (rejected), test/mprocs-0.6.4/0002.yml (rejected), test/mprocs-0.6.4/0003.yml (rejected), test/mprocs-0.6.4/0006.yml (rejected)
+- `schemastore/nodemon.json::JSON Schema for Nodemon Config (7)` — `test/nodemon/nodemon.json: ZodError: ignore: Invalid input: Should pass single schema. Passed 2; watch: Invalid input: Should pass single schema. Passed 2`
+  - cases: test/nodemon/nodemon.json (rejected)
+- `schemastore/now.json::now (7)` — `test/now/example.json: ZodError: alias: Invalid input: Should pass single schema. Passed 2`
+  - cases: test/now/example.json (rejected)
+- `schemastore/opensrm.json::OpenSRM (7)` — `test/opensrm/ai-gate-full.yaml: ZodError: <root>: Invalid input: Should pass single schema. Passed 2`
+  - cases: test/opensrm/ai-gate-full.yaml (rejected), test/opensrm/ai-gate-minimal.yaml (rejected), test/opensrm/api-full.yaml (rejected), test/opensrm/api-minimal.yaml (rejected), test/opensrm/stream.yaml (rejected), test/opensrm/template.yaml (rejected), … and 2 more
+- `schemastore/plagiarize-me.json::Plagiarize Me Configuration (7)` — `test/plagiarize-me/plagiarize-me.json: ZodError: merge.0: Invalid input: Should pass single schema. Passed 4; merge.1: Invalid input: Should pass single schema.…`
+  - cases: test/plagiarize-me/plagiarize-me.json (rejected)
+- `schemastore/prometheus.json::Prometheus (7)` — `test/prometheus/prometheus.json: ZodError: <root>: Invalid input`
+  - cases: test/prometheus/prometheus.json (rejected), test/prometheus/retention-compound-duration.yaml (rejected), test/prometheus/retention-disabled.yaml (rejected), test/prometheus/retention-percentage-disabled.yaml (rejected), test/prometheus/retention-percentage-max.yaml (rejected), test/prometheus/retention-percentage.yaml (rejected), … and 3 more
+- `schemastore/prometheus.rules.json::Prometheus Rules (7)` — `test/prometheus.rules/rules.json: ZodError: groups.0.rules.0: Invalid input: Should pass single schema. Passed 2; groups.0.rules.1: Invalid input: Should pass s…`
+  - cases: test/prometheus.rules/rules.json (rejected)
+- `schemastore/remarkrc.json::JSON schema for .remarkrc (7)` — `test/remarkrc/plugin-list.json: ZodError: plugins: Invalid input: Should pass single schema. Passed 2`
+  - cases: test/remarkrc/plugin-list.json (rejected), test/remarkrc/plugin-object.json (rejected)
+- `schemastore/replacement-transformer.json::Kustomize ReplacementTransformer (7)` — `test/replacement-transformer/replacement-path.yaml: ZodError: replacements.0: Invalid input: Should pass single schema. Passed 2`
+  - cases: test/replacement-transformer/replacement-path.yaml (rejected), test/replacement-transformer/replacement-sourceValue.yaml (rejected), test/replacement-transformer/replacement-transformer.yaml (rejected)
+- `schemastore/semantic-release.json::semantic-release Schema (7)` — `test/semantic-release/example1.json: ZodError: branches: Invalid input: Should pass single schema. Passed 2`
+  - cases: test/semantic-release/example1.json (rejected)
+- `schemastore/serve.json::serve.json (7)` — `test/serve/serve.json: ZodError: directoryListing: Invalid input: Should pass single schema. Passed 2`
+  - cases: test/serve/serve.json (rejected)
+- `schemastore/solidaritySchema.json::Solidarity (7)` — `test/solidaritySchema/solidarity.example.json: ZodError: requirements.Android.0: Invalid input: Should pass single schema. Passed 6; requirements.Android.1: Inv…`
+  - cases: test/solidaritySchema/solidarity.example.json (rejected)
+- `schemastore/template.json::JSON schema .NET template configuration (template.json). (7)` — `test/template/generatorstest.json: ZodError: symbols.KestrelPortGenerated: Invalid input: Should pass single schema. Passed 0; symbols.ThisYear: Invalid input: …`
+  - cases: test/template/generatorstest.json (rejected), test/template/starterweb.json (rejected)
+- `schemastore/tox.json::tox configuration (7)` — `test/tox/tox-deps.toml: ZodError: env_run_base.commands.0: Invalid input: Should pass single schema. Passed 2`
+  - cases: test/tox/tox-deps.toml (rejected), test/tox/tox-full.toml (rejected), test/tox/tox-product.toml (rejected)
+- `schemastore/travis.json::JSON schema for Travis CI configuration files (7)` — `test/travis/miscellaneous.json: ZodError: import: Invalid input: Should pass single schema. Passed 2`
+  - cases: test/travis/miscellaneous.json (rejected), test/travis/notification-array-object.json (rejected), test/travis/notification-object.json (rejected), test/travis/notification-secure-list.json (rejected), test/travis/notification-secure.json (rejected), test/travis/notification-single-line.json (rejected)
+- `schemastore/uxp-manifest-5.json::Adobe UXP plug-in manifest (7)` — `test/uxp-manifest-5/maximal.json: ZodError: entrypoints.0.label: Invalid input: Should pass single schema. Passed 2; entrypoints.0: Invalid input: Should pass s…`
+  - cases: test/uxp-manifest-5/maximal.json (rejected)
+- `schemastore/vs-nesting.json::JSON schema for Visual Studio's file nesting feature (7)` — `test/vs-nesting/default.json: ZodError: dependentFileProviders.remove: Invalid input: Should pass single schema. Passed 2`
+  - cases: test/vs-nesting/default.json (rejected)
+- `schemastore/webjob-publish-settings.json::JSON schema for Azure Webjobs configuration files (7)` — `test/webjob-publish-settings/continuous.json: ZodError: <root>: Invalid input: Should pass single schema. Passed 2`
+  - cases: test/webjob-publish-settings/continuous.json (rejected), test/webjob-publish-settings/on-demand.json (rejected), test/webjob-publish-settings/scheduled.json (rejected)
+- `schemastore/xs-app.json::SAP Application Router Configuration (7)` — `test/xs-app/xs-app.json: ZodError: errorPage.0: Invalid input: Should pass single schema. Passed 2; errorPage.1: Invalid input: Should pass single schema. Passe…`
+  - cases: test/xs-app/xs-app.json (rejected)
+- `schemastore/yamllint.json::yamllint (2020-12)` — `test/yamllint/apisix-dashboard.json: ZodError: rules.document-start: Invalid input: Should pass single schema. Passed 2; rules.line-length: Invalid input: Shoul…`
+  - cases: test/yamllint/apisix-dashboard.json (rejected), test/yamllint/buildx.json (rejected), test/yamllint/coreruleset.json (rejected), test/yamllint/jacket.json (rejected), test/yamllint/quoted-strings-consistent.yaml (rejected), test/yamllint/tektoncd-catalog.json (rejected), … and 1 more
+- `schemastore/zarf.json::zarf (2020-12)` — `test/zarf/zarf-config-file-example.yaml: Cannot read properties of undefined (reading 'forEach')`
+  - cases: test/zarf/zarf-config-file-example.yaml (rejected)
+
+#### 🙈 `false_accept` (172)
+
+172 distinct first-line errors; most common:
+
+- **1×** `accepted 'negative_test/abc-clinical-demand-forecast-1.0.0/abc-clinical-demand-forecast-missing-schema-property.json' though valid: false`
+- **1×** `accepted 'negative_test/abc-clinical-demand-forecast-2.0.0/abc-clinical-demand-forecast-missing-schema-property.json' though valid: false`
+- **1×** `accepted 'negative_test/abc-clinical-demand-forecast-3.0.0/abc-clinical-demand-forecast-missing-schema-property.json' though valid: false`
+- **1×** `accepted 'negative_test/abc-clinical-demand-forecast-4.0.0/abc-clinical-demand-forecast-missing-schema-property.json' though valid: false`
+- **1×** `accepted 'negative_test/abc-clinical-demand-forecast-6.1.0/abc-clinical-demand-forecast-time-series-chart-missing-text-style.json' though valid: false`
+
+Per group:
+
+- `schemastore/abc-clinical-demand-forecast-1.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `accepted 'negative_test/abc-clinical-demand-forecast-1.0.0/abc-clinical-demand-forecast-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-clinical-demand-forecast-1.0.0/abc-clinical-demand-forecast-missing-schema-property.json (accepted)
+- `schemastore/abc-clinical-demand-forecast-2.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `accepted 'negative_test/abc-clinical-demand-forecast-2.0.0/abc-clinical-demand-forecast-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-clinical-demand-forecast-2.0.0/abc-clinical-demand-forecast-missing-schema-property.json (accepted)
+- `schemastore/abc-clinical-demand-forecast-3.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `accepted 'negative_test/abc-clinical-demand-forecast-3.0.0/abc-clinical-demand-forecast-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-clinical-demand-forecast-3.0.0/abc-clinical-demand-forecast-missing-schema-property.json (accepted)
+- `schemastore/abc-clinical-demand-forecast-4.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `accepted 'negative_test/abc-clinical-demand-forecast-4.0.0/abc-clinical-demand-forecast-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-clinical-demand-forecast-4.0.0/abc-clinical-demand-forecast-missing-schema-property.json (accepted)
+- `schemastore/abc-clinical-demand-forecast-6.1.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `accepted 'negative_test/abc-clinical-demand-forecast-6.1.0/abc-clinical-demand-forecast-time-series-chart-missing-text-style.json' though valid: false`
+  - cases: negative_test/abc-clinical-demand-forecast-6.1.0/abc-clinical-demand-forecast-time-series-chart-missing-text-style.json (accepted)
+- `schemastore/abc-supply-plan-1.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-1.0.0/abc-suppply-plan-invalid-fractional-lot-size.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-1.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-1.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-10.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-10.0.0/abc-supply-plan-invalid-fractional-lot-size.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-10.0.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-10.0.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-10.1.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-10.1.0/abc-supply-plan-invalid-fractional-lot-size.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-10.1.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-10.1.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted), negative_test/abc-supply-plan-10.1.0/abc-supply-plan-invalid-targetmfcs-empty-array.json (accepted), negative_test/abc-supply-plan-10.1.0/abc-supply-plan-invalid-targetmfcs-too-many-items.json (accepted)
+- `schemastore/abc-supply-plan-11.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-11.0.0/abc-supply-plan-invalid-fractional-lot-size.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-11.0.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-11.0.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-11.1.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-11.1.0/abc-supply-plan-invalid-fractional-lot-size.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-11.1.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-11.1.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-11.2.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-11.2.0/abc-supply-plan-invalid-fractional-lot-size.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-11.2.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-11.2.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-11.3.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-11.3.0/abc-supply-plan-invalid-fractional-lot-size.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-11.3.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-11.3.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-11.4.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-11.4.0/abc-supply-plan-invalid-fractional-lot-size.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-11.4.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-11.4.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-12.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-12.0.0/abc-supply-plan-invalid-fractional-lot-size.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-12.0.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-12.0.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-13.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-13.0.0/abc-supply-plan-invalid-fractional-lot-size.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-13.0.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-13.0.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-14.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-14.0.0/abc-supply-plan-invalid-fractional-lot-size.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-14.0.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-14.0.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-14.1.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-14.1.0/abc-supply-plan-invalid-fractional-lot-size.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-14.1.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-14.1.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-14.2.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-14.2.0/abc-supply-plan-invalid-fractional-lot-size.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-14.2.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-14.2.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-14.3.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-14.3.0/abc-supply-plan-invalid-fractional-lot-size.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-14.3.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-14.3.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-14.4.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-14.4.0/abc-supply-plan-invalid-fractional-lot-size.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-14.4.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-14.4.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted), negative_test/abc-supply-plan-14.4.0/abc-supply-plan-material-without-demand-row.json (accepted)
+- `schemastore/abc-supply-plan-14.5.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-14.5.0/abc-supply-plan-allocation-chart-missing-text-style.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-14.5.0/abc-supply-plan-allocation-chart-missing-text-style.json (accepted), negative_test/abc-supply-plan-14.5.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-14.5.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted), negative_test/abc-supply-plan-14.5.0/abc-supply-plan-time-series-chart-missing-text-style.json (accepted)
+- `schemastore/abc-supply-plan-2.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-2.0.0/abc-suppply-plan-invalid-fractional-lot-size.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-2.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-2.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-3.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-3.0.0/abc-suppply-plan-invalid-fractional-lot-size.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-3.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-3.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-4.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-4.0.0/abc-suppply-plan-invalid-fractional-lot-size.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-4.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-4.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-5.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-5.0.0/abc-suppply-plan-invalid-fractional-lot-size.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-5.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-5.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-6.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-6.0.0/abc-suppply-plan-invalid-fractional-lot-size.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-6.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-6.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-7.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-7.0.0/abc-suppply-plan-invalid-fractional-lot-size.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-7.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-7.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-8.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-8.0.0/abc-suppply-plan-invalid-fractional-lot-size.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-8.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-8.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-9.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-9.0.0/abc-suppply-plan-invalid-fractional-lot-size.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-9.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-9.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/accelerator.json::accelerator (7)` — `accepted 'negative_test/accelerator/accelerator-invalid-engine-strategy.yaml' though valid: false`
+  - cases: negative_test/accelerator/accelerator-invalid-engine-strategy.yaml (accepted), negative_test/accelerator/accelerator-invalid-engine-transform-type.yaml (accepted), negative_test/accelerator/accelerator-invalid-include-ant-pattern.yaml (accepted), negative_test/accelerator/accelerator-invalid-options-datatype.yaml (accepted), negative_test/accelerator/accelerator-invalid-options-name.yaml (accepted)
+- `schemastore/act3.json::act3 configuration (7)` — `accepted 'negative_test/act3/invalid-workflow.yml' though valid: false`
+  - cases: negative_test/act3/invalid-workflow.yml (accepted)
+- `schemastore/allstar-config.json::allstar.yaml (7)` — `accepted 'negative_test/allstar-config/invalid-base-config.yaml' though valid: false`
+  - cases: negative_test/allstar-config/invalid-base-config.yaml (accepted), negative_test/allstar-config/legacy-schedule-property.yaml (accepted)
+- `schemastore/allstar-scorecard.json::Allstar Scorecard policy configuration (7)` — `accepted 'negative_test/allstar-scorecard/invalid-sarif-type.yaml' though valid: false`
+  - cases: negative_test/allstar-scorecard/invalid-sarif-type.yaml (accepted)
+- `schemastore/appsettings.json::JSON schema ASP.NET Core's appsettings.json file (7)` — `accepted 'negative_test/appsettings/serilog-1.json' though valid: false`
+  - cases: negative_test/appsettings/serilog-1.json (accepted), negative_test/appsettings/serilog-2.json (accepted)
+- `schemastore/asconfig-schema.json::JSON schema for asconfig.json (7)` — `accepted 'negative_test/asconfig-schema/unknown_property.json' though valid: false`
+  - cases: negative_test/asconfig-schema/unknown_property.json (accepted)
+- `schemastore/attw.json::attw configuration (7)` — `accepted 'negative_test/attw/incompatible-source.json' though valid: false`
+  - cases: negative_test/attw/incompatible-source.json (accepted)
+- `schemastore/aurora-1.0.json::Aurora Agile Meta Framework (7)` — `accepted 'negative_test/aurora-1.0/invalid-http-method.aurora.yaml' though valid: false`
+  - cases: negative_test/aurora-1.0/invalid-http-method.aurora.yaml (accepted), negative_test/aurora-1.0/invalid-index-type.aurora.yaml (accepted), negative_test/aurora-1.0/invalid-property-type.aurora.yaml (accepted), negative_test/aurora-1.0/invalid-relationship-type.aurora.yaml (accepted), negative_test/aurora-1.0/invalid-resolve-type.aurora.yaml (accepted)
+- `schemastore/aurora-2.0.json::Aurora Agile Meta Framework (7)` — `accepted 'negative_test/aurora-2.0/invalid-additional-api-excluded-layers-duplicate.aurora.yaml' though valid: false`
+  - cases: negative_test/aurora-2.0/invalid-additional-api-excluded-layers-duplicate.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-additional-api-excluded-layers-empty.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-additional-api-excluded-layers-unknown-layer.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-array-element-type.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-encrypted-type.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-excluded-operation-duplicate-layers.aurora.yaml (accepted), … and 22 more
+- `schemastore/ava.json::AVA Config Schema (7)` — `accepted 'negative_test/ava/require-empty-argument-array.json' though valid: false`
+  - cases: negative_test/ava/require-empty-argument-array.json (accepted), negative_test/ava/watch-mode-ignore-changes-not-array.json (accepted)
+- `schemastore/aws-cdk-appconfig-featureflags-1.0.0.json::aws-cdk-appconfig-featureflags-1.0.0 (7)` — `accepted 'negative_test/aws-cdk-appconfig-featureflags-1.0.0/featureflags.appConfig.json' though valid: false`
+  - cases: negative_test/aws-cdk-appconfig-featureflags-1.0.0/featureflags.appConfig.json (accepted)
+- `schemastore/azure-deviceupdate-import-manifest-4.0.json::JSON Schema for Azure Device Update for IoT Hub 'Import Manifest' version 4.0 (7)` — `accepted 'negative_test/azure-deviceupdate-import-manifest-4.0/invalidstep-importmanifest.json' though valid: false`
+  - cases: negative_test/azure-deviceupdate-import-manifest-4.0/invalidstep-importmanifest.json (accepted), negative_test/azure-deviceupdate-import-manifest-4.0/nosteps-importmanifest.json (accepted), negative_test/azure-deviceupdate-import-manifest-4.0/toomanycompatinfo-importmanifest.json (accepted)
+- `schemastore/babelrc.json::JSON schema for Babel 6+ configuration files (7)` — `accepted 'negative_test/babelrc/babel-7-13-options.json' though valid: false`
+  - cases: negative_test/babelrc/babel-7-13-options.json (accepted)
+- `schemastore/bigconfig.json::Bigconfig (7)` — `accepted 'negative_test/bigconfig/invalid-row-creation-time.yaml' though valid: false`
+  - cases: negative_test/bigconfig/invalid-row-creation-time.yaml (accepted), negative_test/bigconfig/invalid-saved-metric-def.yaml (accepted), negative_test/bigconfig/invalid-tag-definitions.yaml (accepted), negative_test/bigconfig/invalid-tag-deployments.yaml (accepted)
+- `schemastore/bigquery-table.json::bigquery-table (7)` — `accepted 'negative_test/bigquery-table/range-element-type-wrong-value.bigquery.json' though valid: false`
+  - cases: negative_test/bigquery-table/range-element-type-wrong-value.bigquery.json (accepted), negative_test/bigquery-table/range-missing-element-type.bigquery.json (accepted)
+- `schemastore/bmml.json::BMML Business Model v2 (7)` — `accepted 'negative_test/bmml/bmml.yaml' though valid: false`
+  - cases: negative_test/bmml/bmml.yaml (accepted)
+- `schemastore/bosh-deploy-config.json::bosh-deploy-config (7)` — `accepted 'negative_test/bosh-deploy-config/exclude-only.yaml' though valid: false`
+  - cases: negative_test/bosh-deploy-config/exclude-only.yaml (accepted), negative_test/bosh-deploy-config/include-and-exclude.yaml (accepted), negative_test/bosh-deploy-config/include-only.yaml (accepted), negative_test/bosh-deploy-config/invalid-flag-and-exclude.yaml (accepted), negative_test/bosh-deploy-config/invalid-flag-and-include.yaml (accepted), negative_test/bosh-deploy-config/invalid-flag-only.yaml (accepted), … and 1 more
+- `schemastore/bosh-ops-file.json::BOSH Ops File (7)` — `accepted 'negative_test/bosh-ops-file/missing-type.yaml' though valid: false`
+  - cases: negative_test/bosh-ops-file/missing-type.yaml (accepted), negative_test/bosh-ops-file/remove-missing-path.yaml (accepted), negative_test/bosh-ops-file/replace-missing-path.yaml (accepted), negative_test/bosh-ops-file/replace-missing-value.yaml (accepted)
+- `schemastore/buf.gen.json::buf.gen.yaml (7)` — `accepted 'negative_test/buf.gen/buf.gen.v1.unknown-top-level-key.yaml' though valid: false`
+  - cases: negative_test/buf.gen/buf.gen.v1.unknown-top-level-key.yaml (accepted), negative_test/buf.gen/buf.gen.v2.unknown-top-level-key.yaml (accepted)
+- `schemastore/buf.json::buf.yaml (7)` — `accepted 'negative_test/buf/buf.unknown-top-level-key.yaml' though valid: false`
+  - cases: negative_test/buf/buf.unknown-top-level-key.yaml (accepted), negative_test/buf/buf.v2.unknown-top-level-key.yaml (accepted)
+- `schemastore/bukkit-plugin.json::JSON schema for Bukkit Plugin YAML (7)` — `accepted 'negative_test/bukkit-plugin/provides-invalid-name.yml' though valid: false`
+  - cases: negative_test/bukkit-plugin/provides-invalid-name.yml (accepted)
+- … and 122 more
 

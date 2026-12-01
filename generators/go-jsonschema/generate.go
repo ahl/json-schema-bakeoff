@@ -15,11 +15,11 @@ package main
 // stack overflow on a recursive schema is fatal and unrecoverable in Go).
 // So `generate` is a parent that writes a plan file and runs itself as a
 // `worker` over it; the worker reports each schema's status on stdout as it
-// goes, and when it dies — or stalls past the per-schema timeout — the
-// parent records that one schema as a `panic` and restarts the worker at
-// the next index. The degenerate case is one invocation per schema, which
-// is exactly the per-schema fallback, but only for as many schemas as
-// actually crash.
+// goes, and when it dies, stalls past the per-schema timeout, or stops
+// itself past the memory limit, the parent records that one schema as a
+// `panic` and restarts the worker at the next index. The degenerate case is
+// one invocation per schema, which is exactly the per-schema fallback, but
+// only for as many schemas as actually crash.
 //
 // Root type naming: the tool names the root type after the schema's file
 // name unless a `--schema-root-type` mapping matches the schema's `$id`, so
@@ -45,6 +45,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"runtime/debug"
+	"runtime/metrics"
 	"sort"
 	"strconv"
 	"strings"
@@ -58,6 +59,21 @@ var yamlExtensions = []string{".yml", ".yaml"}
 
 // How long one schema gets before the parent calls it a hang.
 const generateTimeout = 60 * time.Second
+
+// The most memory a worker may hold before it stops itself, the same limit
+// the Rust generators' supervisors use. Some SchemaStore schemas grow past
+// 16 GiB within the timeout, which is more than a CI runner has.
+const memoryLimit = 8 << 30
+
+// The exit status of a worker stopped for memory.
+const memoryExit = 86
+
+// What a schema that reaches either limit records. A schema that never
+// finishes can reach either one first depending on the machine, so both
+// record the same message, and neither keeps the worker's stderr, since how
+// much of it there is depends on how far the worker got.
+var killMessage = fmt.Sprintf("exceeded %d s or %d GiB of memory; the generator process was killed",
+	int(generateTimeout.Seconds()), memoryLimit>>30)
 
 // Caps on text that ends up in results.json.
 const (
@@ -150,10 +166,10 @@ func runWorkers(planPath, outDir string, plan []planEntry) []status {
 	statuses := make([]status, 0, len(plan))
 	for len(statuses) < len(plan) {
 		start := len(statuses)
-		done, died := runWorker(self, planPath, outDir, plan, start)
+		done, died, blame := runWorker(self, planPath, outDir, plan, start)
 		statuses = append(statuses, done...)
-		if len(statuses) >= len(plan) {
-			break
+		if len(statuses) >= len(plan) || !blame {
+			continue
 		}
 		// The schema at the cursor took the worker down (or hung).
 		statuses = append(statuses, status{
@@ -169,8 +185,8 @@ func runWorkers(planPath, outDir string, plan []planEntry) []status {
 
 // runWorker runs one worker from `start` and returns the statuses it
 // reported, in order, plus a description of how it ended if it stopped
-// early.
-func runWorker(self, planPath, outDir string, plan []planEntry, start int) ([]status, string) {
+// early and whether the schema at the cursor is to blame.
+func runWorker(self, planPath, outDir string, plan []planEntry, start int) ([]status, string, bool) {
 	cmd := exec.Command(self, "worker", planPath, outDir, strconv.Itoa(start))
 	stdout, err := cmd.StdoutPipe()
 	if err != nil {
@@ -197,6 +213,9 @@ func runWorker(self, planPath, outDir string, plan []planEntry, start int) ([]st
 		ready    bool
 		timedOut bool
 	)
+	// The schema at the cursor gets `generateTimeout` from the moment the
+	// worker reaches it. Stray output doesn't extend it.
+	deadline := time.Now().Add(generateTimeout)
 	for len(out) < len(plan)-start {
 		select {
 		case line, ok := <-lines:
@@ -212,26 +231,31 @@ func runWorker(self, planPath, outDir string, plan []planEntry, start int) ([]st
 			switch {
 			case wl.Ready != nil:
 				ready = *wl.Ready == start
+				deadline = time.Now().Add(generateTimeout)
 			case wl.Index != nil:
 				i := *wl.Index
 				if i != start+len(out) {
 					fatalf("worker reported schema %d, expected %d", i, start+len(out))
 				}
 				out = append(out, status{Key: plan[i].Key, Status: wl.Status, Message: wl.Message})
+				deadline = time.Now().Add(generateTimeout)
 			}
-		case <-time.After(generateTimeout):
+		case <-time.After(time.Until(deadline)):
 			timedOut = true
 			goto reap
 		}
 	}
 
 reap:
+	// The schema the worker was on when we decided to kill it.
+	blamed := start + len(out)
 	if timedOut {
 		_ = cmd.Process.Kill()
 	}
-	waitErr := cmd.Wait()
 	// Drain whatever landed while we were deciding to give up: a status
-	// that arrived late is still a real answer.
+	// that arrived late is still a real answer. The reader reaches EOF once
+	// the worker is gone. This comes before `Wait`, which closes the pipe and
+	// would discard anything still unread.
 	for line := range lines {
 		var wl workerLine
 		if err := json.Unmarshal([]byte(line), &wl); err == nil && wl.Index != nil &&
@@ -239,6 +263,7 @@ reap:
 			out = append(out, status{Key: plan[*wl.Index].Key, Status: wl.Status, Message: wl.Message})
 		}
 	}
+	waitErr := cmd.Wait()
 
 	if start+len(out) < len(plan) && !ready && len(out) == 0 {
 		// The worker never got as far as its first schema: that is a bug in
@@ -246,10 +271,23 @@ reap:
 		fatalf("the worker never started at %d: %v; stderr: %s", start, waitErr,
 			tail(strings.TrimSpace(errText.String()), maxStderrTail))
 	}
+	var exitErr *exec.ExitError
+	memory := errors.As(waitErr, &exitErr) && exitErr.ExitCode() == memoryExit
+	if timedOut && start+len(out) != blamed {
+		// The worker finished the schema just before the kill landed.
+		return out, "", false
+	}
+	if timedOut || memory {
+		// Memory the worker kept from earlier schemas counts toward the
+		// limit, so a fresh worker retries the schema. A schema is recorded
+		// as stopped for memory only when it alone passes the limit.
+		if memory && len(out) > 0 {
+			return out, "", false
+		}
+		return out, killMessage, true
+	}
 	how := "the generator exited without reporting this schema"
-	if timedOut {
-		how = fmt.Sprintf("the generator did not finish within %s", generateTimeout)
-	} else if waitErr != nil {
+	if waitErr != nil {
 		how = fmt.Sprintf("the generator died: %v", waitErr)
 	}
 	// A worker that died for real left its runtime stack on stderr, which is
@@ -258,7 +296,7 @@ reap:
 	if t := crashExcerpt(scrubStack(errText.String())); t != "" {
 		how += "; stderr: " + t
 	}
-	return out, how
+	return out, how, true
 }
 
 // ----------------------------------------------------------------- worker
@@ -294,6 +332,7 @@ func cmdWorker(planPath, outDir, startArg string) {
 		fatalf("parsing %s: %v", planPath, err)
 	}
 
+	go watchMemory()
 	emitJSON(os.Stdout, map[string]any{"ready": start})
 	for i := start; i < len(plan); i++ {
 		st, msg := generateOne(outDir, plan[i])
@@ -302,6 +341,23 @@ func cmdWorker(planPath, outDir, startArg string) {
 			"status":  st,
 			"message": truncate(msg, maxMessageLen),
 		})
+	}
+}
+
+// watchMemory stops the worker once the memory the Go runtime holds from the
+// OS passes memoryLimit. The parent can't read a child's footprint on macOS
+// without cgo, so the worker watches itself; the runtime preempts the
+// generating goroutine, so the check runs however busy the tool is.
+func watchMemory() {
+	samples := []metrics.Sample{
+		{Name: "/memory/classes/total:bytes"},
+		{Name: "/memory/classes/heap/released:bytes"},
+	}
+	for range time.Tick(50 * time.Millisecond) {
+		metrics.Read(samples)
+		if samples[0].Value.Uint64()-samples[1].Value.Uint64() > memoryLimit {
+			os.Exit(memoryExit)
+		}
 	}
 }
 
@@ -450,7 +506,7 @@ func crashExcerpt(stderr string) string {
 		}
 		// The banners the runtime writes: an unrecovered panic, a fatal
 		// error (stack overflow, out of memory), or a signal it reports
-		// itself ("SIGQUIT: quit" for the kill the stall timeout sends).
+		// itself.
 		if strings.HasPrefix(line, "panic:") || strings.HasPrefix(line, "fatal error:") ||
 			strings.HasPrefix(line, "SIG") {
 			return truncate(text[at:], maxStderrTail)

@@ -8,7 +8,7 @@ the unmarshaller rather than left to the type system. The flip side is that a
 root with no `type` keyword produces no root type at all, and the combinators
 collapse into a merged type or `interface{}`.
 
-_generated 2026-11-22T03:50:44Z_
+_generated 2026-11-30T22:25:12Z_
 
 **14 of 540 standard groups pass (2.6%)**
 
@@ -647,4 +647,411 @@ Per group:
 
 - `dynamicRef.json::A $dynamicRef to a $dynamicAnchor in the same schema resource behaves like a normal $ref to an $anchor (v1)` — `accepted 'An array containing non-strings is invalid' though valid: false`
   - cases: An array containing non-strings is invalid (accepted)
+
+## SchemaStore
+
+| ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Pass rate |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 351 | 149 | 31 | 8 | 0 | 114 | 110 | 6 | 769 | 45.6% |
+
+### Per-case match rate
+
+| Matched | Reached run | Rate (reached) | Total cases | Rate (all) |
+|---:|---:|---:|---:|---:|
+| 1561 | 2094 | 74.5% | 3954 | 39.5% |
+
+### Chart
+
+| File | ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Per group |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| schemastore/a* | 63 | 31 | 4 | 1 | 0 | 11 | 13 | 1 | 124 | ✅✅✅✅✅✅✅✅✅🙈✅✅✅✅✅✅❌❌✅🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈✅🤯✅🙈✅✅✅🦀✅🦀🦀✅✅✅🙈✅✅✅✅✅✅✅✅🦀🦀🦀🙈🙈✅✅✅✅✅🙈✅✅✅✅✅✅🦀✅✅✅❌🚧❌✅🦀✅✅❌✅✅✅🙈✅🚧🚧🚧🤪🦀🦀🦀✅❌❌❌❌✅✅✅❌❌❌❌✅✅✅✅✅ |
+| schemastore/b* | 11 | 8 | 2 | 0 | 0 | 11 | 5 | 0 | 37 | ❌❌✅🦀🦀🙈🦀🦀✅❌🦀🦀🦀🦀🦀🦀🚧✅✅✅🙈🙈🙈✅🦀🙈🙈🚧❌✅❌✅✅✅✅🙈🙈 |
+| schemastore/c* | 21 | 13 | 2 | 0 | 0 | 10 | 11 | 0 | 57 | 🙈✅✅🦀✅❌✅🦀✅🙈❌🦀✅🙈🙈✅❌🦀❌❌✅🙈✅🙈❌✅🙈🦀✅🙈🦀🙈🦀❌✅❌🙈🙈✅✅🚧❌✅❌✅🦀🦀❌✅✅🙈✅🙈🚧✅✅🦀 |
+| schemastore/d* | 33 | 3 | 1 | 2 | 0 | 2 | 5 | 0 | 46 | 🦀🦀🙈✅🚧✅✅🤪❌✅❌✅✅✅✅✅✅✅✅✅✅🤪✅✅✅❌✅✅✅❌✅✅🙈✅✅✅✅✅✅✅✅❌✅🙈✅✅ |
+| schemastore/e* | 23 | 42 | 0 | 0 | 0 | 4 | 9 | 0 | 78 | ✅✅🦀✅✅🙈🙈🙈🙈🙈🙈✅✅✅🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈✅✅✅🙈🙈🙈🙈🙈🙈✅✅✅🙈🙈🙈✅✅✅🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈✅✅✅❌🦀✅✅✅🦀✅🦀❌❌❌❌❌❌❌❌ |
+| schemastore/f* | 2 | 0 | 1 | 0 | 0 | 1 | 6 | 0 | 10 | 🦀❌❌✅❌🚧❌❌❌✅ |
+| schemastore/g* | 27 | 7 | 0 | 0 | 0 | 2 | 3 | 0 | 39 | ✅✅✅✅🦀❌❌✅✅✅✅✅✅🙈✅🙈✅🙈✅🙈🦀✅✅🙈✅❌✅✅✅🙈✅✅🙈✅✅✅✅✅✅ |
+| schemastore/h* | 16 | 1 | 2 | 0 | 0 | 1 | 2 | 0 | 22 | ✅✅✅✅✅✅✅✅✅❌🙈🚧🚧✅✅✅✅✅✅❌✅🦀 |
+| schemastore/i* | 2 | 2 | 0 | 0 | 0 | 1 | 0 | 0 | 5 | ✅🙈✅🙈🦀 |
+| schemastore/j* | 4 | 2 | 0 | 0 | 0 | 10 | 4 | 0 | 20 | 🦀🦀❌❌❌✅🦀🦀🦀🦀🦀🦀✅🦀✅✅❌🦀🙈🙈 |
+| schemastore/k* | 5 | 0 | 0 | 0 | 0 | 1 | 2 | 5 | 13 | ✅✅✅🤯🤯🤯🤯🤯✅✅❌❌🦀 |
+| schemastore/l* | 8 | 4 | 1 | 0 | 0 | 6 | 2 | 0 | 21 | ✅❌🦀✅✅✅🚧✅🦀🦀✅🙈🦀🦀✅❌✅🙈🦀🙈🙈 |
+| schemastore/m* | 22 | 5 | 3 | 0 | 0 | 8 | 8 | 0 | 46 | 🙈🦀🙈✅✅🦀❌❌❌🙈🦀✅🙈✅❌🚧✅✅✅✅🚧✅✅🦀❌✅✅✅✅🦀🙈✅✅🦀🦀✅❌✅✅✅🚧🦀✅❌❌✅ |
+| schemastore/n* | 11 | 0 | 2 | 1 | 0 | 0 | 1 | 0 | 15 | 🚧❌🚧✅✅✅✅🤪✅✅✅✅✅✅✅ |
+| schemastore/o* | 11 | 2 | 0 | 0 | 0 | 2 | 0 | 0 | 15 | ✅✅✅🙈✅✅✅✅🦀🙈🦀✅✅✅✅ |
+| schemastore/p* | 20 | 6 | 2 | 0 | 0 | 12 | 9 | 0 | 49 | ❌✅✅✅✅🙈✅🦀🚧✅🦀🦀🦀❌🦀✅✅✅✅🦀🦀🚧❌✅✅✅🙈❌🙈✅🦀❌✅🦀❌🦀🦀✅✅🦀✅❌🙈✅🙈🙈✅❌❌ |
+| schemastore/q* | 2 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 4 | ✅🙈🦀✅ |
+| schemastore/r* | 7 | 1 | 2 | 0 | 0 | 4 | 6 | 0 | 20 | ✅✅❌✅❌❌✅❌✅🙈🚧🦀🦀✅🦀❌✅🚧🦀❌ |
+| schemastore/s* | 33 | 6 | 2 | 0 | 0 | 7 | 8 | 0 | 56 | 🙈✅✅🙈✅❌✅✅✅✅✅✅✅✅✅✅✅✅❌✅❌❌❌❌🦀🙈🦀✅✅✅🦀🙈✅✅✅🙈🦀✅✅✅❌🦀🚧🚧🙈✅✅✅✅🦀✅🦀❌✅✅✅ |
+| schemastore/t* | 13 | 11 | 5 | 2 | 0 | 5 | 9 | 0 | 45 | ✅❌🦀🦀✅✅🙈🙈🙈🙈🚧✅❌✅❌✅❌🚧✅🦀🦀🙈🚧🦀❌❌✅✅❌✅🙈❌❌✅🚧✅🙈🤪🙈🤪🙈🙈🚧✅🙈 |
+| schemastore/u* | 5 | 0 | 0 | 0 | 0 | 2 | 2 | 0 | 9 | ✅🦀❌✅✅✅❌✅🦀 |
+| schemastore/v* | 7 | 0 | 0 | 0 | 0 | 4 | 4 | 0 | 15 | ✅✅🦀❌❌🦀❌❌🦀✅✅✅✅✅🦀 |
+| schemastore/w* | 5 | 4 | 1 | 0 | 0 | 2 | 0 | 0 | 12 | 🙈✅🦀🚧🦀🙈✅✅✅✅🙈🙈 |
+| schemastore/x* | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 🦀 |
+| schemastore/y* | 0 | 0 | 1 | 0 | 0 | 3 | 0 | 0 | 4 | 🦀🦀🚧🦀 |
+| schemastore/z* | 0 | 0 | 0 | 2 | 0 | 3 | 1 | 0 | 6 | 🦀🤪🦀🤪❌🦀 |
+| **Total** | **351** | **149** | **31** | **8** | **0** | **114** | **110** | **6** | **769** |  |
+
+### Failures
+
+#### 🤯 `generation_panic` (6)
+
+1 distinct first-line errors; most common:
+
+- **6×** `exceeded 60 s or 8 GiB of memory; the generator process was killed`
+
+Per group:
+
+- `schemastore/accelerator.json::accelerator (7)` — `exceeded 60 s or 8 GiB of memory; the generator process was killed`
+- `schemastore/kestra-0.18.0.json::kestra-0.18.0 (7)` — `exceeded 60 s or 8 GiB of memory; the generator process was killed`
+- `schemastore/kestra-0.18.1.json::kestra-0.18.1 (7)` — `exceeded 60 s or 8 GiB of memory; the generator process was killed`
+- `schemastore/kestra-0.18.2.json::kestra-0.18.2 (7)` — `exceeded 60 s or 8 GiB of memory; the generator process was killed`
+- `schemastore/kestra-0.18.3.json::kestra-0.18.3 (7)` — `exceeded 60 s or 8 GiB of memory; the generator process was killed`
+- `schemastore/kestra-0.19.0.json::kestra-0.19.0 (7)` — `exceeded 60 s or 8 GiB of memory; the generator process was killed`
+
+#### ❌ `generation_error` (110)
+
+68 distinct first-line errors; most common:
+
+- **33×** `error parsing from file <schema>: cannot load schema`
+- **3×** `cannot add struct field: could not generate type with scope 'RootAuth': could not follow $ref "rc3-auth-0.0.3.json" to file "rc3-auth-0.0.3.json": cannot load s…`
+- **3×** `could not follow $ref "schema-org-thing.json" to file "schema-org-thing.json": cannot load schema`
+- **2×** `cannot add struct field: could not generate type with scope 'ABCInventoryBuildTransactionTransactionData': cannot add struct field: could not generate type with…`
+- **2×** `cannot add struct field: could not generate type with scope 'ColumnDefUnique': could not merge anyOf types: types list is empty`
+
+Per group:
+
+- `schemastore/abc-inventory-module-data-5.3.0.json::ABCInventoryModuleData JSON Schema (7)` — `cannot add struct field: could not generate type with scope 'ABCInventoryBuildTransactionTransactionData': cannot add struct field: could not generate type with…`
+- `schemastore/abc-inventory-module-data-5.4.0.json::ABCInventoryModuleData JSON Schema (7)` — `cannot add struct field: could not generate type with scope 'ABCInventoryBuildTransactionTransactionData': cannot add struct field: could not generate type with…`
+- `schemastore/app-config.json::Application Configuration Schema (7)` — `error parsing from file <schema>: cannot load schema`
+- `schemastore/appsettings.json::JSON schema ASP.NET Core's appsettings.json file (7)` — `cannot add struct field: could not generate type with scope 'SerilogAuditTo': could not merge allOf types: types list is empty`
+- `schemastore/asconfig-schema.json::JSON schema for asconfig.json (7)` — `cannot add struct field: could not generate type with scope 'CompilerOptionsBindings': definition does not exist in schema: "compilerOptions/properties/bindings…`
+- `schemastore/azure-deviceupdate-import-manifest-4.0.json::JSON Schema for Azure Device Update for IoT Hub 'Import Manifest' version 4.0 (7)` — `cannot add struct field: could not generate type with scope 'InlineStepFiles': could not follow $ref "azure-deviceupdate-manifest-definitions-4.0.json#/definiti…`
+- `schemastore/azure-deviceupdate-import-manifest-5.0.json::JSON Schema for Azure Device Update for IoT Hub 'Import Manifest' version 5.0 (7)` — `cannot add struct field: could not generate type with scope 'InlineStepFiles': could not follow $ref "azure-deviceupdate-manifest-definitions-5.0.json#/definiti…`
+- `schemastore/azure-deviceupdate-update-manifest-4.json::JSON Schema for Azure Device Update for IoT Hub 'Update Manifest' version 4.0 (7)` — `cannot add struct field: could not generate type with scope 'FullUpdateManifestCompatibility': could not follow $ref "azure-deviceupdate-manifest-definitions-4.…`
+- `schemastore/azure-deviceupdate-update-manifest-5.json::JSON Schema for Azure Device Update for IoT Hub 'Update Manifest' version 4.0 (7)` — `cannot add struct field: could not generate type with scope 'FullUpdateManifestCompatibility': could not follow $ref "azure-deviceupdate-manifest-definitions-5.…`
+- `schemastore/azure-iot-edge-deployment-template-1.0.json::JSON schema for Azure IoT Edge Deployment Template version 1.0 (7)` — `could not follow $ref "azure-iot-edge-deployment-1.0.json#/definitions/env" to file "azure-iot-edge-deployment-1.0.json": cannot load schema`
+- `schemastore/azure-iot-edge-deployment-template-2.0.json::JSON schema for Azure IoT Edge Deployment Template version 2.0 (7)` — `could not follow $ref "azure-iot-edge-deployment-2.0.json#/definitions/env" to file "azure-iot-edge-deployment-2.0.json": cannot load schema`
+- `schemastore/azure-iot-edge-deployment-template-3.0.json::JSON schema for Azure IoT Edge Deployment Template version 3.0 (Edge Agent schema v1.1 + Edge Hub schema v1.1 ) (7)` — `cannot add struct field: could not generate type with scope 'ModuleSettingsImage': could not follow $ref "azure-iot-edgeagent-deployment-1.1.json#/definitions/m…`
+- `schemastore/azure-iot-edge-deployment-template-4.0.json::JSON schema for Azure IoT Edge Deployment Template version 4.0 (Edge Agent schema v1.1 + Edge Hub schema v1.2 ) (7)` — `cannot add struct field: could not generate type with scope 'ModuleSettingsImage': could not follow $ref "azure-iot-edgeagent-deployment-1.1.json#/definitions/m…`
+- `schemastore/babelrc.json::JSON schema for Babel 6+ configuration files (7)` — `error parsing from file <schema>: cannot load schema`
+- `schemastore/bamboo-spec.json::Bamboo CI Specification (7)` — `cannot add struct field: could not generate type with scope 'JobArtifacts': definition does not exist in schema: "job/definitions/artifact" (from ref "#/definit…`
+- `schemastore/bootstraprc.json::JSON schema for Webpack's bootstrap-loader configuration file (7)` — `cannot add struct field: could not generate type with scope 'Root_1ExtractStyles': definition does not exist in schema: "extractStyling/properties/extractStyles…`
+- `schemastore/bun-lock.json::Bun.lock file (7)` — `error parsing from file <schema>: cannot load schema`
+- `schemastore/bunfig.json::Bun configuration (7)` — `cannot add struct field: could not generate type with scope 'RootInstall': cannot add struct field: could not generate type with scope 'RootInstallScopes': cann…`
+- `schemastore/catalog-info.json::catalog-info (7)` — `cannot add struct field: could not generate type with scope 'EntityRelations': definition does not exist in schema: "common/definitions/relation" (from ref "#/d…`
+- `schemastore/cheatsheets.json::A cheatsheet config schema (7)` — `cannot add struct field: could not generate type with scope 'RootCheatpaths': cannot add struct field: could not generate type with scope 'RootCheatpathsElemPat…`
+- `schemastore/cibuildwheel.json::cibuildwheel (7)` — `cannot add struct field: could not generate type with scope 'RootTool': cannot add struct field: could not generate type with scope 'RootToolCibuildwheel': coul…`
+- `schemastore/clang-format-18.x.json::.clang-format config (7)` — `cannot add struct field: could not generate type with scope 'RootRawStringFormats': cannot add struct field: could not generate type with scope 'RootRawStringFo…`
+- `schemastore/clang-format-21.x.json::.clang-format config (7)` — `cannot add struct field: could not generate type with scope 'RootAlwaysBreakAfterReturnType': cannot generate referenced type: value must point to definition wi…`
+- `schemastore/claude-code-launch.json::launch configuration (7)` — `error parsing from file <schema>: cannot load schema`
+- `schemastore/cloudify.json::Blueprint (7)` — `cannot add struct field: could not generate type with scope 'NodeTypeCloudifyAzureNodesNetworkLoadBalancerProbeInterfacesCloudifyInterfacesLifecycle': cannot ad…`
+- `schemastore/codecov.json::JSON schema for Codecov configuration files (7)` — `cannot add struct field: could not generate type with scope 'RootCoverage': cannot add struct field: could not generate type with scope 'RootCoverageStatus': ca…`
+- `schemastore/commitlintrc.json::commitlintrc (7)` — `error parsing from file <schema>: cannot load schema`
+- `schemastore/compilerconfig.json::compilerconfig (7)` — `cannot add struct field: could not generate type with scope 'BabelOptionsMinify': could not follow $ref "compilerdefaults.json#/definitions/javascriptMinify" to…`
+- `schemastore/component.json::JSON schema for component.json files (7)` — `cannot add struct field: could not generate type with scope 'RootDevelopment': cannot generate referenced type: value must point to definition within file: '#'`
+- `schemastore/dependabot-2.0.json::GitHub Dependabot v2 config (7)` — `cannot add struct field: could not generate type with scope 'MultiEcosystemGroupCommitMessage': cannot add struct field: could not generate type with scope 'Mul…`
+- `schemastore/deployed.json::deployed cli (7)` — `error parsing from file <schema>: cannot load schema`
+- `schemastore/dofigen.json::Dofigen (7)` — `cannot add struct field: could not generate type with scope 'CopyExclude': could not merge anyOf types: types list is empty`
+- `schemastore/drone.json::Drone CI configuration file (7)` — `cannot add struct field: could not generate type with scope 'PipelineKubernetesDnsConfig': could not follow $ref "kubernetes-definitions.json#/definitions/io.k8…`
+- `schemastore/drupal-recipe.json::New recipe (7)` — `error parsing from file <schema>: cannot load schema`
+- `schemastore/eslintrc.json::JSON schema for ESLint configuration files (7)` — `cannot add struct field: could not generate type with scope 'RootOverrides': cannot add struct field: could not generate type with scope 'RootOverridesElemEcmaF…`
+- `schemastore/expo-42.0.0.json::JSON schema for Expo SDK 42 app manifest (7)` — `error parsing from file <schema>: cannot load schema`
+- `schemastore/expo-46.0.0.json::JSON schema for Expo SDK 46 app manifest (7)` — `error parsing from file <schema>: cannot load schema`
+- `schemastore/expo-52.0.0.json::expo-52.0.0 (7)` — `error parsing from file <schema>: cannot load schema`
+- `schemastore/expo-53.0.0.json::JSON schema for Expo SDK 53 app manifest (7)` — `error parsing from file <schema>: cannot load schema`
+- `schemastore/expo-54.0.0.json::JSON schema for Expo SDK 54 app manifest (7)` — `error parsing from file <schema>: cannot load schema`
+- `schemastore/expo-55.0.0.json::JSON schema for Expo SDK 55 app manifest (7)` — `error parsing from file <schema>: cannot load schema`
+- `schemastore/expo-56.0.0.json::JSON schema for Expo SDK 56 app manifest (7)` — `error parsing from file <schema>: cannot load schema`
+- `schemastore/expo-57.0.0.json::JSON schema for Expo SDK 57 app manifest (7)` — `error parsing from file <schema>: cannot load schema`
+- `schemastore/feed-1.json::JSON schema for the JSON Feed format (7)` — `cannot add struct field: could not generate type with scope 'Item_0ContentHtml': definition does not exist in schema: "item/properties/content_html" (from ref "…`
+- `schemastore/feed.json::JSON schema for the JSON Feed format (7)` — `cannot add struct field: could not generate type with scope 'ItemAttachments': could not follow $ref "feed-1#/definitions/item/properties/attachments" to file "…`
+- `schemastore/flatpak-manifest.json::flatpak-builder manifest (7)` — `cannot add struct field: could not generate type with scope 'SourceArchiveDest': definition does not exist in schema: "source/properties/dest" (from ref "#/defi…`
+- `schemastore/foundryvtt-module-manifest.json::JSON schema for Foundry VTT module manifest files - module.json (7)` — `could not merge allOf types: types list is empty`
+- `schemastore/foundryvtt-system-manifest.json::JSON schema for Foundry VTT system files - system.json. (7)` — `could not merge allOf types: types list is empty`
+- `schemastore/foundryvtt-world-manifest.json::JSON schema for Foundry VTT world manifest files - world.json. (7)` — `cannot add struct field: could not generate type with scope 'RootCoreVersion': could not follow $ref "foundryvtt-base-package-manifest.json#/definitions/Version…`
+- `schemastore/gematik-test-hcpis.json::HCPIsRepository (7)` — `cannot add struct field: could not generate type with scope 'HcpiCards': could not follow $ref "gematik-test-patients.json#/definitions/Card" to file "gematik-t…`
+- … and 60 more
+
+#### 🦀 `compile_fail` (114)
+
+114 distinct first-line errors; most common:
+
+- **1×** `g_02eb024aca600b32/g_02eb024aca600b32.go:368:29: cannot use "false" (untyped string constant) as bool value in assignment`
+- **1×** `g_039f35dac13244b8/g_039f35dac13244b8.go:301:19: cannot use "8" (untyped string constant) as int value in assignment`
+- **1×** `g_0425b34b85409177/g_0425b34b85409177.go:1095:8: undefined: Root`
+- **1×** `g_05586951e3fd4c5e/g_05586951e3fd4c5e.go:530:8: undefined: Root`
+- **1×** `g_083c152d8cd0a4f3/g_083c152d8cd0a4f3.go:256:19: cannot use false (untyped bool constant) as RootTypescriptCompile value in assignment`
+
+Per group:
+
+- `schemastore/aiconfig-1.0.json::aiconfig-1.0 (7)` — `g_30a433732a3ecd29/g_30a433732a3ecd29.go:344:37: undefined: RootPromptsElemMetadataModel_1`
+- `schemastore/aih-org-policy.json::AI Harness org policy (7)` — `g_4993159d0ee9c94f/g_4993159d0ee9c94f.go:216:23: cannot use map[string]string{} (value of type map[string]string) as RootLicensesDisposition value in assignment`
+- `schemastore/aiproj-1.0.json::aiproj (7)` — `g_99d6009d8e153493/g_99d6009d8e153493.go:114:49: undefined: RootBlackBoxSettingsAuthenticationCookie_0`
+- `schemastore/airlock-microgateway-3.0.json::airlock-microgateway-3.0 (7)` — `g_c5bb2d05e6bd5973/g_c5bb2d05e6bd5973.go:68:22: cannot use "true" (untyped string constant) as bool value in assignment`
+- `schemastore/airlock-microgateway-3.1.json::airlock-microgateway-3.1 (7)` — `g_779d4251e29e6a73/g_779d4251e29e6a73.go:68:22: cannot use "true" (untyped string constant) as bool value in assignment`
+- `schemastore/airlock-microgateway-3.2.json::airlock-microgateway-3.2 (7)` — `g_2c892de269fd5601/g_2c892de269fd5601.go:68:22: cannot use "true" (untyped string constant) as bool value in assignment`
+- `schemastore/any.json::any (7)` — `g_ad36a27f81cdd227/g_ad36a27f81cdd227.go:9:8: undefined: Root`
+- `schemastore/appveyor.json::JSON schema for AppVeyor CI configuration files (7)` — `g_2abf79c3dd0b0f96/g_2abf79c3dd0b0f96.go:603:8: undefined: Root`
+- `schemastore/ava.json::AVA Config Schema (7)` — `g_083c152d8cd0a4f3/g_083c152d8cd0a4f3.go:256:19: cannot use false (untyped bool constant) as RootTypescriptCompile value in assignment`
+- `schemastore/avro-avsc.json::Avro Schema Definition (7)` — `g_d6f26b2fee99ad6d/g_d6f26b2fee99ad6d.go:571:8: undefined: Root`
+- `schemastore/aws-cdk-appconfig-featureflags-1.0.0.json::aws-cdk-appconfig-featureflags-1.0.0 (7)` — `g_6350889e7c859101/g_6350889e7c859101.go:367:8: undefined: Root`
+- `schemastore/bettercodehub.json::Better Code Hub (7)` — `g_a05eb08141921f19/g_a05eb08141921f19.go:194:40: method SupportedProgrammingLanguage.UnmarshalJSON already declared at g_a05eb08141921f19/g_a05eb08141921f19.go:…`
+- `schemastore/bigconfig.json::Bigconfig (7)` — `g_b67745546554a2c5/g_b67745546554a2c5.go:162:4: unknown field Column_selectors in struct literal of type RootRowCreationTimes`
+- `schemastore/bitrise-step.json::bitrise-step (7)` — `g_91c3a6d903dc58e9/g_91c3a6d903dc58e9.go:233:8: undefined: Root`
+- `schemastore/bitrise.json::bitrise (7)` — `g_69973871312c30e6/g_69973871312c30e6.go:950:8: undefined: Root`
+- `schemastore/bosh-bpm-config.json::bosh-bpm-config (7)` — `g_2c4e8303bdae1578/g_2c4e8303bdae1578.go:303:18: cannot use "false" (untyped string constant) as bool value in assignment`
+- `schemastore/bosh-cpi-config.json::bosh-cpi-config (7)` — `g_99f91038ddfe0d7b/g_99f91038ddfe0d7b.go:71:8: undefined: Root`
+- `schemastore/bosh-deploy-config.json::bosh-deploy-config (7)` — `g_e69956bddd74e413/g_e69956bddd74e413.go:109:8: undefined: Root`
+- `schemastore/bosh-job-spec.json::BOSH Job Spec (7)` — `g_fc2d63514f6f029e/g_fc2d63514f6f029e.go:148:8: undefined: Root`
+- `schemastore/bosh-ops-file.json::BOSH Ops File (7)` — `g_68114991638fba3d/g_68114991638fba3d.go:78:8: undefined: Root`
+- `schemastore/bosh-package-spec.json::BOSH Package Spec (7)` — `g_1c9f4857aa88d843/g_1c9f4857aa88d843.go:55:8: undefined: Root`
+- `schemastore/buf.plugin.json::buf.plugin.yaml (7)` — `g_039f35dac13244b8/g_039f35dac13244b8.go:301:19: cannot use "8" (untyped string constant) as int value in assignment`
+- `schemastore/cargo.json::Cargo.toml (7)` — `g_b75105f9a6ec3118/g_b75105f9a6ec3118.go:8067:19: method Edition.UnmarshalJSON already declared at g_b75105f9a6ec3118/g_b75105f9a6ec3118.go:8047:19`
+- `schemastore/changepacks.json::Changepacks Configuration (7)` — `g_ec419e0728e1ae36/g_ec419e0728e1ae36.go:58:20: cannot use map[string][]interface{}{} (value of type map[string][]interface{}) as RootUpdateOn value in assignme…`
+- `schemastore/chezmoi.json::chezmoi configuration (7)` — `g_ea531ac06fa26531/g_ea531ac06fa26531.go:1191:19: invalid composite literal type StringList`
+- `schemastore/cinnamon-spice.info.json::Cinnamon Spice info.json schema (7)` — `g_5383b00ea0548027/g_5383b00ea0548027.go:9:8: undefined: Root`
+- `schemastore/claude-code-settings.json::Claude Code Settings (7)` — `g_d13e183dc2e47c43/g_d13e183dc2e47c43.go:11787:15: cannot use map[string]string{} (value of type map[string]string) as RootEnv value in assignment`
+- `schemastore/cloud-sdk-pipeline-config-schema.json::SAP Cloud SDK pipeline_config JSON schema (7)` — `g_e59d0b1ab96eb823/g_e59d0b1ab96eb823.go:1123:27: cannot use "true" (untyped string constant) as bool value in assignment`
+- `schemastore/cloudfoundry-application-manifest.json::cloudfoundry-application-manifest (7)` — `g_05586951e3fd4c5e/g_05586951e3fd4c5e.go:530:8: undefined: Root`
+- `schemastore/complexipy.json::complexipy (7)` — `g_138327a3e084b876/g_138327a3e084b876.go:259:24: method OutputFormat.UnmarshalJSON already declared at g_138327a3e084b876/g_138327a3e084b876.go:239:24`
+- `schemastore/component-detection-manifest.json::Component Detection manifest (7)` — `g_0425b34b85409177/g_0425b34b85409177.go:1095:8: undefined: Root`
+- `schemastore/ctfd.json::ctfd (2020-12)` — `g_1846c8a09712e52f/g_1846c8a09712e52f.go:854:8: undefined: Root`
+- `schemastore/dart-build.json::build.yaml files (7)` — `g_e15029dfe32b4a35/g_e15029dfe32b4a35.go:322:8: undefined: Root`
+- `schemastore/dart-test.json::dart_test.yaml (7)` — `g_524fe9a53585067f/g_524fe9a53585067f.go:98:8: undefined: Root`
+- `schemastore/elm.json::elm (7)` — `g_27136e5839452bd8/g_27136e5839452bd8.go:270:8: undefined: Root`
+- `schemastore/esmrc.json::Configuration files for the esm module/package in Node.js (7)` — `g_c6e6ead7508fb455/g_c6e6ead7508fb455.go:9:8: undefined: Root`
+- `schemastore/evidence-bundle.json::EvidenceBundle (2020-12)` — `g_74253f9ed4a80f20/g_74253f9ed4a80f20.go:599:24: method EvidenceType.UnmarshalJSON already declared at g_74253f9ed4a80f20/g_74253f9ed4a80f20.go:579:24`
+- `schemastore/expo-40.0.0.json::JSON schema for Expo SDK 40 app manifest (7)` — `g_50198bad11806dcc/g_50198bad11806dcc.go:545:45: undefined: RootExpoAndroidIntentFiltersElemData_1`
+- `schemastore/factorial-drupal-breakpoints-css-0.2.0.json::factorial-drupal-breakpoints-css-0.2.0 (7)` — `g_46a423d9f15f391e/g_46a423d9f15f391e.go:160:8: undefined: Root`
+- `schemastore/gcp-blueprint-metadata.json::gcp-blueprint-metadata (7)` — `g_e0427bc0ee6a83ad/g_e0427bc0ee6a83ad.go:1280:8: undefined: Root`
+- `schemastore/github-pages-jekyll.json::GitHub Pages Jekyll config schema (7)` — `g_5f3e27f95271d167/g_5f3e27f95271d167.go:136:8: undefined: Root`
+- `schemastore/hws-config.json::Hardware Sentry configuration file (7)` — `g_21ce6fd635b8539a/g_21ce6fd635b8539a.go:745:26: cannot use "30" (untyped string constant) as int value in assignment`
+- `schemastore/intlayer.json::Dictionary (7)` — `g_cf1d6d5a46a42631/g_cf1d6d5a46a42631.go:431:10: undefined: raw`
+- `schemastore/jasmine.json::Schema for jasmine JSON config file (7)` — `g_c2823b42b47b6426/g_c2823b42b47b6426.go:131:8: undefined: Root`
+- `schemastore/jdt.json::JSON schema for JSON Document Transforms (7)` — `g_3983f7baa0d7431b/g_3983f7baa0d7431b.go:77:21: undefined: RootJdtMerge_1`
+- `schemastore/jreleaser-1.10.0.json::jreleaser-1.10.0 (7)` — `g_cb588442d5f959a7/g_cb588442d5f959a7.go:6694:8: undefined: Root`
+- `schemastore/jreleaser-1.11.0.json::jreleaser-1.11.0 (7)` — `g_f028f4ceda558a28/g_f028f4ceda558a28.go:6829:8: undefined: Root`
+- `schemastore/jreleaser-1.6.0.json::jreleaser-1.6.0 (7)` — `g_d8434793caa60f41/g_d8434793caa60f41.go:6591:8: undefined: Root`
+- `schemastore/jreleaser-1.7.0.json::jreleaser-1.7.0 (7)` — `g_48ffdb7be9ef9019/g_48ffdb7be9ef9019.go:6672:8: undefined: Root`
+- `schemastore/jsconfig.json::JSON schema for a JavaScript project using TypeScript tooling (7)` — `g_a12f7f10f3da7ef5/g_a12f7f10f3da7ef5.go:2544:28: undefined: RootCompilerOptions_0`
+- … and 64 more
+
+#### 🤪 `mixed` (8)
+
+8 distinct first-line errors; most common:
+
+- **1×** `test/aurora-2.0/country.aurora.yaml: json: cannot unmarshal string into Go struct field Plain.example of type float64`
+- **1×** `test/dep-sync/custom-workspace.yaml: field  pattern match: must match ^(?!\s*$)(?!/)(?!.*(?:^|/)\.\.(?:/|$))(?!.*(?:^|/)\.git(?:/|$))[^\\:\u0000-\u001f]+$`
+- **1×** `test/docker-bake/target-attributes.json: json: cannot unmarshal object into Plain.policy.1 of type string`
+- **1×** `test/ninjs-2.0/009_rights.json: all validators failed: field name in RootAssociationsElem_0: required`
+- **1×** `test/typo3-form-config/config.yaml: json: cannot unmarshal array into Go struct field Plain.sortByKeys of type g_6ae5c3f40a464ab2.RootPersistenceManagerSortByKe…`
+
+Per group:
+
+- `schemastore/aurora-2.0.json::Aurora Agile Meta Framework (7)` — `test/aurora-2.0/country.aurora.yaml: json: cannot unmarshal string into Go struct field Plain.example of type float64`
+  - cases: test/aurora-2.0/country.aurora.yaml (rejected), negative_test/aurora-2.0/invalid-additional-api-excluded-layers-duplicate.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-additional-api-excluded-layers-empty.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-additional-property.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-excluded-operation-duplicate-layers.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-excluded-operation-empty-layers.aurora.yaml (accepted), … and 10 more
+- `schemastore/dep-sync.json::dep_sync workspace manifest (7)` — `test/dep-sync/custom-workspace.yaml: field  pattern match: must match ^(?!\s*$)(?!/)(?!.*(?:^|/)\.\.(?:/|$))(?!.*(?:^|/)\.git(?:/|$))[^\\:\u0000-\u001f]+$`
+  - cases: test/dep-sync/custom-workspace.yaml (rejected), negative_test/dep-sync/absolute-clone-root.yaml (accepted), negative_test/dep-sync/escaping-clone-root.yaml (accepted), negative_test/dep-sync/legacy-projects.yaml (accepted), negative_test/dep-sync/null-boolean.yaml (accepted), negative_test/dep-sync/package-glob.yaml (accepted), … and 1 more
+- `schemastore/docker-bake.json::Docker Bake JSON Schema (7)` — `test/docker-bake/target-attributes.json: json: cannot unmarshal object into Plain.policy.1 of type string`
+  - cases: test/docker-bake/target-attributes.json (rejected), negative_test/docker-bake/target-resources-unknown-key.json (accepted)
+- `schemastore/ninjs-2.0.json::IPTC ninjs - News in JSON - version 2.0 (approved at IPTC Standards Committee October 2021) (7)` — `test/ninjs-2.0/009_rights.json: all validators failed: field name in RootAssociationsElem_0: required`
+  - cases: test/ninjs-2.0/009_rights.json (rejected), negative_test/ninjs-2.0/002_malformed_headline.json (accepted)
+- `schemastore/typo3-form-config.json::TYPO3 form configuration (7)` — `test/typo3-form-config/config.yaml: json: cannot unmarshal array into Go struct field Plain.sortByKeys of type g_6ae5c3f40a464ab2.RootPersistenceManagerSortByKe…`
+  - cases: test/typo3-form-config/config.yaml (rejected), negative_test/typo3-form-config/persistence-manager-unknown-property.yaml (accepted)
+- `schemastore/typo3-rte-preset.json::TYPO3 CKEditor preset (7)` — `test/typo3-rte-preset/MySitepackage.yaml: json: cannot unmarshal object into Root.editor.config.importModules.1 of type string`
+  - cases: test/typo3-rte-preset/MySitepackage.yaml (rejected), negative_test/typo3-rte-preset/toolbar-group-missing-items.yaml (accepted)
+- `schemastore/zeropress-build-pages-config-1.0.json::ZeroPress Build Pages Config v1.0 (2020-12)` — `test/zeropress-build-pages-config-1.0/standalone-front-page.json: field  pattern match: must match ^(?!\s)(?!.*\s$)(?!.*\p{Cc})(?!/)(?!.*\\)(?!.*//)(?!.*(?:^|/)…`
+  - cases: test/zeropress-build-pages-config-1.0/standalone-front-page.json (rejected), negative_test/zeropress-build-pages-config-1.0/html-file-outside-config-directory.json (accepted), negative_test/zeropress-build-pages-config-1.0/site-url-with-path.json (accepted), negative_test/zeropress-build-pages-config-1.0/unknown-property.json (accepted)
+- `schemastore/zeropress-theme-runtime-0.7.json::ZeroPress Theme Manifest (Runtime v0.7) (2020-12)` — `test/zeropress-theme-runtime-0.7/full-manifest.json: field  pattern match: must match ^(?!.*%(?![0-9A-Fa-f]{2}))https?:\/\/(?![^\/?#]*@)[^\s\\]+$`
+  - cases: test/zeropress-theme-runtime-0.7/full-manifest.json (rejected), test/zeropress-theme-runtime-0.7/menu-depth.json (rejected), negative_test/zeropress-theme-runtime-0.7/depth-in-widget-area.json (accepted)
+
+#### 🚧 `false_reject` (31)
+
+31 distinct first-line errors; most common:
+
+- **1×** `test/apple-app-site-association/apple-app-site-association-new-format.json: json: cannot unmarshal string into Go struct field Plain.components.2.? of type g_cb…`
+- **1×** `test/aurora-1.1/country.aurora.yaml: json: cannot unmarshal string into Go struct field Plain.example of type float64`
+- **1×** `test/aurora-1.2/country.aurora.yaml: json: cannot unmarshal string into Go struct field Plain.example of type float64`
+- **1×** `test/aurora-1.3/country.aurora.yaml: json: cannot unmarshal string into Go struct field Plain.example of type float64`
+- **1×** `test/bower/bower-test.json: json: cannot unmarshal array into Go struct field Plain.ignore of type string`
+
+Per group:
+
+- `schemastore/apple-app-site-association.json::Apple Universal Links Config (7)` — `test/apple-app-site-association/apple-app-site-association-new-format.json: json: cannot unmarshal string into Go struct field Plain.components.2.? of type g_cb…`
+  - cases: test/apple-app-site-association/apple-app-site-association-new-format.json (rejected)
+- `schemastore/aurora-1.1.json::Aurora Agile Meta Framework (7)` — `test/aurora-1.1/country.aurora.yaml: json: cannot unmarshal string into Go struct field Plain.example of type float64`
+  - cases: test/aurora-1.1/country.aurora.yaml (rejected)
+- `schemastore/aurora-1.2.json::Aurora Agile Meta Framework (7)` — `test/aurora-1.2/country.aurora.yaml: json: cannot unmarshal string into Go struct field Plain.example of type float64`
+  - cases: test/aurora-1.2/country.aurora.yaml (rejected)
+- `schemastore/aurora-1.3.json::Aurora Agile Meta Framework (7)` — `test/aurora-1.3/country.aurora.yaml: json: cannot unmarshal string into Go struct field Plain.example of type float64`
+  - cases: test/aurora-1.3/country.aurora.yaml (rejected)
+- `schemastore/bower.json::JSON schema for Bower configuration files (7)` — `test/bower/bower-test.json: json: cannot unmarshal array into Go struct field Plain.ignore of type string`
+  - cases: test/bower/bower-test.json (rejected), test/bower/bower-test4.json (rejected)
+- `schemastore/bukkit-plugin.json::JSON schema for Bukkit Plugin YAML (7)` — `test/bukkit-plugin/bukkit-plugin-test.json: json: cannot unmarshal array into Go struct field Plain.commands.burningdeaths.aliases of type string`
+  - cases: test/bukkit-plugin/bukkit-plugin-test.json (rejected), test/bukkit-plugin/provides.yml (rejected)
+- `schemastore/commit-check.json::commit-check (7)` — `test/commit-check/valid-comma-separated.toml: json: cannot unmarshal string into Go struct field Plain.allow_branch_names of type []string`
+  - cases: test/commit-check/valid-comma-separated.toml (rejected)
+- `schemastore/cryproj.json::CryProj schema (7)` — `test/cryproj/cryproj-52-test.json: field Guid pattern match: must match [a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}`
+  - cases: test/cryproj/cryproj-52-test.json (rejected), test/cryproj/cryproj-53-test.json (rejected), test/cryproj/cryproj-54-test.json (rejected), test/cryproj/cryproj-55-test.json (rejected), test/cryproj/cryproj-dev-test.json (rejected), test/cryproj/cryproj-test.json (rejected)
+- `schemastore/datalogic-scan2deploy-ce.json::CE-Scan2Deploy Schema (7)` — `test/datalogic-scan2deploy-ce/sample-eapfast-and-dxu-file.json: field mode-key length: must be >= 5`
+  - cases: test/datalogic-scan2deploy-ce/sample-eapfast-and-dxu-file.json (rejected)
+- `schemastore/fly.json::Fly.io config schema (fly.toml) (7)` — `test/fly/fly.json: json: cannot unmarshal array into Go struct field Plain.cmd of type string`
+  - cases: test/fly/fly.json (rejected)
+- `schemastore/helmfile.json::Helmfile config schema (7)` — `test/helmfile/helmfile-full.json: json: cannot unmarshal array into Go struct field Root.defaultInherit of type string`
+  - cases: test/helmfile/helmfile-full.json (rejected), test/helmfile/helmfile-list-of-strings.json (rejected), test/helmfile/helmfile-test.json (rejected)
+- `schemastore/hemtt-0.6.2.json::The Root Schema (7)` — `test/hemtt-0.6.2/hemtt-test.json: invalid value (expected one of []interface {}{true}): false`
+  - cases: test/hemtt-0.6.2/hemtt-test.json (rejected), test/hemtt-0.6.2/hemtt-test.toml (rejected)
+- `schemastore/lgtm.json::lgtm (7)` — `test/lgtm/godot.json: json: cannot unmarshal string into Go struct field Plain.build_command of type []string`
+  - cases: test/lgtm/godot.json (rejected)
+- `schemastore/minecraft-biome.json::Minecraft Data Pack Biome (7)` — `test/minecraft-biome/dreadlands.json: json: cannot unmarshal array into Plain.features.0 of type string`
+  - cases: test/minecraft-biome/dreadlands.json (rejected)
+- `schemastore/minecraft-dimension.json::Minecraft Data Pack Dimension (7)` — `test/minecraft-dimension/thedrealands.json: json: cannot unmarshal object into Go value of type string`
+  - cases: test/minecraft-dimension/thedrealands.json (rejected)
+- `schemastore/mongodb-atlas-search-index-definition.json::JSON schema for MongoDB Atlas Search index definition (7)` — `test/mongodb-atlas-search-index-definition/mongodb-index.json: field Name pattern match: must match ^(?!^lucene\.|builtin\.|mongodb\.).*`
+  - cases: test/mongodb-atlas-search-index-definition/mongodb-index.json (rejected)
+- `schemastore/nest-cli.json::Nest CLI configuration (7)` — `test/nest-cli/nest-cli-rspack.json: json: cannot unmarshal object into Go value of type string`
+  - cases: test/nest-cli/nest-cli-rspack.json (rejected)
+- `schemastore/nightwatch.json::nightwatch (7)` — `test/nightwatch/default.json: json: cannot unmarshal object into Go struct field Plain.cli_args of type []interface {}`
+  - cases: test/nightwatch/default.json (rejected)
+- `schemastore/paper-plugin.json::Paper paper-plugin.yml (7)` — `test/paper-plugin/commands.yaml: field  pattern match: must match ^(?!io\.papermc\.)([a-zA-Z_$][a-zA-Z\d_$]*\.)*[a-zA-Z_$][a-zA-Z\d_$]*$`
+  - cases: test/paper-plugin/commands.yaml (rejected), test/paper-plugin/example-1.yaml (rejected), test/paper-plugin/permissions.yaml (rejected)
+- `schemastore/pocketmine-plugin.json::pocketmine-plugin (7)` — `test/pocketmine-plugin/pocketmine-plugin.test.json: json: cannot unmarshal string into Go struct field Plain.depend of type []string`
+  - cases: test/pocketmine-plugin/pocketmine-plugin.test.json (rejected)
+- `schemastore/replit.json::Repl.it config schema (.replit) (7)` — `test/replit/replit.json: json: cannot unmarshal array into Go struct field Root.run of type string`
+  - cases: test/replit/replit.json (rejected)
+- `schemastore/rust-toolchain.json::Schema for rust-toolchain.toml (7)` — `test/rust-toolchain/beta_prerelease_channel.toml: field Channel pattern match: must match ^(?!-)(?!\.\.?$)[^\s:']+$`
+  - cases: test/rust-toolchain/beta_prerelease_channel.toml (rejected), test/rust-toolchain/channel_only01.json (rejected), test/rust-toolchain/channel_only02.json (rejected), test/rust-toolchain/custom_toolchain_channel.toml (rejected), test/rust-toolchain/rust-toolchain.json (rejected)
+- `schemastore/specif-1.0.json::JSON-Schema for SpecIF v1.0 (7)` — `test/specif-1.0/09_Very-Simple-Model-FMC-with-Requirements.specif.json: json: cannot unmarshal string into Go struct field Plain.createdAt of type g_ca41f8777b7…`
+  - cases: test/specif-1.0/09_Very-Simple-Model-FMC-with-Requirements.specif.json (rejected)
+- `schemastore/specif-1.1.json::JSON-Schema for SpecIF v1.1 (2019-09)` — `test/specif-1.1/03_Requirement-with-Properties.specif.json: json: cannot unmarshal string into Go struct field Plain.createdAt of type g_3ed069f5bfb09133.Specif…`
+  - cases: test/specif-1.1/03_Requirement-with-Properties.specif.json (rejected), test/specif-1.1/09_Very-Simple-Model-FMC-with-Requirements.specif.json (rejected)
+- `schemastore/thunderbird-extension.json::Thunderbird MailExtension manifest (7)` — `test/thunderbird-extension/sample-mv2.json: json: cannot unmarshal string into Go struct field Plain.default_icon of type g_8aa196abb4da1952.Icon`
+  - cases: test/thunderbird-extension/sample-mv2.json (rejected)
+- `schemastore/traefik-v2.json::Traefik v2 Static Configuration (7)` — `test/traefik-v2/acme-tls-challenge-boolean.yaml: json: cannot unmarshal bool into Go struct field Root.certificatesResolvers.disabled.acme.tlsChallenge of type …`
+  - cases: test/traefik-v2/acme-tls-challenge-boolean.yaml (rejected)
+- `schemastore/truescript.json::TrueScript for *.tscript files (7)` — `test/truescript/truescript.json: json: cannot unmarshal array into Go struct field Plain.script of type string`
+  - cases: test/truescript/truescript.json (rejected)
+- `schemastore/typings.json::JSON schema for Typings TypeScript definitions manager (7)` — `test/typings/typings-test3.json: json: cannot unmarshal string into Go struct field Root.browser of type g_1cec3e76e0c20a8c.RootBrowser`
+  - cases: test/typings/typings-test3.json (rejected)
+- `schemastore/typo3-set-settings-definitions.json::TYPO3 site set settings definitions (7)` — `test/typo3-set-settings-definitions/settings.definitions.yaml: json: cannot unmarshal object into Go struct field Plain.enum of type []interface {}`
+  - cases: test/typo3-set-settings-definitions/settings.definitions.yaml (rejected)
+- `schemastore/webextension.json::JSON schema for WebExtensions manifest files (7)` — `test/webextension/mdn-example-annotate-page.json: json: cannot unmarshal string into Go struct field Plain.default_icon of type g_cdd73cdde246afce.Icon`
+  - cases: test/webextension/mdn-example-annotate-page.json (rejected), test/webextension/mdn-example-apply-css.json (rejected), test/webextension/mdn-example-chill-out.json (rejected), test/webextension/mdn-exmaple-history-deleter.json (rejected), test/webextension/mdn-exmaple-menu-demo.json (rejected)
+- `schemastore/yap.json::yap.json (7)` — `test/yap/full.json: field Name pattern match: must match ^(?!\.)(?!\./).+`
+  - cases: test/yap/full.json (rejected), test/yap/minimal.json (rejected)
+
+#### 🙈 `false_accept` (149)
+
+149 distinct first-line errors; most common:
+
+- **1×** `accepted 'negative_test/abc-clinical-demand-forecast-6.1.0/abc-clinical-demand-forecast-time-series-chart-missing-text-style.json' though valid: false`
+- **1×** `accepted 'negative_test/abc-supply-plan-1.0.0/abc-suppply-plan-extraneous-key.json' though valid: false`
+- **1×** `accepted 'negative_test/abc-supply-plan-10.0.0/abc-supply-plan-extraneous-property.json' though valid: false`
+- **1×** `accepted 'negative_test/abc-supply-plan-10.1.0/abc-supply-plan-extraneous-property.json' though valid: false`
+- **1×** `accepted 'negative_test/abc-supply-plan-11.0.0/abc-supply-plan-extraneous-property.json' though valid: false`
+
+Per group:
+
+- `schemastore/abc-clinical-demand-forecast-6.1.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `accepted 'negative_test/abc-clinical-demand-forecast-6.1.0/abc-clinical-demand-forecast-time-series-chart-missing-text-style.json' though valid: false`
+  - cases: negative_test/abc-clinical-demand-forecast-6.1.0/abc-clinical-demand-forecast-time-series-chart-missing-text-style.json (accepted)
+- `schemastore/abc-supply-plan-1.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-1.0.0/abc-suppply-plan-extraneous-key.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-1.0.0/abc-suppply-plan-extraneous-key.json (accepted), negative_test/abc-supply-plan-1.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-1.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-10.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-10.0.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-10.0.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-10.0.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-10.0.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-10.1.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-10.1.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-10.1.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-10.1.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-10.1.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted), negative_test/abc-supply-plan-10.1.0/abc-supply-plan-invalid-targetmfcs-empty-array.json (accepted), negative_test/abc-supply-plan-10.1.0/abc-supply-plan-invalid-targetmfcs-too-many-items.json (accepted)
+- `schemastore/abc-supply-plan-11.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-11.0.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-11.0.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-11.0.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-11.0.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-11.1.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-11.1.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-11.1.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-11.1.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-11.1.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-11.2.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-11.2.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-11.2.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-11.2.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-11.2.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-11.3.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-11.3.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-11.3.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-11.3.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-11.3.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-11.4.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-11.4.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-11.4.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-11.4.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-11.4.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-12.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-12.0.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-12.0.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-12.0.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-12.0.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-13.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-13.0.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-13.0.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-13.0.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-13.0.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-14.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-14.0.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-14.0.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-14.0.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-14.0.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-14.1.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-14.1.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-14.1.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-14.1.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-14.1.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-14.2.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-14.2.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-14.2.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-14.2.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-14.2.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-14.3.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-14.3.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-14.3.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-14.3.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-14.3.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-14.4.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-14.4.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-14.4.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-14.4.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-14.4.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted), negative_test/abc-supply-plan-14.4.0/abc-supply-plan-material-without-demand-row.json (accepted)
+- `schemastore/abc-supply-plan-14.5.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-14.5.0/abc-supply-plan-allocation-chart-missing-text-style.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-14.5.0/abc-supply-plan-allocation-chart-missing-text-style.json (accepted), negative_test/abc-supply-plan-14.5.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-14.5.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-14.5.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted), negative_test/abc-supply-plan-14.5.0/abc-supply-plan-time-series-chart-missing-text-style.json (accepted)
+- `schemastore/abc-supply-plan-2.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-2.0.0/abc-suppply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-2.0.0/abc-suppply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-2.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-2.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-3.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-3.0.0/abc-suppply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-3.0.0/abc-suppply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-3.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-3.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-4.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-4.0.0/abc-suppply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-4.0.0/abc-suppply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-4.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-4.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-5.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-5.0.0/abc-suppply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-5.0.0/abc-suppply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-5.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-5.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-6.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-6.0.0/abc-suppply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-6.0.0/abc-suppply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-6.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-6.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-7.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-7.0.0/abc-suppply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-7.0.0/abc-suppply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-7.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-7.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-8.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-8.0.0/abc-suppply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-8.0.0/abc-suppply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-8.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-8.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-9.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-9.0.0/abc-suppply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-9.0.0/abc-suppply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-9.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-9.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/actionlint.json::actionlint configuration (7)` — `accepted 'negative_test/actionlint/invalid-ignore-shape.yaml' though valid: false`
+  - cases: negative_test/actionlint/invalid-ignore-shape.yaml (accepted), negative_test/actionlint/unknown-path-key.yaml (accepted), negative_test/actionlint/unknown-root-key.yaml (accepted)
+- `schemastore/aiproj-1.12.json::aiproj (7)` — `accepted 'negative_test/aiproj-1.12/javascript-dependencies-path.json' though valid: false`
+  - cases: negative_test/aiproj-1.12/javascript-dependencies-path.json (accepted)
+- `schemastore/algovoi-compliance-receipt-v1.json::AlgoVoi Compliance Receipt v1 (7)` — `accepted 'negative_test/algovoi-compliance-receipt-v1/extra-field-score.json' though valid: false`
+  - cases: negative_test/algovoi-compliance-receipt-v1/extra-field-score.json (accepted)
+- `schemastore/all-contributors.json::All Contributors configuration file (7)` — `accepted 'negative_test/all-contributors/additional-property.json' though valid: false`
+  - cases: negative_test/all-contributors/additional-property.json (accepted), negative_test/all-contributors/contributor-additional-property.json (accepted), negative_test/all-contributors/non-uri-avatar.json (accepted), negative_test/all-contributors/non-uri-profile.json (accepted)
+- `schemastore/allstar-config.json::allstar.yaml (7)` — `accepted 'negative_test/allstar-config/legacy-schedule-property.yaml' though valid: false`
+  - cases: negative_test/allstar-config/legacy-schedule-property.yaml (accepted)
+- `schemastore/attw.json::attw configuration (7)` — `accepted 'negative_test/attw/incompatible-source.json' though valid: false`
+  - cases: negative_test/attw/incompatible-source.json (accepted)
+- `schemastore/bigquery-table.json::bigquery-table (7)` — `accepted 'negative_test/bigquery-table/range-missing-element-type.bigquery.json' though valid: false`
+  - cases: negative_test/bigquery-table/range-missing-element-type.bigquery.json (accepted)
+- `schemastore/browser.i18n.json::browser.i18n messages.json translation file (7)` — `accepted 'negative_test/browser.i18n/key_cannot_start_with_two_at.json' though valid: false`
+  - cases: negative_test/browser.i18n/key_cannot_start_with_two_at.json (accepted)
+- `schemastore/buf.gen.json::buf.gen.yaml (7)` — `accepted 'negative_test/buf.gen/buf.gen.v1.unknown-top-level-key.yaml' though valid: false`
+  - cases: negative_test/buf.gen/buf.gen.v1.unknown-top-level-key.yaml (accepted), negative_test/buf.gen/buf.gen.v2.unknown-top-level-key.yaml (accepted)
+- `schemastore/buf.json::buf.yaml (7)` — `accepted 'negative_test/buf/buf.unknown-top-level-key.yaml' though valid: false`
+  - cases: negative_test/buf/buf.unknown-top-level-key.yaml (accepted), negative_test/buf/buf.v2.unknown-top-level-key.yaml (accepted)
+- `schemastore/buf.policy.json::buf.policy.yaml (7)` — `accepted 'negative_test/buf.policy/buf.policy.unknown-top-level-key.yaml' though valid: false`
+  - cases: negative_test/buf.policy/buf.policy.unknown-top-level-key.yaml (accepted)
+- `schemastore/buf.work.json::buf.work.yaml (7)` — `accepted 'negative_test/buf.work/buf.work.unknown-top-level-key.yaml' though valid: false`
+  - cases: negative_test/buf.work/buf.work.unknown-top-level-key.yaml (accepted)
+- `schemastore/bxci.schema-2.x.json::bxci.schema-2.x (7)` — `accepted 'negative_test/bxci.schema-2.x/bxci-output-docker-wrong-args.yml' though valid: false`
+  - cases: negative_test/bxci.schema-2.x/bxci-output-docker-wrong-args.yml (accepted), negative_test/bxci.schema-2.x/bxci-output-with-additional-properties.yml (accepted), negative_test/bxci.schema-2.x/bxci-output-with-invalid-vulnerability-scan.yml (accepted), negative_test/bxci.schema-2.x/bxci-stages-parallel-stage-no-stages.yml (accepted), negative_test/bxci.schema-2.x/bxci-stages-singe-stage-no-steps.yml (accepted), negative_test/bxci.schema-2.x/bxci-stages-wrong-fail-fast.yml (accepted), … and 1 more
+- `schemastore/bxci.schema-3.x.json::bxci.schema-3.x (7)` — `accepted 'negative_test/bxci.schema-3.x/bxci-helm-missing-properties.yml' though valid: false`
+  - cases: negative_test/bxci.schema-3.x/bxci-helm-missing-properties.yml (accepted), negative_test/bxci.schema-3.x/bxci-output-docker-additional-properties.yml (accepted), negative_test/bxci.schema-3.x/bxci-output-with-additional-properties.yml (accepted), negative_test/bxci.schema-3.x/bxci-output-with-invalid-vulnerability-scan.yml (accepted), negative_test/bxci.schema-3.x/bxci-stages-parallel-stage-no-stages.yml (accepted), negative_test/bxci.schema-3.x/bxci-stages-singe-stage-no-steps.yml (accepted), … and 2 more
+- `schemastore/cargo-config.json::cargo configuration (7)` — `accepted 'negative_test/cargo-config/conflicting-source.toml' though valid: false`
+  - cases: negative_test/cargo-config/conflicting-source.toml (accepted), negative_test/cargo-config/jobs-type.toml (accepted)
+- `schemastore/chart.json::Helm Chart.yaml (7)` — `accepted 'negative_test/chart/v2-with-depends-on.json' though valid: false`
+  - cases: negative_test/chart/v2-with-depends-on.json (accepted), negative_test/chart/v2-with-depends-on.yaml (accepted)
+- `schemastore/chrome-extension-locales-messages.json::chrome-extension-locales-messages (7)` — `accepted 'negative_test/chrome-extension-locales-messages/invalid-message-key.json' though valid: false`
+  - cases: negative_test/chrome-extension-locales-messages/invalid-message-key.json (accepted)
+- `schemastore/chrome-manifest.json::JSON schema for Google Chrome extension manifest files (7)` — `accepted 'negative_test/chrome-manifest/v3_browser_action_is_no_longer_in_the_root_issue_1986.json' though valid: false`
+  - cases: negative_test/chrome-manifest/v3_browser_action_is_no_longer_in_the_root_issue_1986.json (accepted), negative_test/chrome-manifest/v3_global_command_key_must_end_in_number.json (accepted), negative_test/chrome-manifest/v3_global_command_key_must_include_shift.json (accepted), negative_test/chrome-manifest/v3_page_action_is_no_longer_in_the_root_issue_1986.json (accepted), negative_test/chrome-manifest/v3_unknown_media_key.json (accepted)
+- `schemastore/clangd.json::clangd (7)` — `accepted 'negative_test/clangd/external-file-and-server.yml' though valid: false`
+  - cases: negative_test/clangd/external-file-and-server.yml (accepted)
+- `schemastore/claude-code-keybindings.json::Claude Code Keybindings (7)` — `accepted 'negative_test/claude-code-keybindings/extra-properties.json' though valid: false`
+  - cases: negative_test/claude-code-keybindings/extra-properties.json (accepted), negative_test/claude-code-keybindings/invalid-action.json (accepted), negative_test/claude-code-keybindings/invalid-command-pattern.json (accepted), negative_test/claude-code-keybindings/removed-doctor-action.json (accepted)
+- `schemastore/claude-code-plugin-manifest.json::Claude Code Plugin Manifest (7)` — `accepted 'negative_test/claude-code-plugin-manifest/user-config-options-empty-value.json' though valid: false`
+  - cases: negative_test/claude-code-plugin-manifest/user-config-options-empty-value.json (accepted)
+- `schemastore/cloud-run-v1.json::Cloud Run Admin API (7)` — `accepted 'negative_test/cloud-run-v1/incorrect-name.yaml' though valid: false`
+  - cases: negative_test/cloud-run-v1/incorrect-name.yaml (accepted), negative_test/cloud-run-v1/incorrect-port.yaml (accepted)
+- `schemastore/cloudbuild.json::Google Cloud Build build config file (7)` — `accepted 'negative_test/cloudbuild/go-modules-missing-project-id.yaml' though valid: false`
+  - cases: negative_test/cloudbuild/go-modules-missing-project-id.yaml (accepted), negative_test/cloudbuild/oci-unknown-property.yaml (accepted)
+- `schemastore/codex-hooks.json::Codex hooks configuration (7)` — `accepted 'negative_test/codex-hooks/fractional-timeout.json' though valid: false`
+  - cases: negative_test/codex-hooks/fractional-timeout.json (accepted), negative_test/codex-hooks/missing-command.json (accepted), negative_test/codex-hooks/unknown-root-metadata.json (accepted)
+- `schemastore/codex-plugin-manifest.json::Codex plugin manifest (7)` — `accepted 'negative_test/codex-plugin-manifest/remote-logo-url-dark.json' though valid: false`
+  - cases: negative_test/codex-plugin-manifest/remote-logo-url-dark.json (accepted), negative_test/codex-plugin-manifest/unsupported-hooks-field.json (accepted)
+- … and 99 more
 

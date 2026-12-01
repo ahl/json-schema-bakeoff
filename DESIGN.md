@@ -7,7 +7,9 @@ outcome is compared with the suite's `valid` flag.
 
 The suite's files live in `suite/validation/tests/`; each file holds cases
 (here, groups) that name the dialects they apply to. Every group runs once,
-under the newest dialect it allows (see Dialects and tiers).
+under the newest dialect it allows (see Dialects and tiers). SchemaStore's
+real-world schemas and their example files are a second source of groups
+(see SchemaStore tier).
 
 ## Two actions
 
@@ -28,11 +30,12 @@ harness/            orchestrator: suite loader, buckets, cache, runner protocol,
 rust-batch/         shared build step for generators that emit Rust
 generators/<name>/  one directory per generator integration (see below)
 suite/              json-schema-org/JSON-Schema-Test-Suite, as a submodule
+schemastore/        SchemaStore/schemastore, as a submodule
 compound/tests/     our own groups, in the suite's file format
 results/<id>/       committed data (results.json) and its rendered page (README.md)
 RESULTS.md          rendered scoreboard: one row per results/<id>
 archive/suite-1.041/ results against the old per-draft suite; never regenerated
-target/             everything scratch: cargo output, generated sources, batch crates
+target/             everything scratch: cargo output, generated sources, batch workspaces
 ```
 
 ## The generator contract
@@ -114,10 +117,42 @@ diagnostics). Write them with a loop that handles short writes; a single
 `rust-batch build <gen_dir> <batch_dir>` implements the build step for any
 generator whose modules are Rust. Each `<gen_dir>/<key>.rs` must define
 `pub fn __conformance_check(v: ::serde_json::Value) -> Result<(), String>`.
-The batch crate depends on serde, serde_json, regress, chrono and uuid; a
+Every batch crate depends on serde, serde_json, regress, chrono and uuid; a
 generator whose output needs more writes `<gen_dir>/batch-deps.toml` from
 its generate step (lines for the `[dependencies]` table), and rust-batch
 appends it.
+
+`<batch_dir>` is a cargo workspace. The modules are split into chunks, each
+a binary crate (a worker for its own modules), and the runner hands each
+case to its chunk's worker over a pipe, so the build step still names one
+runner. A worker that dies takes the runner down with the same exit status,
+which the harness treats as it always has. Linking one binary over every
+chunk would cost the linker about 10 GB for json-schema-rs. A chunk holds
+modules in key order up to a weight of 600, where a module weighs one per
+`#[derive` plus one; a heavier module is a chunk by itself. rustc's peak
+memory tracks the derives a crate expands (1.4 to 2.4 GB per thousand
+across the Rust generators), and one crate holding a whole cold run peaked
+above 20 GB. Cargo builds up to four chunks per invocation, in waves, and a
+wave is capped at four chunks' weight, so the total doesn't depend on the
+machine's core count. On a cold run the compilers peak at 2.5 to 3.9 GB in
+total across the Rust generators, against 13 to 26 GB for one crate. A
+retry pass rebuilds only the chunks that lost a module. Files are rewritten
+only when their contents change, so a repeated build of the same modules
+finds every chunk that lost no module fresh.
+
+Every file lives in `<batch_dir>/src/`, so rustc names a module's file
+`src/<key>.rs` whichever chunk holds it. A stored diagnostic must not
+depend on which modules share its crate, so rust-batch removes the parts
+that do: help and notes that name another module ("consider importing
+`crate::g_other::Foo`"), lists of other types that implement a trait (their
+count includes the crate's own types), long-type file notes, "you might be
+missing a type parameter" (offered only when no batch-mate has the name),
+repeated diagnostics that differed only in those parts, and the module's
+own path prefix on types (rustc writes `g_abc::Root` only when a batch-mate
+also has a `Root`). Two dependences remain: rustc writes a foreign path in
+full (`std::hash::Hash`) only when a batch-mate has an item of that name,
+and which errors rustc reports before it stops can depend on the rest of
+the crate.
 
 ### Versioning
 
@@ -184,7 +219,7 @@ draft2019-09, draft2020-12 it allows. A group that allows none of those
 but allows 9999 (an unreleased v1 feature) runs under `v1`. A group that
 allows neither (draft 3 only) is skipped.
 
-Four tiers, in the order they are reported:
+Five tiers, in the order they are reported:
 
 - Standard: suite groups not in another tier. Only this tier feeds the
   headline number.
@@ -194,13 +229,17 @@ Four tiers, in the order they are reported:
 - Upcoming: groups that run under `v1`, including everything under
   `proposals/`. `--no-upcoming` skips it. It is reported in its own
   section, never as a column in the main tables.
+- SchemaStore: one group per SchemaStore schema (below).
+  `--no-schemastore` skips it. It is reported in its own section, never as
+  a column in the main tables.
 
-Optional, Compound and Upcoming never enter the headline number.
+Optional, Compound, Upcoming and SchemaStore never enter the headline
+number.
 
 A group id is `<file>::<description>`, where `file` is relative to
 `suite/validation/tests/` (`allOf.json`, `optional/bignum.json`,
-`compound/externally-tagged-union.json`). The loader errors on a duplicate
-id.
+`compound/externally-tagged-union.json`, `schemastore/github-workflow.json`).
+The loader errors on a duplicate id.
 
 ## Compound tier
 
@@ -216,6 +255,66 @@ by default and are reported in their own section. The validator rows are
 the oracle: every compound group must pass on both, or the expected
 verdicts are wrong. Groups are added sparingly, a file at a time, when a
 generator turns up a failure worth pinning down.
+
+## SchemaStore tier
+
+The suite tests one keyword at a time; SchemaStore's schemas are the ones
+people actually write, and each comes with example files that SchemaStore's
+CI validates. That is the same arrangement as a suite group, so each schema
+in `schemastore/src/schemas/json/` with at least one example file is one
+group:
+
+- The group's file is `schemastore/<schema file name>` and its description
+  is the schema's `title` (whitespace collapsed; the file name without
+  `.json` when there is none), so ids read
+  `schemastore/github-workflow.json::GitHub Workflow` and
+  `--filter schemastore/github-workflow` selects one schema.
+- Each case is one file. Files under `src/test/<name>/` are `valid: true`,
+  files under `src/negative_test/<name>/` are `valid: false`, and the case
+  description is the path under `src/` (`test/github-workflow/foo.yaml`).
+  `<name>` is the schema file name with its first `.json` removed, as
+  SchemaStore's `cli.js` computes it. Editor backups (`~`, `#`, `.#`,
+  `.DS_Store`) are ignored as `cli.js` ignores them.
+- The dialect is the one the schema's `$schema` names: draft-04, -06, -07,
+  2019-09 or 2020-12, either scheme, with or without an empty fragment. A
+  schema with no `$schema`, a draft-03 one, or any other value is skipped;
+  `cli.js` refuses all three (and none of them has example files).
+- Schemas in `skiptest` in `src/schema-validation.jsonc` are skipped:
+  SchemaStore skips their validation entirely. Its other lists are about
+  ajv's strict mode, the catalog, or linting, and are not skips.
+- Schemas with no example files are not loaded at all.
+
+Example files in JSON are read as the suite's are, keeping numbers as their
+text. YAML is read with YAML 1.2's core schema (`saphyr-parser` events,
+resolved here), which is what SchemaStore's `yaml` package does by default:
+`yes` is a string, `<<` is an ordinary key, a duplicate key is an error,
+and a scalar mapping key becomes the string form of its value. A YAML
+number keeps its digits, with a `+` or leading zeros dropped so that it is
+JSON. TOML is read with the `toml` crate; a datetime becomes a string in
+TOML's own format, where `smol-toml` hands ajv a `TomlDate` object (no
+instance has one). A file that fails to parse, a YAML file with more than
+one document, a number JSON cannot represent (`.inf`, `nan`), or any other
+extension is skipped, and loading prints one line counting the skips by
+reason.
+
+References between SchemaStore schemas are common (`base.json`,
+`partial-*.json`, the `pyproject.json` partials). A group's
+`externalSchemas` holds every SchemaStore document its schema's references
+reach, transitively, each keyed by the absolute URI the reference resolves
+to against the enclosing base URI (`$id`, or `id` through draft 4). A URI
+names a local file when it is `https://json.schemastore.org/<file>` or
+`https://www.schemastore.org/<file>` (or `http://`), or when it is some
+file's own `$id`. Where several files declare the same `$id`, the one
+SchemaStore registers for that schema (`externalSchema` in
+`schema-validation.jsonc`) decides. Everything comes from the submodule,
+never the network, and a reference to a document outside SchemaStore is
+left unresolved, as in the suite.
+
+SchemaStore's own CI validates with ajv in strict mode with `ajv-formats`
+and the `uniqueItemProperties` keyword from `ajv-keywords`. The validator
+rows here leave `format` at their library defaults and know no extra
+keywords, so a negative example that relies on either is a disagreement
+with the label that says nothing about the tools.
 
 ## Remote references
 

@@ -27,6 +27,9 @@ pub enum GenOutcome {
     Timeout(String),
 }
 
+/// The generation thread's stack size. schemafy recurses on deep schemas.
+pub const STACK_SIZE: usize = 256 * 1024 * 1024;
+
 /// Run schemafy on a schema with a root type name of `Root`.
 ///
 /// Runs on a dedicated thread with a large stack (schemafy resolves `$ref`
@@ -44,7 +47,7 @@ pub fn generate(schema: &serde_json::Value, timeout: Duration) -> GenOutcome {
     let (tx, rx) = std::sync::mpsc::channel();
     std::thread::Builder::new()
         .name("generate".to_string())
-        .stack_size(256 * 1024 * 1024)
+        .stack_size(STACK_SIZE)
         .spawn(move || {
             let _ = tx.send(generate_inner(schema_value));
         })

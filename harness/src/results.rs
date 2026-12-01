@@ -130,7 +130,8 @@ pub struct GroupResult {
     pub draft: String,
     /// Path relative to `suite/validation/tests/`, e.g. `allOf.json` or
     /// `optional/bignum.json`; for our own groups, `compound/` plus the path
-    /// relative to `compound/tests/`.
+    /// relative to `compound/tests/`; for SchemaStore, `schemastore/` plus
+    /// the schema's file name.
     pub file: String,
     pub tier: Tier,
     pub group: String,
@@ -153,7 +154,7 @@ pub struct GroupResult {
 /// Which part of the test corpus a group comes from. Reported
 /// separately everywhere: `Standard` is the pass rate a per-tool page leads
 /// with, `Optional` and `Compound` have their own columns, and `Upcoming`
-/// has its own section.
+/// and `SchemaStore` have their own sections.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Tier {
@@ -166,16 +167,21 @@ pub enum Tier {
     Compound,
     /// The official suite's cases for unreleased features, run as `v1`.
     Upcoming,
+    /// SchemaStore's schemas, each with its own instance files.
+    #[serde(rename = "schemastore")]
+    SchemaStore,
 }
 
 impl Tier {
-    /// The serialized form: `standard`, `optional`, `compound`, `upcoming`.
+    /// The serialized form: `standard`, `optional`, `compound`, `upcoming`,
+    /// `schemastore`.
     pub fn name(self) -> &'static str {
         match self {
             Tier::Standard => "standard",
             Tier::Optional => "optional",
             Tier::Compound => "compound",
             Tier::Upcoming => "upcoming",
+            Tier::SchemaStore => "schemastore",
         }
     }
 }

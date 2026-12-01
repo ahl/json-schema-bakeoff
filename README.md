@@ -29,12 +29,15 @@ code and writes under `target/` so it never touches stored results.
 Everything scratch lives in `target/`; delete it freely.
 `compound/tests/` holds our own groups, in the suite's format, for the
 compositions the suite doesn't test; they're scored in their own tier.
-`--no-optional`, `--no-compound` and `--no-upcoming` skip those tiers (a full
-run then drops their stored records). Each group (one schema with its cases)
-runs once, under the newest dialect it allows (draft4 through draft2020-12);
-cases for unreleased features run under `v1` and are scored in the Upcoming
-tier, which has its own section on the scoreboard. Results from the old
-per-draft suite are in `archive/suite-1.041/`.
+[SchemaStore](https://github.com/SchemaStore/schemastore) (vendored at
+`schemastore/`) adds real-world schemas, each with the example files
+SchemaStore validates it against, scored in a SchemaStore tier of their own.
+`--no-optional`, `--no-compound`, `--no-upcoming` and `--no-schemastore` skip
+those tiers (a full run then drops their stored records). Each group (one
+schema with its cases) runs once, under the newest dialect it allows (draft4
+through draft2020-12); cases for unreleased features run under `v1` and are
+scored in the Upcoming tier, which has its own section on the scoreboard.
+Results from the old per-draft suite are in `archive/suite-1.041/`.
 [DESIGN.md](DESIGN.md) has the generator contract, the layout, the buckets,
 and the caching rules. To add a generator, create `generators/<name>/` with
 a `generator.toml` and the three commands it names.
@@ -91,4 +94,6 @@ section has a paragraph on each tool's design center.
 
 MIT; see [LICENSE](LICENSE). The test suite under `suite/` is a submodule
 of [json-schema-org/JSON-Schema-Test-Suite](https://github.com/json-schema-org/JSON-Schema-Test-Suite),
-under its own MIT license.
+under its own MIT license, and SchemaStore under `schemastore/` is a
+submodule of [SchemaStore/schemastore](https://github.com/SchemaStore/schemastore),
+under its own Apache 2.0 license.

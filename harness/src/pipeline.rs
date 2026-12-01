@@ -27,6 +27,7 @@ pub struct RunOpts {
     pub optional: bool,
     pub compound: bool,
     pub upcoming: bool,
+    pub schemastore: bool,
     pub no_cache: bool,
     pub out: Option<PathBuf>,
 }
@@ -126,11 +127,23 @@ pub fn run(opts: RunOpts) -> Result<()> {
 }
 
 /// Make stored error text machine-independent and deterministic: the
-/// cargo registry path and the repo root become placeholders, and the Rust
-/// runtime's thread id in "thread 'x' (12345) panicked" is dropped.
+/// cargo registry path, cargo's git checkouts, the rustup toolchain, and
+/// the repo root become placeholders, and the Rust runtime's thread id in
+/// "thread 'x' (12345) panicked" is dropped.
 fn scrub(text: &str, root: &Path) -> String {
     let mut out = text.to_string();
     if let Some(home) = std::env::var_os("HOME") {
+        let checkouts = Path::new(&home).join(".cargo").join("git").join("checkouts");
+        out = out.replace(&*checkouts.to_string_lossy(), "<git>");
+        // <rustup>/toolchains/stable-aarch64-apple-darwin/lib/... -> <toolchain>/lib/...
+        let toolchains = Path::new(&home).join(".rustup").join("toolchains");
+        let prefix = toolchains.to_string_lossy().into_owned();
+        while let Some(i) = out.find(&prefix) {
+            let rest = &out[i + prefix.len()..];
+            let rest = rest.strip_prefix('/').unwrap_or(rest);
+            let after_name = rest.find('/').map_or("", |j| &rest[j..]);
+            out = format!("{}<toolchain>{}", &out[..i], after_name);
+        }
         let registry = Path::new(&home).join(".cargo").join("registry").join("src");
         let prefix = registry.to_string_lossy().into_owned();
         // <registry>/index.crates.io-<hash>/crate-1.2.3/... -> <registry>/crate-1.2.3/...
@@ -186,8 +199,12 @@ fn run_one(opts: &RunOpts, flavor: &Flavor, identity: &str, glue: &str) -> Resul
     std::fs::create_dir_all(&gen_dir)?;
     let headline_dir = root.join("results").join(&slug);
 
-    let groups =
-        suite::load(suite::Tiers { optional: opts.optional, compound: opts.compound, upcoming: opts.upcoming })?;
+    let groups = suite::load(suite::Tiers {
+        optional: opts.optional,
+        compound: opts.compound,
+        upcoming: opts.upcoming,
+        schemastore: opts.schemastore,
+    })?;
     let filter = opts.filter.as_deref();
     let selected: Vec<&Group> = groups.iter().filter(|g| filter.is_none_or(|f| g.matches(f))).collect();
     anyhow::ensure!(!selected.is_empty(), "no groups match");
@@ -520,5 +537,12 @@ mod tests {
             "thread 'generate' panicked at <registry>/schemafy_lib-0.6.0/src/lib.rs:696 in <repo>/x"
         );
         assert_eq!(scrub("plain", Path::new("/nowhere")), "plain");
+        let text = format!(
+            "--> {home}/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/clone.rs:236:8\n--> {home}/.cargo/git/checkouts/json-schema-rs-245efa92ecdee2e5/8032443/src/lib.rs:1:1"
+        );
+        assert_eq!(
+            scrub(&text, Path::new("/tmp/repo")),
+            "--> <toolchain>/lib/rustlib/src/rust/library/core/src/clone.rs:236:8\n--> <git>/json-schema-rs-245efa92ecdee2e5/8032443/src/lib.rs:1:1"
+        );
     }
 }

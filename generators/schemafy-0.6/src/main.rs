@@ -15,20 +15,18 @@
 //! choose another, so its results are the same whatever dialect the harness
 //! passes.
 //!
-//! Unlike the typify generators, `generate` is a supervisor over a worker
-//! subprocess (`generate-worker`, a private third verb) rather than doing
-//! the work in process. schemafy resolves `$ref` and `allOf` by plain
-//! recursion with no cycle check, so some schemas overflow the stack — five
-//! groups in the suite do, all of them a root with `type: "object"`,
-//! `properties`, and an `allOf` whose merged subschema contributes no
-//! properties of its own — and a stack overflow aborts the process no
-//! matter how big the stack or how careful the `catch_unwind`. The worker
-//! streams one status line per group, and a
-//! worker that dies costs exactly one group (recorded as a `panic`, with
-//! the runtime's message) instead of the whole run. This is the same
-//! restart-past-the-cursor shape the harness uses for runner processes,
-//! down to the `ready` handshake that tells a crash on a schema apart from
-//! a worker that never got going.
+//! `generate` is a supervisor over a worker subprocess (`generate-worker`, a
+//! private third verb). schemafy resolves `$ref` and `allOf` by plain
+//! recursion with no cycle check, so some schemas overflow the stack, and a
+//! stack overflow aborts the process no matter how big the stack or how
+//! careful the `catch_unwind`. Five groups in the suite do, all of them a
+//! root with `type: "object"`, `properties`, and an `allOf` whose merged
+//! subschema contributes no properties of its own. The worker streams one
+//! status line per group. A worker that dies has the group it was on
+//! recorded as a `panic`, and a new worker starts at the next group. This is
+//! the same restart-past-the-cursor design the harness uses for runner
+//! processes, down to the `ready` handshake that tells a crash on a schema
+//! apart from a worker that never got going.
 
 mod generate;
 
@@ -36,7 +34,7 @@ use anyhow::{Context, Result};
 use serde::{Deserialize, Serialize};
 use std::io::{BufRead, BufReader, Read, Write};
 use std::path::Path;
-use std::process::{Command, Stdio};
+use std::process::{Child, Command, Stdio};
 use std::sync::mpsc;
 use std::time::Duration;
 
@@ -70,7 +68,7 @@ enum Msg {
     /// the supervisor can't tell "schemafy crashed the process on this
     /// group" from "the worker never started" (an unreadable group file, a
     /// broken executable) — and blaming the latter on groups one at a time
-    /// would quietly turn it into a draft full of panics.
+    /// would quietly turn it into a run full of panics.
     Ready { start: usize },
     /// The status for the group at `i`.
     Done {
@@ -157,8 +155,9 @@ fn supervise(out_dir: &Path) -> Result<()> {
     while cursor < keys.len() {
         match run_worker(&exe, out_dir, cursor, &mut statuses)? {
             End::Reported => break,
-            // A timeout: the group is already recorded, and the worker
-            // exited on purpose so the next one starts clean.
+            // The group is already recorded: the worker exited on purpose
+            // after a timeout so the next one starts clean, or it finished
+            // the group just before a kill.
             End::Resume(next) => cursor = next,
             End::Died(next, death) => {
                 // The worker died on the group at `next` without reporting
@@ -190,7 +189,8 @@ fn supervise(out_dir: &Path) -> Result<()> {
 enum End {
     /// It reported every group through the end of the list.
     Reported,
-    /// It reported up to `next` and asked to be restarted there.
+    /// It reported up to `next` and either asked to be restarted there or was
+    /// killed after it reported the group it was killed for.
     Resume(usize),
     /// It died at `next` without reporting it.
     Died(usize, String),
@@ -207,11 +207,12 @@ struct Progress {
 }
 
 impl Progress {
-    fn apply(&mut self, line: &str, start: usize, statuses: &mut [Option<Status>]) -> Result<()> {
-        let msg: Msg = serde_json::from_str(line).with_context(|| format!("worker printed {line:?}"))?;
+    fn apply(&mut self, line: &[u8], start: usize, statuses: &mut [Option<Status>]) -> Result<()> {
+        let msg: Msg = serde_json::from_slice(line)
+            .with_context(|| format!("worker printed {:?}", String::from_utf8_lossy(line)))?;
         let (i, status) = match msg {
             Msg::Ready { start: s } => {
-                anyhow::ensure!(s == start, "worker started at group {s}, not {start}");
+                anyhow::ensure!(!self.ready && s == start, "worker started at group {s}, not {start}");
                 self.ready = true;
                 return Ok(());
             }
@@ -224,7 +225,8 @@ impl Progress {
                 (i, status)
             }
         };
-        anyhow::ensure!(i < statuses.len(), "worker reported out-of-range index {i}");
+        anyhow::ensure!(self.ready, "worker reported group {i} before it was ready");
+        anyhow::ensure!(i == self.next, "worker reported group {i}, not {}", self.next);
         statuses[i] = Some(status);
         self.next = i + 1;
         Ok(())
@@ -242,21 +244,41 @@ fn run_worker(exe: &Path, out_dir: &Path, start: usize, statuses: &mut [Option<S
         .stderr(Stdio::piped())
         .spawn()
         .with_context(|| format!("spawning {} generate-worker", exe.display()))?;
+    // A protocol error ends the run. The worker goes with it, since it may be
+    // on a schema that never finishes.
+    let end = watch(&mut child, start, statuses);
+    if end.is_err() {
+        let _ = child.kill();
+        let _ = child.wait();
+    }
+    end
+}
 
+/// Read one worker's reports until it ends or the supervisor kills it.
+fn watch(child: &mut Child, start: usize, statuses: &mut [Option<Status>]) -> Result<End> {
     // Both pipes get their own thread: a worker that filled one while we
     // read the other would deadlock, and reading stdout on a thread is also
     // what lets us put a deadline on a wedged worker.
     let mut err = child.stderr.take().expect("piped stderr");
     let errors = std::thread::spawn(move || {
-        let mut s = String::new();
-        let _ = err.read_to_string(&mut s);
-        s
+        let mut s = Vec::new();
+        let _ = err.read_to_end(&mut s);
+        String::from_utf8_lossy(&s).into_owned()
     });
     let out = child.stdout.take().expect("piped stdout");
     let (tx, rx) = mpsc::channel();
     std::thread::spawn(move || {
-        for line in BufReader::new(out).lines() {
-            if tx.send(line).is_err() {
+        let mut out = BufReader::new(out);
+        loop {
+            let mut line = Vec::new();
+            let read = out.read_until(b'\n', &mut line);
+            // A line without its newline is one the worker was writing when
+            // it died. It reports nothing, so we drop it.
+            if read.is_ok() && line.last() != Some(&b'\n') {
+                break;
+            }
+            let failed = read.is_err();
+            if tx.send(read.map(|_| line)).is_err() || failed {
                 break;
             }
         }
@@ -276,12 +298,14 @@ fn run_worker(exe: &Path, out_dir: &Path, start: usize, statuses: &mut [Option<S
             Err(mpsc::RecvTimeoutError::Disconnected) => break false,
         }
     };
-    // Anything the reader queued between the deadline and the kill.
-    while let Ok(line) = rx.try_recv() {
+    // The group the worker was on when we decided to kill it.
+    let blamed = p.next;
+    let status = child.wait()?;
+    // Anything the worker wrote between the deadline and the kill. The reader
+    // reaches EOF once the worker is gone.
+    for line in rx.iter() {
         p.apply(&line.context("reading worker stdout")?, start, statuses)?;
     }
-
-    let status = child.wait()?;
     let stderr = tail(errors.join().unwrap_or_default().trim(), STDERR_TAIL);
     if p.next == statuses.len() {
         return Ok(End::Reported);
@@ -289,9 +313,12 @@ fn run_worker(exe: &Path, out_dir: &Path, start: usize, statuses: &mut [Option<S
     // A worker that stopped early without ever announcing itself, or that
     // stopped early and exited cleanly, didn't crash on a schema: something
     // is wrong with us (a bad group file, a missing executable). Blaming
-    // groups one at a time would quietly turn that into a draft full of
-    // panics.
+    // groups one at a time would quietly turn that into a run full of panics.
     anyhow::ensure!(p.ready, "generate-worker never reported itself ready ({status}): {stderr}");
+    // The worker finished the group just before the kill landed.
+    if stalled && p.next != blamed {
+        return Ok(End::Resume(p.next));
+    }
     if p.resume {
         anyhow::ensure!(p.next > start, "generate-worker asked to restart at group {start} without any progress");
         return Ok(End::Resume(p.next));
@@ -307,7 +334,15 @@ fn run_worker(exe: &Path, out_dir: &Path, start: usize, statuses: &mut [Option<S
     } else {
         format!("schemafy crashed the generator process ({status})")
     };
-    let death = if stderr.is_empty() { what } else { format!("{what}: {stderr}") };
+    // The runtime's stack overflow message names the thread by its OS thread
+    // id, which differs from run to run, so we replace it.
+    let death = if !stalled && stderr.contains("has overflowed its stack") {
+        format!("stack overflow: schemafy overflowed its {} MiB stack ({status})", generate::STACK_SIZE >> 20)
+    } else if stderr.is_empty() {
+        what
+    } else {
+        format!("{what}: {stderr}")
+    };
     Ok(End::Died(p.next, death))
 }
 

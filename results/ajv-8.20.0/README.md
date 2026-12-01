@@ -7,7 +7,7 @@ the reference row for the Node path, resolving `localhost:1234` remotes from
 the case's own `externalSchemas` and shipping no formats, so `format` is
 ignored everywhere.
 
-_generated 2026-11-22T02:30:50Z_
+_generated 2026-11-30T20:22:39Z_
 
 **498 of 540 standard groups pass (92.2%)**
 
@@ -486,4 +486,103 @@ Per group:
 - `proposals/propertyDependencies/unevaluatedProperties.json::propertyDependencies with unevaluatedProperties (v1)` — `Error: unsupported dialect v1: ajv has no class for it`
 - `unevaluatedItems.json::unevaluatedItems with $dynamicRef (v1)` — `Error: unsupported dialect v1: ajv has no class for it`
 - `unevaluatedProperties.json::unevaluatedProperties with $dynamicRef (v1)` — `Error: unsupported dialect v1: ajv has no class for it`
+
+## SchemaStore
+
+| ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Pass rate |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 749 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 769 | 97.4% |
+
+### Per-case match rate
+
+| Matched | Reached run | Rate (reached) | Total cases | Rate (all) |
+|---:|---:|---:|---:|---:|
+| 3932 | 3954 | 99.4% | 3954 | 99.4% |
+
+### Chart
+
+| File | ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Per group |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| schemastore/a* | 108 | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 124 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅🙈✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/b* | 37 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 37 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/c* | 57 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 57 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/d* | 46 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 46 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/e* | 78 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 78 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/f* | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | ✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/g* | 38 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 39 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅🙈✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/h* | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/i* | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | ✅✅✅✅✅ |
+| schemastore/j* | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/k* | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | ✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/l* | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 21 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/m* | 45 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 46 | 🙈✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/n* | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/o* | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/p* | 47 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 49 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅🙈🙈✅✅✅✅✅✅ |
+| schemastore/q* | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | ✅✅✅✅ |
+| schemastore/r* | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/s* | 56 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 56 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/t* | 45 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 45 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/u* | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 9 | ✅✅✅✅✅✅✅✅✅ |
+| schemastore/v* | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/w* | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | ✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/x* | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | ✅ |
+| schemastore/y* | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | ✅✅✅✅ |
+| schemastore/z* | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | ✅✅✅✅✅✅ |
+| **Total** | **749** | **20** | **0** | **0** | **0** | **0** | **0** | **0** | **769** |  |
+
+### Failures
+
+#### 🙈 `false_accept` (20)
+
+20 distinct first-line errors; most common:
+
+- **1×** `accepted 'negative_test/abc-supply-plan-10.0.0/abc-supply-plan-invalid-plan-date.json' though valid: false`
+- **1×** `accepted 'negative_test/abc-supply-plan-10.1.0/abc-supply-plan-invalid-plan-date.json' though valid: false`
+- **1×** `accepted 'negative_test/abc-supply-plan-11.0.0/abc-supply-plan-invalid-plan-date.json' though valid: false`
+- **1×** `accepted 'negative_test/abc-supply-plan-11.1.0/abc-supply-plan-invalid-plan-date.json' though valid: false`
+- **1×** `accepted 'negative_test/abc-supply-plan-11.2.0/abc-supply-plan-invalid-plan-date.json' though valid: false`
+
+Per group:
+
+- `schemastore/abc-supply-plan-10.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-10.0.0/abc-supply-plan-invalid-plan-date.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-10.0.0/abc-supply-plan-invalid-plan-date.json (accepted)
+- `schemastore/abc-supply-plan-10.1.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-10.1.0/abc-supply-plan-invalid-plan-date.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-10.1.0/abc-supply-plan-invalid-plan-date.json (accepted)
+- `schemastore/abc-supply-plan-11.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-11.0.0/abc-supply-plan-invalid-plan-date.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-11.0.0/abc-supply-plan-invalid-plan-date.json (accepted)
+- `schemastore/abc-supply-plan-11.1.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-11.1.0/abc-supply-plan-invalid-plan-date.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-11.1.0/abc-supply-plan-invalid-plan-date.json (accepted)
+- `schemastore/abc-supply-plan-11.2.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-11.2.0/abc-supply-plan-invalid-plan-date.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-11.2.0/abc-supply-plan-invalid-plan-date.json (accepted)
+- `schemastore/abc-supply-plan-11.3.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-11.3.0/abc-supply-plan-invalid-plan-date.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-11.3.0/abc-supply-plan-invalid-plan-date.json (accepted)
+- `schemastore/abc-supply-plan-11.4.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-11.4.0/abc-supply-plan-invalid-plan-date.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-11.4.0/abc-supply-plan-invalid-plan-date.json (accepted)
+- `schemastore/abc-supply-plan-12.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-12.0.0/abc-supply-plan-invalid-plan-date.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-12.0.0/abc-supply-plan-invalid-plan-date.json (accepted)
+- `schemastore/abc-supply-plan-13.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-13.0.0/abc-supply-plan-invalid-plan-date.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-13.0.0/abc-supply-plan-invalid-plan-date.json (accepted)
+- `schemastore/abc-supply-plan-14.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-14.0.0/abc-supply-plan-invalid-plan-date.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-14.0.0/abc-supply-plan-invalid-plan-date.json (accepted)
+- `schemastore/abc-supply-plan-14.1.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-14.1.0/abc-supply-plan-invalid-plan-date.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-14.1.0/abc-supply-plan-invalid-plan-date.json (accepted)
+- `schemastore/abc-supply-plan-14.2.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-14.2.0/abc-supply-plan-invalid-plan-date.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-14.2.0/abc-supply-plan-invalid-plan-date.json (accepted)
+- `schemastore/abc-supply-plan-14.3.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-14.3.0/abc-supply-plan-invalid-plan-date.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-14.3.0/abc-supply-plan-invalid-plan-date.json (accepted)
+- `schemastore/abc-supply-plan-14.4.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-14.4.0/abc-supply-plan-invalid-plan-date.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-14.4.0/abc-supply-plan-invalid-plan-date.json (accepted)
+- `schemastore/abc-supply-plan-14.5.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-14.5.0/abc-supply-plan-invalid-plan-date.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-14.5.0/abc-supply-plan-invalid-plan-date.json (accepted)
+- `schemastore/all-contributors.json::All Contributors configuration file (7)` — `accepted 'negative_test/all-contributors/non-uri-avatar.json' though valid: false`
+  - cases: negative_test/all-contributors/non-uri-avatar.json (accepted), negative_test/all-contributors/non-uri-profile.json (accepted)
+- `schemastore/github-funding.json::GitHub Funding (7)` — `accepted 'negative_test/github-funding/custom-array-bad-format.json' though valid: false`
+  - cases: negative_test/github-funding/custom-array-bad-format.json (accepted), negative_test/github-funding/custom-string-bad-format.json (accepted)
+- `schemastore/madge.json::Madge configuration (7)` — `accepted 'negative_test/madge/exclude-regexp-invalid.json' though valid: false`
+  - cases: negative_test/madge/exclude-regexp-invalid.json (accepted)
+- `schemastore/publiccode.json::JSON schema for publiccode.yml (7)` — `accepted 'negative_test/publiccode/invalid-is-based-on.json' though valid: false`
+  - cases: negative_test/publiccode/invalid-is-based-on.json (accepted)
+- `schemastore/pubspec.json::Pubspec (7)` — `accepted 'negative_test/pubspec/bad_publish_to.yaml' though valid: false`
+  - cases: negative_test/pubspec/bad_publish_to.yaml (accepted)
 

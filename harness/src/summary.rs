@@ -2,24 +2,27 @@
 //!
 //! The per-tool page is the report Adam reads after a run. After a short
 //! header it has one section per tier present (Standard, Optional, Compound,
-//! Upcoming), each with bucket counts, the per-case match rate, a chart (one
-//! glyph per group, one row per keyword file, in suite order), and a
-//! "Failures" list with the first error and offending cases for every
-//! non-pass group.
+//! Upcoming, SchemaStore), each with bucket counts, the per-case match rate,
+//! a chart (one glyph per group, one row per keyword file, in suite order),
+//! and a "Failures" list with the first error and offending cases for every
+//! non-pass group. SchemaStore has one file per group, so its chart has one
+//! row per initial letter of the schema's file name instead.
 
 use crate::results::{Bucket, CaseOutcome, GroupResult, Results, Tier};
 use std::collections::BTreeMap;
 
 /// Every tier, in the order the reports list them.
-pub const TIERS: [Tier; 4] = [Tier::Standard, Tier::Optional, Tier::Compound, Tier::Upcoming];
+pub const TIERS: [Tier; 5] = [Tier::Standard, Tier::Optional, Tier::Compound, Tier::Upcoming, Tier::SchemaStore];
 
-/// Heading for a tier: `Standard`, `Optional`, `Compound`, `Upcoming`.
+/// Heading for a tier: `Standard`, `Optional`, `Compound`, `Upcoming`,
+/// `SchemaStore`.
 pub fn tier_name(tier: Tier) -> &'static str {
     match tier {
         Tier::Standard => "Standard",
         Tier::Optional => "Optional",
         Tier::Compound => "Compound",
         Tier::Upcoming => "Upcoming",
+        Tier::SchemaStore => "SchemaStore",
     }
 }
 
@@ -83,14 +86,28 @@ struct FileGroup<'a> {
     groups: Vec<&'a GroupResult>,
 }
 
-/// Groups of one tier, bucketed by file (files sorted alphabetically;
-/// groups within a file keep the order they appear in `results.groups`,
+/// The chart row a group belongs to: its file, or for SchemaStore, where
+/// every group has a file of its own, `schemastore/<initial>*` with the
+/// initial lowercased.
+fn chart_row(g: &GroupResult) -> String {
+    match g.tier {
+        Tier::SchemaStore => {
+            let name = g.file.strip_prefix("schemastore/").unwrap_or(&g.file);
+            let initial: String = name.chars().take(1).flat_map(char::to_lowercase).collect();
+            format!("schemastore/{initial}*")
+        }
+        _ => g.file.clone(),
+    }
+}
+
+/// Groups of one tier, bucketed by chart row (rows sorted alphabetically;
+/// groups within a row keep the order they appear in `results.groups`,
 /// i.e. suite order).
 fn files_in<'a>(results: &'a Results, tier: Tier) -> Vec<FileGroup<'a>> {
     let mut map: BTreeMap<String, Vec<&'a GroupResult>> = BTreeMap::new();
     for g in &results.groups {
         if g.tier == tier {
-            map.entry(g.file.clone()).or_default().push(g);
+            map.entry(chart_row(g)).or_default().push(g);
         }
     }
     map.into_iter().map(|(file, groups)| FileGroup { file, groups }).collect()
@@ -491,6 +508,43 @@ fn scoreboard_upcoming(sections: &[(Vec<&Results>, bool)]) -> String {
     format!("| | Pass | Per group |\n|---|:---:|---|\n{rows}")
 }
 
+/// Groups that reached the run step: the tool produced code and it
+/// compiled (for a validator, it accepted the schema).
+fn reached_run(groups: &[&GroupResult]) -> usize {
+    groups
+        .iter()
+        .filter(|g| !matches!(g.bucket, Bucket::GenerationPanic | Bucket::GenerationError | Bucket::CompileFail))
+        .count()
+}
+
+/// One row per version with SchemaStore groups: the group count, the pass
+/// rate, the share of groups that reached the run step, and the per-case
+/// match rate over every case. Empty if no row has any.
+fn scoreboard_schemastore(sections: &[(Vec<&Results>, bool)]) -> String {
+    let mut rows = String::new();
+    for (all, show_language) in sections {
+        for r in all {
+            let groups = groups_in(r, Tier::SchemaStore);
+            if groups.is_empty() {
+                continue;
+            }
+            let (matched, _, total) = case_stats(&groups);
+            rows.push_str(&format!(
+                "| {} | {} | {} | {} | {} |\n",
+                row_name(r, *show_language),
+                groups.len(),
+                pass_rate(count(&groups, Bucket::Pass), groups.len()),
+                pass_rate(reached_run(&groups), groups.len()),
+                pass_rate(matched, total)
+            ));
+        }
+    }
+    if rows.is_empty() {
+        return rows;
+    }
+    format!("| | Schemas | Pass | Compiled | Case match |\n|---|---:|:---:|:---:|:---:|\n{rows}")
+}
+
 /// Scoreboard order: by tool, newest version first (`row_order`). Rows whose
 /// versions tie differ only past the version, which for a git pin is the
 /// build metadata (`0.0.6+<sha>`) semver says not to order by; the one first
@@ -530,7 +584,8 @@ fn superseded<'a>(rows: &[&'a Results]) -> Vec<(&'a Results, &'a Results)> {
 /// generator version linking to its page under `results/<version>/`, with
 /// the pass rate of the Standard, Optional and Compound tiers. An
 /// "Upcoming" section has one table over the rows of both, with the
-/// Upcoming pass rate and per-group glyphs. Then "The tools" and "Notes".
+/// Upcoming pass rate and per-group glyphs, and a "SchemaStore" section
+/// likewise, with its rates. Then "The tools" and "Notes".
 pub fn render_scoreboard(all: &[Results]) -> String {
     let mut s = String::new();
     s.push_str("# JSON Schema codegen bakeoff\n\n");
@@ -561,6 +616,13 @@ pub fn render_scoreboard(all: &[Results]) -> String {
         s.push_str("## Upcoming\n\n");
         s.push_str("Cases the suite marks for features of the unreleased JSON Schema v1, run under dialect `v1`. They are not part of the tables above.\n\n");
         s.push_str(&upcoming);
+        s.push('\n');
+    }
+    let schemastore = scoreboard_schemastore(&sections);
+    if !schemastore.is_empty() {
+        s.push_str("## SchemaStore\n\n");
+        s.push_str("Real-world schemas from [SchemaStore](https://github.com/SchemaStore/schemastore), one group per schema with its test and negative-test instance files as the cases. Pass is the share of schemas whose every case matched; Compiled is the share for which the tool produced code that compiled (for a validator, accepted the schema); Case match is the share of all instance files with the expected verdict. They are not part of the tables above.\n\n");
+        s.push_str(&schemastore);
         s.push('\n');
     }
     if shown.iter().any(|r| !r.description.is_empty()) {
@@ -1034,6 +1096,77 @@ mod tests {
         assert!(out.contains("1/3"));
         assert!(!out.contains("compound:"));
         assert!(!out.contains("upcoming:"));
+    }
+
+    /// `sample_results` plus SchemaStore groups: two under `a`, one under
+    /// `B` (charted with `b`), one compile failure.
+    fn with_schemastore() -> Results {
+        let mut r = sample_results();
+        let mut push = |file: &str, title: &str, bucket: Bucket, cases: Vec<CaseResult>| {
+            let mut g = group("draft7", &format!("schemastore/{file}"), false, title, bucket, None, cases);
+            g.tier = Tier::SchemaStore;
+            r.groups.push(g);
+        };
+        push("a.json", "A", Bucket::Pass, vec![case("test/a/x.json", true, CaseOutcome::Match)]);
+        push(
+            "ab.json",
+            "AB",
+            Bucket::FalseAccept,
+            vec![
+                case("test/ab/x.yaml", true, CaseOutcome::Match),
+                case("negative_test/ab/y.json", false, CaseOutcome::FalseAccept),
+            ],
+        );
+        push("BizTalk.json", "BizTalk", Bucket::CompileFail, vec![case("test/BizTalk/x.json", true, CaseOutcome::NotRun)]);
+        push("b.json", "B", Bucket::Pass, vec![case("test/b/x.toml", true, CaseOutcome::Match)]);
+        r
+    }
+
+    #[test]
+    fn schemastore_section_charts_by_initial() {
+        let out = render(&with_schemastore());
+        // Standard numbers don't move.
+        assert!(out.contains("**1 of 7 standard groups pass (14.3%)**"));
+        let pos = |h: &str| out.find(&format!("\n{h}\n")).unwrap_or_else(|| panic!("no {h}"));
+        assert!(pos("## Optional") < pos("## SchemaStore"));
+        let ss = section(&out, "## SchemaStore");
+        assert_eq!(first_data_row(ss), ["2", "1", "0", "0", "0", "1", "0", "0", "4", "50.0%"]);
+        assert_eq!(row(ss, "schemastore/a*"), ["schemastore/a*", "1", "1", "0", "0", "0", "0", "0", "0", "2", "✅🙈"]);
+        assert_eq!(row(ss, "schemastore/b*"), ["schemastore/b*", "1", "0", "0", "0", "0", "1", "0", "0", "2", "🦀✅"]);
+        assert!(ss.contains("- `schemastore/ab.json::AB (7)`"));
+        assert!(ss.contains("cases: negative_test/ab/y.json (accepted)"));
+        let term = render_terminal(&with_schemastore());
+        assert!(term.contains("\nschemastore:\n"));
+        assert!(term.contains("schemastore/b*  1/2  🦀✅"));
+    }
+
+    #[test]
+    fn scoreboard_schemastore_section() {
+        let mut rust = with_schemastore();
+        rust.typify = "zzz 1.0.0".to_string();
+        rust.version = "zzz-1.0.0".to_string();
+        rust.language = "rust".to_string();
+        let mut js = with_schemastore();
+        js.typify = "ajv 8.0.0".to_string();
+        js.version = "ajv-8.0.0".to_string();
+        js.language = "javascript".to_string();
+        js.kind = "validator".to_string();
+        let out = render_scoreboard(&[sample_results(), js, rust]);
+        let ss = section(&out, "## SchemaStore");
+        assert!(ss.contains("| | Schemas | Pass | Compiled | Case match |\n|---|---:|:---:|:---:|:---:|\n"));
+        // 2 of 4 pass, 3 of 4 reached the run step, 3 of 5 cases matched.
+        assert_eq!(
+            cells(line_for(ss, "zzz 1.0.0")),
+            ["[zzz 1.0.0](results/zzz-1.0.0/README.md)", "4", "50.0%", "75.0%", "60.0%"]
+        );
+        assert_eq!(cells(line_for(ss, "ajv 8.0.0 (js)"))[0], "[ajv 8.0.0 (js)](results/ajv-8.0.0/README.md) [𝓥](#notes)");
+        assert!(ss.find("zzz 1.0.0").unwrap() < ss.find("ajv 8.0.0").unwrap());
+        assert!(!ss.contains("typify"));
+        // Headline tables don't change.
+        assert_eq!(cells(line_for(section(&out, "## Rust"), "zzz 1.0.0"))[1..4], ["14.3%", "0.0%", ""]);
+        assert!(!out.contains("## Upcoming"));
+        assert!(out.find("## Other languages").unwrap() < out.find("## SchemaStore").unwrap());
+        assert!(!render_scoreboard(&[sample_results()]).contains("## SchemaStore"));
     }
 
     fn with_compound() -> Results {

@@ -1,5 +1,6 @@
 //! Loading the JSON Schema test suite from `suite/validation/tests/` and our
-//! own groups from `compound/tests/`.
+//! own groups from `compound/tests/`. SchemaStore's groups come from
+//! `schemastore.rs`.
 //!
 //! Each file is `{description, tests: [case]}`. A case's `compatibility`
 //! names the dialects it applies to. We run each case once, under the newest
@@ -44,7 +45,8 @@ pub struct Group {
     pub draft: String,
     /// Path relative to `suite/validation/tests/`, e.g. `allOf.json` or
     /// `optional/bignum.json`; for our own groups, `compound/` plus the path
-    /// relative to `compound/tests/`.
+    /// relative to `compound/tests/`; for SchemaStore, `schemastore/` plus
+    /// the schema's file name.
     pub file: String,
     pub tier: Tier,
     pub description: String,
@@ -141,12 +143,18 @@ pub fn compound_root() -> PathBuf {
     crate::pipeline::repo_root().join("compound").join("tests")
 }
 
+/// Root of the vendored SchemaStore checkout (`schemastore/`).
+pub fn schemastore_root() -> PathBuf {
+    crate::pipeline::repo_root().join("schemastore")
+}
+
 /// Which tiers a load includes; `Standard` is always included.
 #[derive(Debug, Clone, Copy)]
 pub struct Tiers {
     pub optional: bool,
     pub compound: bool,
     pub upcoming: bool,
+    pub schemastore: bool,
 }
 
 impl Tiers {
@@ -156,14 +164,28 @@ impl Tiers {
             Tier::Optional => self.optional,
             Tier::Compound => self.compound,
             Tier::Upcoming => self.upcoming,
+            Tier::SchemaStore => self.schemastore,
         }
     }
 }
 
 /// Load every group in the selected tiers, in file order then group order:
-/// the official suite's files, then our compound files.
+/// the official suite's files, then our compound files, then SchemaStore's
+/// schemas. Loading SchemaStore prints a line saying what it skipped.
 pub fn load(tiers: Tiers) -> Result<Vec<Group>> {
-    load_from(&suite_root(), &compound_root(), tiers)
+    let mut groups = load_from(&suite_root(), &compound_root(), tiers)?;
+    if tiers.schemastore {
+        let root = schemastore_root();
+        anyhow::ensure!(
+            root.join("src").is_dir(),
+            "no SchemaStore checkout at {} (git submodule update --init, or --no-schemastore)",
+            root.display()
+        );
+        let loaded = crate::schemastore::load(&root)?;
+        eprintln!("{}", loaded.summary);
+        groups.extend(loaded.groups);
+    }
+    Ok(groups)
 }
 
 fn load_from(suite: &Path, compound: &Path, tiers: Tiers) -> Result<Vec<Group>> {
@@ -241,7 +263,7 @@ fn json_files(base: &Path) -> Result<Vec<String>> {
 mod tests {
     use super::*;
 
-    const ALL: Tiers = Tiers { optional: true, compound: true, upcoming: true };
+    const ALL: Tiers = Tiers { optional: true, compound: true, upcoming: true, schemastore: true };
 
     /// A scratch tree with `suite/` and `compound/` roots, holding the given
     /// (relative path, file contents) pairs.
@@ -348,7 +370,7 @@ mod tests {
         assert!(groups[7].matches("compound/sub/c.json::ours"));
 
         // Each tier option leaves its tier out; Standard always stays.
-        let groups = load_tree(&root, Tiers { optional: false, compound: false, upcoming: false }).unwrap();
+        let groups = load_tree(&root, Tiers { optional: false, compound: false, upcoming: false, schemastore: false }).unwrap();
         assert!(groups.iter().all(|g| g.tier == Tier::Standard));
         assert_eq!(groups.len(), 3);
         let _ = std::fs::remove_dir_all(&root);

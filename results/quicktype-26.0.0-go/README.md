@@ -6,7 +6,7 @@ shape is out of scope, so bounds, lengths, patterns, `const`, and `oneOf`
 exclusivity sail through. TypeScript adds a runtime type check; Go leans on
 encoding/json's leniency.
 
-_generated 2026-11-22T03:39:16Z_
+_generated 2026-11-30T21:02:45Z_
 
 **124 of 540 standard groups pass (23.0%)**
 
@@ -760,4 +760,236 @@ Per group:
   - cases: with unevaluated items (accepted)
 - `unevaluatedProperties.json::unevaluatedProperties with $dynamicRef (v1)` — `accepted 'with unevaluated properties' though valid: false`
   - cases: with unevaluated properties (accepted)
+
+## SchemaStore
+
+| ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Pass rate |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 459 | 277 | 2 | 2 | 0 | 10 | 15 | 4 | 769 | 59.7% |
+
+### Per-case match rate
+
+| Matched | Reached run | Rate (reached) | Total cases | Rate (all) |
+|---:|---:|---:|---:|---:|
+| 2315 | 3537 | 65.5% | 3954 | 58.5% |
+
+### Chart
+
+| File | ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Per group |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| schemastore/a* | 64 | 57 | 0 | 1 | 0 | 0 | 2 | 0 | 124 | 🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈✅🙈🙈🙈✅✅✅✅✅✅✅✅✅✅🙈✅✅✅✅✅✅✅✅✅✅✅🙈🙈✅✅✅✅✅🙈✅✅✅✅✅✅✅✅✅✅✅❌🤪✅✅✅✅🙈✅❌✅🙈🙈✅✅✅🙈🙈✅✅✅🙈✅🙈✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/b* | 21 | 14 | 0 | 0 | 0 | 0 | 1 | 1 | 37 | ✅🤯✅✅🙈🙈✅✅🙈✅✅✅🙈✅🙈✅✅✅✅✅🙈🙈🙈✅✅🙈🙈🙈✅✅🙈✅✅🙈✅🙈❌ |
+| schemastore/c* | 32 | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 57 | 🙈✅✅🙈✅✅✅✅✅🙈🙈🙈✅🙈🙈✅🙈🙈🙈🙈✅🙈✅🙈✅✅🙈🙈✅🙈✅🙈✅✅✅🙈🙈🙈🙈✅🙈✅✅✅✅🙈✅✅✅✅🙈✅🙈✅✅✅✅ |
+| schemastore/d* | 37 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 46 | ✅✅🙈✅✅✅✅🙈🙈✅🙈✅✅✅✅✅✅✅✅✅✅🙈✅✅✅✅🙈✅✅✅✅✅🙈✅✅✅✅✅✅✅✅✅✅🙈✅🙈 |
+| schemastore/e* | 29 | 49 | 0 | 0 | 0 | 0 | 0 | 0 | 78 | ✅✅✅✅✅🙈🙈🙈🙈🙈🙈🙈🙈🙈✅✅✅🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈✅✅✅🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈✅✅✅✅✅✅✅✅🙈✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/f* | 5 | 4 | 0 | 0 | 0 | 0 | 1 | 0 | 10 | ✅✅✅✅🙈✅🙈🙈🙈❌ |
+| schemastore/g* | 24 | 12 | 1 | 0 | 0 | 0 | 1 | 1 | 39 | ✅✅✅✅✅✅✅✅✅✅✅✅✅🙈🙈🙈🙈🙈🙈🙈❌🙈✅🙈✅🙈✅✅✅🙈✅✅🙈✅🚧✅✅🤯✅ |
+| schemastore/h* | 19 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 22 | ✅✅✅✅✅✅✅✅✅✅❌✅✅✅✅✅✅✅🙈✅✅🙈 |
+| schemastore/i* | 2 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | ✅🙈✅🙈🙈 |
+| schemastore/j* | 14 | 5 | 0 | 0 | 0 | 0 | 0 | 1 | 20 | 🙈🤯✅✅🙈✅✅✅✅✅✅✅✅✅✅✅🙈✅🙈🙈 |
+| schemastore/k* | 11 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | ✅✅✅✅✅✅✅✅🙈✅✅✅🙈 |
+| schemastore/l* | 12 | 8 | 0 | 0 | 0 | 1 | 0 | 0 | 21 | ✅✅✅✅🙈✅✅✅✅✅✅🙈✅🙈🙈🦀✅🙈🙈🙈🙈 |
+| schemastore/m* | 32 | 13 | 0 | 0 | 0 | 0 | 1 | 0 | 46 | 🙈🙈🙈✅✅🙈✅✅✅🙈🙈✅🙈✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅🙈✅✅✅🙈✅🙈🙈✅❌🙈🙈✅✅✅✅ |
+| schemastore/n* | 13 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | ✅🙈✅✅✅✅✅🙈✅✅✅✅✅✅✅ |
+| schemastore/o* | 8 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | ✅🙈🙈🙈🙈🙈✅✅✅🙈🙈✅✅✅✅ |
+| schemastore/p* | 27 | 13 | 0 | 1 | 0 | 4 | 3 | 1 | 49 | ❌✅✅🙈🙈🙈✅✅✅✅✅✅🙈🤯✅✅✅✅✅✅🤪✅🙈✅✅✅🙈🙈🙈❌✅🙈✅✅🦀🦀🦀✅🦀✅✅🙈🙈✅🙈🙈✅✅❌ |
+| schemastore/q* | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | ✅🙈✅✅ |
+| schemastore/r* | 16 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | ✅✅✅✅✅✅✅✅✅🙈✅✅🙈✅🙈✅✅🙈✅✅ |
+| schemastore/s* | 42 | 11 | 0 | 0 | 0 | 0 | 3 | 0 | 56 | 🙈✅✅🙈✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅❌✅✅✅✅🙈✅✅✅❌🙈🙈✅✅🙈🙈✅✅✅✅✅🙈✅✅🙈✅✅✅✅✅✅🙈❌🙈✅✅ |
+| schemastore/t* | 26 | 14 | 1 | 0 | 0 | 4 | 0 | 0 | 45 | ✅✅✅✅✅✅🙈🙈🙈🙈✅✅✅✅✅✅✅✅✅✅✅🙈✅✅✅🙈✅✅🚧✅🙈🙈🙈✅✅✅🦀🙈🙈🦀🙈🦀🙈🦀🙈 |
+| schemastore/u* | 3 | 5 | 0 | 0 | 0 | 0 | 1 | 0 | 9 | 🙈🙈🙈✅✅🙈🙈✅❌ |
+| schemastore/v* | 12 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 15 | 🙈✅❌✅✅✅🙈✅✅✅✅✅✅✅✅ |
+| schemastore/w* | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 🙈✅🙈✅🙈🙈✅✅✅✅🙈🙈 |
+| schemastore/x* | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | ✅ |
+| schemastore/y* | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 🙈🙈🙈🙈 |
+| schemastore/z* | 0 | 5 | 0 | 0 | 0 | 1 | 0 | 0 | 6 | 🦀🙈🙈🙈🙈🙈 |
+| **Total** | **459** | **277** | **2** | **2** | **0** | **10** | **15** | **4** | **769** |  |
+
+### Failures
+
+#### 🤯 `generation_panic` (4)
+
+- `schemastore/bamboo-spec.json::Bamboo CI Specification (7)` — `Error: Internal error: We have additional properties but want to make a class`
+- `schemastore/grunt-task.json::JSON schema for any Grunt task (7)` — `Error: Internal error: We have additional properties but want to make a class`
+- `schemastore/jdt.json::JSON schema for JSON Document Transforms (7)` — `Error: Internal error: We have additional properties but want to make a class`
+- `schemastore/pep-723.json::pep-723 (7)` — `Error: Internal error: We have additional properties but want to make a class`
+
+#### ❌ `generation_error` (15)
+
+10 distinct first-line errors; most common:
+
+- **6×** `IRNoEmptyUnions: Trying to make an empty union - do you have an impossible type in your schema?`
+- **1×** `SchemaFalseNotSupported: Schema "false" is not supported at Root#/allOf/1/properties/destination`
+- **1×** `SchemaFalseNotSupported: Schema "false" is not supported at Root#/properties/additionalProperties`
+- **1×** `SchemaFalseNotSupported: Schema "false" is not supported at Root#/properties/checkmarx`
+- **1×** `SchemaFalseNotSupported: Schema "false" is not supported at Root#/properties/resources/additionalProperties/oneOf/1/properties/build`
+
+Per group:
+
+- `schemastore/apple-app-site-association.json::Apple Universal Links Config (7)` — `IRNoEmptyUnions: Trying to make an empty union - do you have an impossible type in your schema?`
+- `schemastore/aspire-8.0.json::aspire-8.0 (7)` — `SchemaFalseNotSupported: Schema "false" is not supported at Root#/properties/resources/additionalProperties/oneOf/1/properties/build`
+- `schemastore/bxci.schema-3.x.json::bxci.schema-3.x (7)` — `SchemaFalseNotSupported: Schema "false" is not supported at Root#definitions/outputDockerBuildArgs/oneOf/0/properties/additionalProperties`
+- `schemastore/function.json::JSON schema for Azure Functions function.json files (7)` — `IRNoEmptyUnions: Trying to make an empty union - do you have an impossible type in your schema?`
+- `schemastore/github-pages-jekyll.json::GitHub Pages Jekyll config schema (7)` — `SchemaFalseNotSupported: Schema "false" is not supported at Root#/allOf/1/properties/destination`
+- `schemastore/hatch.json::Hatch (7)` — `SchemaFalseNotSupported: Schema "false" is not supported at Root#definitions/Build/anyOf/0/properties/dev-mode-dirs`
+- `schemastore/monade-stack-config.json::Monade CLI Stack Configuration (7)` — `SchemaFalseNotSupported: Schema "false" is not supported at Root#/properties/additionalProperties`
+- `schemastore/package.json::JSON schema for NPM package.json files (7)` — `IRNoEmptyUnions: Trying to make an empty union - do you have an impossible type in your schema?`
+- `schemastore/prek.json::prek.toml (7)` — `SchemaFalseNotSupported: Schema "false" is not supported at Root#definitions/LocalRepo/properties/rev`
+- `schemastore/pyproject.json::JSON schema for Python project metadata and configuration (7)` — `SchemaFalseNotSupported: Schema "false" is not supported at https://json.schemastore.org/hatch.json#definitions/Build/anyOf/0/properties/dev-mode-dirs`
+- `schemastore/schema-org-action.json::JSON schema for schema.org / Action (7)` — `IRNoEmptyUnions: Trying to make an empty union - do you have an impossible type in your schema?`
+- `schemastore/sigrid-scope-file.schema.json::Sigrid scope configuration file (7)` — `SchemaFalseNotSupported: Schema "false" is not supported at Root#/properties/checkmarx`
+- `schemastore/stylelintrc.json::JSON schema for the Stylelint configuration files (7)` — `IRNoEmptyUnions: Trying to make an empty union - do you have an impossible type in your schema?`
+- `schemastore/uxp-manifest-5.json::Adobe UXP plug-in manifest (7)` — `IRNoEmptyUnions: Trying to make an empty union - do you have an impossible type in your schema?`
+- `schemastore/vector.json::vector (2019-09)` — `SchemaFalseNotSupported: Schema "false" is not supported at Root#definitions/vector::sinks::nats::config::NatsSinkConfig/properties/jetstream/properties/headers…`
+
+#### 🦀 `compile_fail` (10)
+
+10 distinct first-line errors; most common:
+
+- **1×** `g_36935280bd5f9455/g_36935280bd5f9455.go:14:34: undefined: Root`
+- **1×** `g_38a89148b9fd4f41/g_38a89148b9fd4f41.go:11:34: undefined: Root`
+- **1×** `g_49cdedc9838f267b/g_49cdedc9838f267b.go:11:34: undefined: Root`
+- **1×** `g_781b53df20f84570/g_781b53df20f84570.go:14:34: undefined: Root`
+- **1×** `g_809d2b3f8f0e45b1/g_809d2b3f8f0e45b1.go:14:34: undefined: Root`
+
+Per group:
+
+- `schemastore/loki.json::Loki (7)` — `g_eb2e029731495dfa/g_eb2e029731495dfa.go:11:34: undefined: Root`
+- `schemastore/prometheus-alertmanager.json::prometheus-alertmanager (7)` — `g_b9fa3b0559dc659c/g_b9fa3b0559dc659c.go:11:34: undefined: Root`
+- `schemastore/prometheus.json::Prometheus (7)` — `g_36935280bd5f9455/g_36935280bd5f9455.go:14:34: undefined: Root`
+- `schemastore/prometheus.rules.json::Prometheus Rules (7)` — `g_a64e8d2197678958/g_a64e8d2197678958.go:14:34: undefined: Root`
+- `schemastore/promtail.json::Promtail (7)` — `g_49cdedc9838f267b/g_49cdedc9838f267b.go:11:34: undefined: Root`
+- `schemastore/typo3-file-storages.json::TYPO3 file storages (7)` — `g_38a89148b9fd4f41/g_38a89148b9fd4f41.go:11:34: undefined: Root`
+- `schemastore/typo3-rte-preset.json::TYPO3 CKEditor preset (7)` — `g_9f8d1bc107c25f95/g_9f8d1bc107c25f95.go:14:34: undefined: Root`
+- `schemastore/typo3-set-route-enhancers.json::TYPO3 site set route enhancers (7)` — `g_781b53df20f84570/g_781b53df20f84570.go:14:34: undefined: Root`
+- `schemastore/typo3-site-csp.json::TYPO3 site Content-Security-Policy (7)` — `g_809d2b3f8f0e45b1/g_809d2b3f8f0e45b1.go:14:34: undefined: Root`
+- `schemastore/zarf.json::zarf (2020-12)` — `g_83b052a349ab72fb/g_83b052a349ab72fb.go:19:10: invalid receiver type Root (pointer or interface type)`
+
+#### 🤪 `mixed` (2)
+
+- `schemastore/appsettings.json::JSON schema ASP.NET Core's appsettings.json file (7)` — `test/appsettings/nlog.json: Union does not contain bool`
+  - cases: test/appsettings/nlog.json (rejected), negative_test/appsettings/serilog-1.json (accepted), negative_test/appsettings/serilog-2.json (accepted)
+- `schemastore/pnpm-workspace.json::pnpm Workspace Specification (7)` — `test/pnpm-workspace/pnpm-workspace.yaml: json: cannot unmarshal string into Go struct field Root.include...~1pnpm-settings.yml of type []string`
+  - cases: test/pnpm-workspace/pnpm-workspace.yaml (rejected), negative_test/pnpm-workspace/lockfile-unknown-key.yaml (accepted), negative_test/pnpm-workspace/permissions-unknown-key.yaml (accepted), negative_test/pnpm-workspace/virtual-store-type-env-empty.yaml (accepted), negative_test/pnpm-workspace/virtual-store-type-env-unbraced.yaml (accepted), negative_test/pnpm-workspace/virtual-store-type-unknown.yaml (accepted)
+
+#### 🚧 `false_reject` (2)
+
+- `schemastore/grunt-copy-task.json::JSON schema for the Grunt clean task (7)` — `test/grunt-copy-task/with-options.json: json: cannot unmarshal string into Go struct field Root.default.src of type []string`
+  - cases: test/grunt-copy-task/with-options.json (rejected)
+- `schemastore/tslint.json::JSON schema for the TSLint configuration files. (7)` — `test/tslint/tslint-test.json: json: cannot unmarshal string into .1 of type bool`
+  - cases: test/tslint/tslint-test.json (rejected), test/tslint/tslint-test10.json (rejected), test/tslint/tslint-test12.json (rejected), test/tslint/tslint-test14.json (rejected), test/tslint/tslint-test15.json (rejected), test/tslint/tslint-test18.json (rejected), … and 7 more
+
+#### 🙈 `false_accept` (277)
+
+277 distinct first-line errors; most common:
+
+- **1×** `accepted 'negative_test/abc-clinical-demand-forecast-1.0.0/abc-clinical-demand-forecast-missing-schema-property.json' though valid: false`
+- **1×** `accepted 'negative_test/abc-clinical-demand-forecast-2.0.0/abc-clinical-demand-forecast-missing-schema-property.json' though valid: false`
+- **1×** `accepted 'negative_test/abc-clinical-demand-forecast-3.0.0/abc-clinical-demand-forecast-missing-schema-property.json' though valid: false`
+- **1×** `accepted 'negative_test/abc-clinical-demand-forecast-4.0.0/abc-clinical-demand-forecast-missing-schema-property.json' though valid: false`
+- **1×** `accepted 'negative_test/abc-clinical-demand-forecast-5.0.0/abc-clinical-demand-forecast-missing-schema-property.json' though valid: false`
+
+Per group:
+
+- `schemastore/abc-clinical-demand-forecast-1.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `accepted 'negative_test/abc-clinical-demand-forecast-1.0.0/abc-clinical-demand-forecast-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-clinical-demand-forecast-1.0.0/abc-clinical-demand-forecast-missing-schema-property.json (accepted)
+- `schemastore/abc-clinical-demand-forecast-2.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `accepted 'negative_test/abc-clinical-demand-forecast-2.0.0/abc-clinical-demand-forecast-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-clinical-demand-forecast-2.0.0/abc-clinical-demand-forecast-missing-schema-property.json (accepted)
+- `schemastore/abc-clinical-demand-forecast-3.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `accepted 'negative_test/abc-clinical-demand-forecast-3.0.0/abc-clinical-demand-forecast-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-clinical-demand-forecast-3.0.0/abc-clinical-demand-forecast-missing-schema-property.json (accepted)
+- `schemastore/abc-clinical-demand-forecast-4.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `accepted 'negative_test/abc-clinical-demand-forecast-4.0.0/abc-clinical-demand-forecast-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-clinical-demand-forecast-4.0.0/abc-clinical-demand-forecast-missing-schema-property.json (accepted)
+- `schemastore/abc-clinical-demand-forecast-5.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `accepted 'negative_test/abc-clinical-demand-forecast-5.0.0/abc-clinical-demand-forecast-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-clinical-demand-forecast-5.0.0/abc-clinical-demand-forecast-missing-schema-property.json (accepted)
+- `schemastore/abc-clinical-demand-forecast-5.1.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `accepted 'negative_test/abc-clinical-demand-forecast-5.1.0/abc-clinical-demand-forecast-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-clinical-demand-forecast-5.1.0/abc-clinical-demand-forecast-missing-schema-property.json (accepted)
+- `schemastore/abc-clinical-demand-forecast-5.2.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `accepted 'negative_test/abc-clinical-demand-forecast-5.2.0/abc-clinical-demand-forecast-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-clinical-demand-forecast-5.2.0/abc-clinical-demand-forecast-missing-schema-property.json (accepted)
+- `schemastore/abc-clinical-demand-forecast-5.3.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `accepted 'negative_test/abc-clinical-demand-forecast-5.3.0/abc-clinical-demand-forecast-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-clinical-demand-forecast-5.3.0/abc-clinical-demand-forecast-missing-schema-property.json (accepted)
+- `schemastore/abc-clinical-demand-forecast-6.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `accepted 'negative_test/abc-clinical-demand-forecast-6.0.0/abc-clinical-demand-forecast-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-clinical-demand-forecast-6.0.0/abc-clinical-demand-forecast-missing-schema-property.json (accepted)
+- `schemastore/abc-clinical-demand-forecast-6.1.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `accepted 'negative_test/abc-clinical-demand-forecast-6.1.0/abc-clinical-demand-forecast-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-clinical-demand-forecast-6.1.0/abc-clinical-demand-forecast-missing-schema-property.json (accepted), negative_test/abc-clinical-demand-forecast-6.1.0/abc-clinical-demand-forecast-time-series-chart-missing-text-style.json (accepted)
+- `schemastore/abc-inventory-module-data-1.0.0.json::ABCInventoryModuleData JSON Schema (7)` — `accepted 'negative_test/abc-inventory-module-data-1.0.0/abc-inventory-module-data-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-inventory-module-data-1.0.0/abc-inventory-module-data-missing-schema-property.json (accepted)
+- `schemastore/abc-inventory-module-data-2.0.0.json::ABCInventoryModuleData JSON Schema (7)` — `accepted 'negative_test/abc-inventory-module-data-2.0.0/abc-inventory-module-data-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-inventory-module-data-2.0.0/abc-inventory-module-data-missing-schema-property.json (accepted)
+- `schemastore/abc-inventory-module-data-3.0.0.json::ABCInventoryModuleData JSON Schema (7)` — `accepted 'negative_test/abc-inventory-module-data-3.0.0/abc-inventory-module-data-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-inventory-module-data-3.0.0/abc-inventory-module-data-missing-schema-property.json (accepted)
+- `schemastore/abc-inventory-module-data-4.0.0.json::ABCInventoryModuleData JSON Schema (7)` — `accepted 'negative_test/abc-inventory-module-data-4.0.0/abc-inventory-module-data-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-inventory-module-data-4.0.0/abc-inventory-module-data-missing-schema-property.json (accepted)
+- `schemastore/abc-inventory-module-data-5.1.0.json::ABCInventoryModuleData JSON Schema (7)` — `accepted 'negative_test/abc-inventory-module-data-5.1.0/abc-inventory-module-data-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-inventory-module-data-5.1.0/abc-inventory-module-data-missing-schema-property.json (accepted)
+- `schemastore/abc-inventory-module-data-5.2.0.json::ABCInventoryModuleData JSON Schema (7)` — `accepted 'negative_test/abc-inventory-module-data-5.2.0/abc-inventory-module-data-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-inventory-module-data-5.2.0/abc-inventory-module-data-missing-schema-property.json (accepted)
+- `schemastore/abc-inventory-module-data-5.3.0.json::ABCInventoryModuleData JSON Schema (7)` — `accepted 'negative_test/abc-inventory-module-data-5.3.0/abc-inventory-module-data-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-inventory-module-data-5.3.0/abc-inventory-module-data-missing-schema-property.json (accepted)
+- `schemastore/abc-inventory-module-data-5.4.0.json::ABCInventoryModuleData JSON Schema (7)` — `accepted 'negative_test/abc-inventory-module-data-5.4.0/abc-inventory-module-data-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-inventory-module-data-5.4.0/abc-inventory-module-data-missing-schema-property.json (accepted)
+- `schemastore/abc-rest-api-replace-supply-plan-contents-response-1.0.0.json::ABC-Plan REST API: replace Supply Plan contents response (7)` — `accepted 'negative_test/abc-rest-api-replace-supply-plan-contents-response-1.0.0/abc-rest-api-replace-supply-plan-contents-response-missing-plan-schema.json' th…`
+  - cases: negative_test/abc-rest-api-replace-supply-plan-contents-response-1.0.0/abc-rest-api-replace-supply-plan-contents-response-missing-plan-schema.json (accepted)
+- `schemastore/abc-supply-plan-1.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-1.0.0/abc-suppply-plan-extraneous-key.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-1.0.0/abc-suppply-plan-extraneous-key.json (accepted), negative_test/abc-supply-plan-1.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-1.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-10.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-10.0.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-10.0.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-10.0.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-10.0.0/abc-supply-plan-invalid-plan-date.json (accepted), negative_test/abc-supply-plan-10.0.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted), negative_test/abc-supply-plan-10.0.0/abc-supply-plan-missing-schema-property.json (accepted), negative_test/abc-supply-plan-10.0.0/abc-supply-plan-missing-tabs.json (accepted)
+- `schemastore/abc-supply-plan-10.1.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-10.1.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-10.1.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-10.1.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-10.1.0/abc-supply-plan-invalid-plan-date.json (accepted), negative_test/abc-supply-plan-10.1.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted), negative_test/abc-supply-plan-10.1.0/abc-supply-plan-invalid-targetmfcs-empty-array.json (accepted), negative_test/abc-supply-plan-10.1.0/abc-supply-plan-invalid-targetmfcs-too-many-items.json (accepted), … and 2 more
+- `schemastore/abc-supply-plan-11.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-11.0.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-11.0.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-11.0.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-11.0.0/abc-supply-plan-invalid-plan-date.json (accepted), negative_test/abc-supply-plan-11.0.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted), negative_test/abc-supply-plan-11.0.0/abc-supply-plan-missing-schema-property.json (accepted), negative_test/abc-supply-plan-11.0.0/abc-supply-plan-missing-tabs.json (accepted)
+- `schemastore/abc-supply-plan-11.1.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-11.1.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-11.1.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-11.1.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-11.1.0/abc-supply-plan-invalid-plan-date.json (accepted), negative_test/abc-supply-plan-11.1.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted), negative_test/abc-supply-plan-11.1.0/abc-supply-plan-missing-schema-property.json (accepted), negative_test/abc-supply-plan-11.1.0/abc-supply-plan-missing-tabs.json (accepted)
+- `schemastore/abc-supply-plan-11.2.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-11.2.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-11.2.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-11.2.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-11.2.0/abc-supply-plan-invalid-plan-date.json (accepted), negative_test/abc-supply-plan-11.2.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted), negative_test/abc-supply-plan-11.2.0/abc-supply-plan-missing-schema-property.json (accepted), negative_test/abc-supply-plan-11.2.0/abc-supply-plan-missing-tabs.json (accepted)
+- `schemastore/abc-supply-plan-11.3.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-11.3.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-11.3.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-11.3.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-11.3.0/abc-supply-plan-invalid-plan-date.json (accepted), negative_test/abc-supply-plan-11.3.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted), negative_test/abc-supply-plan-11.3.0/abc-supply-plan-missing-schema-property.json (accepted), negative_test/abc-supply-plan-11.3.0/abc-supply-plan-missing-tabs.json (accepted)
+- `schemastore/abc-supply-plan-11.4.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-11.4.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-11.4.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-11.4.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-11.4.0/abc-supply-plan-invalid-plan-date.json (accepted), negative_test/abc-supply-plan-11.4.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted), negative_test/abc-supply-plan-11.4.0/abc-supply-plan-missing-schema-property.json (accepted), negative_test/abc-supply-plan-11.4.0/abc-supply-plan-missing-tabs.json (accepted)
+- `schemastore/abc-supply-plan-12.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-12.0.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-12.0.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-12.0.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-12.0.0/abc-supply-plan-invalid-plan-date.json (accepted), negative_test/abc-supply-plan-12.0.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted), negative_test/abc-supply-plan-12.0.0/abc-supply-plan-missing-schema-property.json (accepted), negative_test/abc-supply-plan-12.0.0/abc-supply-plan-missing-tabs.json (accepted)
+- `schemastore/abc-supply-plan-13.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-13.0.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-13.0.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-13.0.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-13.0.0/abc-supply-plan-invalid-plan-date.json (accepted), negative_test/abc-supply-plan-13.0.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted), negative_test/abc-supply-plan-13.0.0/abc-supply-plan-missing-schema-property.json (accepted), negative_test/abc-supply-plan-13.0.0/abc-supply-plan-missing-tabs.json (accepted)
+- `schemastore/abc-supply-plan-14.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-14.0.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-14.0.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-14.0.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-14.0.0/abc-supply-plan-invalid-plan-date.json (accepted), negative_test/abc-supply-plan-14.0.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted), negative_test/abc-supply-plan-14.0.0/abc-supply-plan-missing-schema-property.json (accepted), negative_test/abc-supply-plan-14.0.0/abc-supply-plan-missing-tabs.json (accepted)
+- `schemastore/abc-supply-plan-14.1.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-14.1.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-14.1.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-14.1.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-14.1.0/abc-supply-plan-invalid-plan-date.json (accepted), negative_test/abc-supply-plan-14.1.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted), negative_test/abc-supply-plan-14.1.0/abc-supply-plan-missing-schema-property.json (accepted), negative_test/abc-supply-plan-14.1.0/abc-supply-plan-missing-tabs.json (accepted)
+- `schemastore/abc-supply-plan-14.2.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-14.2.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-14.2.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-14.2.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-14.2.0/abc-supply-plan-invalid-plan-date.json (accepted), negative_test/abc-supply-plan-14.2.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted), negative_test/abc-supply-plan-14.2.0/abc-supply-plan-missing-schema-property.json (accepted), negative_test/abc-supply-plan-14.2.0/abc-supply-plan-missing-tabs.json (accepted)
+- `schemastore/abc-supply-plan-14.3.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-14.3.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-14.3.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-14.3.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-14.3.0/abc-supply-plan-invalid-plan-date.json (accepted), negative_test/abc-supply-plan-14.3.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted), negative_test/abc-supply-plan-14.3.0/abc-supply-plan-missing-schema-property.json (accepted), negative_test/abc-supply-plan-14.3.0/abc-supply-plan-missing-tabs.json (accepted)
+- `schemastore/abc-supply-plan-14.4.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-14.4.0/abc-supply-plan-extraneous-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-14.4.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-14.4.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-14.4.0/abc-supply-plan-invalid-plan-date.json (accepted), negative_test/abc-supply-plan-14.4.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted), negative_test/abc-supply-plan-14.4.0/abc-supply-plan-material-without-demand-row.json (accepted), negative_test/abc-supply-plan-14.4.0/abc-supply-plan-missing-schema-property.json (accepted), … and 1 more
+- `schemastore/abc-supply-plan-14.5.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-14.5.0/abc-supply-plan-allocation-chart-missing-text-style.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-14.5.0/abc-supply-plan-allocation-chart-missing-text-style.json (accepted), negative_test/abc-supply-plan-14.5.0/abc-supply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-14.5.0/abc-supply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-14.5.0/abc-supply-plan-invalid-plan-date.json (accepted), negative_test/abc-supply-plan-14.5.0/abc-supply-plan-invalid-strings-as-numbers.json (accepted), negative_test/abc-supply-plan-14.5.0/abc-supply-plan-missing-schema-property.json (accepted), … and 2 more
+- `schemastore/abc-supply-plan-2.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-2.0.0/abc-supply-plan-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-2.0.0/abc-supply-plan-missing-schema-property.json (accepted), negative_test/abc-supply-plan-2.0.0/abc-suppply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-2.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-2.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-3.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-3.0.0/abc-supply-plan-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-3.0.0/abc-supply-plan-missing-schema-property.json (accepted), negative_test/abc-supply-plan-3.0.0/abc-suppply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-3.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-3.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-4.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-4.0.0/abc-supply-plan-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-4.0.0/abc-supply-plan-missing-schema-property.json (accepted), negative_test/abc-supply-plan-4.0.0/abc-suppply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-4.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-4.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-5.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-5.0.0/abc-supply-plan-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-5.0.0/abc-supply-plan-missing-schema-property.json (accepted), negative_test/abc-supply-plan-5.0.0/abc-suppply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-5.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-5.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-6.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-6.0.0/abc-supply-plan-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-6.0.0/abc-supply-plan-missing-schema-property.json (accepted), negative_test/abc-supply-plan-6.0.0/abc-suppply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-6.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-6.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-7.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-7.0.0/abc-supply-plan-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-7.0.0/abc-supply-plan-missing-schema-property.json (accepted), negative_test/abc-supply-plan-7.0.0/abc-suppply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-7.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-7.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-8.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-8.0.0/abc-supply-plan-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-8.0.0/abc-supply-plan-missing-schema-property.json (accepted), negative_test/abc-supply-plan-8.0.0/abc-suppply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-8.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-8.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/abc-supply-plan-9.0.0.json::ABCSupplyPlan JSON Schema (7)` — `accepted 'negative_test/abc-supply-plan-9.0.0/abc-supply-plan-missing-schema-property.json' though valid: false`
+  - cases: negative_test/abc-supply-plan-9.0.0/abc-supply-plan-missing-schema-property.json (accepted), negative_test/abc-supply-plan-9.0.0/abc-suppply-plan-extraneous-property.json (accepted), negative_test/abc-supply-plan-9.0.0/abc-suppply-plan-invalid-fractional-lot-size.json (accepted), negative_test/abc-supply-plan-9.0.0/abc-suppply-plan-invalid-strings-as-numbers.json (accepted)
+- `schemastore/accelerator.json::accelerator (7)` — `accepted 'negative_test/accelerator/accelerator-invalid-engine-strategy.yaml' though valid: false`
+  - cases: negative_test/accelerator/accelerator-invalid-engine-strategy.yaml (accepted), negative_test/accelerator/accelerator-invalid-engine-transform-type.yaml (accepted), negative_test/accelerator/accelerator-invalid-include-ant-pattern.yaml (accepted), negative_test/accelerator/accelerator-invalid-options-datatype.yaml (accepted), negative_test/accelerator/accelerator-invalid-options-name.yaml (accepted)
+- `schemastore/act3.json::act3 configuration (7)` — `accepted 'negative_test/act3/invalid-workflow.yml' though valid: false`
+  - cases: negative_test/act3/invalid-workflow.yml (accepted)
+- `schemastore/actionlint.json::actionlint configuration (7)` — `accepted 'negative_test/actionlint/unknown-path-key.yaml' though valid: false`
+  - cases: negative_test/actionlint/unknown-path-key.yaml (accepted), negative_test/actionlint/unknown-root-key.yaml (accepted)
+- `schemastore/aiproj-1.12.json::aiproj (7)` — `accepted 'negative_test/aiproj-1.12/javascript-dependencies-path.json' though valid: false`
+  - cases: negative_test/aiproj-1.12/javascript-dependencies-path.json (accepted)
+- `schemastore/algovoi-compliance-receipt-v1.json::AlgoVoi Compliance Receipt v1 (7)` — `accepted 'negative_test/algovoi-compliance-receipt-v1/empty-jurisdiction-flags.json' though valid: false`
+  - cases: negative_test/algovoi-compliance-receipt-v1/empty-jurisdiction-flags.json (accepted), negative_test/algovoi-compliance-receipt-v1/extra-field-score.json (accepted), negative_test/algovoi-compliance-receipt-v1/invalid-did-format.json (accepted), negative_test/algovoi-compliance-receipt-v1/invalid-screen-result.json (accepted), negative_test/algovoi-compliance-receipt-v1/missing-payer-ref.json (accepted), negative_test/algovoi-compliance-receipt-v1/unknown-canon-version.json (accepted)
+- `schemastore/all-contributors.json::All Contributors configuration file (7)` — `accepted 'negative_test/all-contributors/additional-property.json' though valid: false`
+  - cases: negative_test/all-contributors/additional-property.json (accepted), negative_test/all-contributors/contributor-additional-property.json (accepted), negative_test/all-contributors/empty-contributions.json (accepted), negative_test/all-contributors/empty.json (accepted), negative_test/all-contributors/non-uri-avatar.json (accepted), negative_test/all-contributors/non-uri-profile.json (accepted)
+- `schemastore/allstar-config.json::allstar.yaml (7)` — `accepted 'negative_test/allstar-config/invalid-base-config.yaml' though valid: false`
+  - cases: negative_test/allstar-config/invalid-base-config.yaml (accepted), negative_test/allstar-config/legacy-schedule-property.yaml (accepted)
+- … and 227 more
 

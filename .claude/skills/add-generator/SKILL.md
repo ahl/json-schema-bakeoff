@@ -38,7 +38,7 @@ any language fits without touching Rust.
 
 | tool language | copy | build step |
 |---|---|---|
-| Rust crate | `generators/typify-0.10/` (crate outside the workspace, own `Cargo.lock`, `build.rs` reads the pin, `generate.rs` = catch_unwind + big stack + timeout + crash guard) | `rust-batch` via the same `build` command; extra crates go in `<out_dir>/batch-deps.toml` written by generate |
+| Rust crate | `generators/typify-0.10/` (crate outside the workspace, own `Cargo.lock`, `build.rs` reads the pin, `generate.rs` = catch_unwind + big stack; `main.rs` = supervised worker process with time and memory limits + crash guard) | `rust-batch` via the same `build` command; extra crates go in `<out_dir>/batch-deps.toml` written by generate |
 | Node package | `generators/quicktype/` (`deps.mjs`: `npm ci` on first use, stdout muzzle, `writeAll`; `generate.mjs`; `build.mjs`) | your own: tsc or plain JS, probe-load each module to attribute failures, node runner |
 | Go tool | `generators/quicktype/build.mjs` go target, or `generators/go-jsonschema/` | per-key package dirs, `main.go` runner, `go build`, attribute `<key>/<key>.go:L:C:` |
 
@@ -110,10 +110,12 @@ go.mod), never hardcode it twice.
 - **Write stdout with a loop that handles short writes.** A single
   `write(2)` to a non-blocking pipe stops at 64 KiB and returns the short
   count silently; build results with many diagnostics exceed that.
-- Rust: delegate to `rust-batch` (unique runner bin name per batch dir,
-  `strip = "none"` profile, `batch-deps.toml` honored). Go: pin a
-  conservative `go` directive (`1.21`) so a machine one release behind
-  doesn't try to fetch a toolchain. Node: run the runner with
+- Rust: delegate to `rust-batch` (chunked workspace with memory-bounded
+  waves, unique runner bin name per batch dir, `strip = "none"` profile,
+  `batch-deps.toml` honored). Each module must compile as a non-root module
+  of a binary crate; the chunk's worker calls its `pub` check function.
+  Go: pin a conservative `go` directive (`1.21`) so a machine one release
+  behind doesn't try to fetch a toolchain. Node: run the runner with
   `process.execPath`, not `"node"` from PATH.
 
 ## 6. The runner protocol
@@ -161,6 +163,14 @@ deviations), it's the harness or a documented policy.
   `strip = "debuginfo"`; set `strip = "none"`.
 - Two batch crates with the same bin name in one target dir run each
   other's binary: bin names must be unique per batch directory.
+- One Rust crate holding every module of a cold SchemaStore run peaks
+  above 20 GB in rustc and gets OOM-killed on a 16 GB runner; rust-batch
+  chunks by derive count for this reason. A new compiled-language build
+  step with large output needs the same treatment.
+- rustc's "consider importing" help names items from other modules of the
+  same crate, so a diagnostic can depend on its batch-mates; rust-batch
+  strips such sections. Strip the equivalent in any other compiler's
+  output.
 - `serde_json` without `float_roundtrip` is off by one ULP on bignum
   inputs; without `arbitrary_precision` a 50-digit integer is already an
   f64 before the tool sees it (harness side is handled; be careful in glue).
@@ -171,6 +181,21 @@ deviations), it's the harness or a documented policy.
 - A content-derived module key collides across suite files with identical
   schemas; the harness handles it, but your build must tolerate repeated
   keys (`outcomes` may be smaller than the input).
+- A stack overflow, a hang, or unbounded memory can't be contained in
+  process. typify-0.10 and schemafy-0.6 generate in a worker subprocess
+  that streams one line per group; the supervisor kills it and records the
+  group as a `panic`. Drop a killed worker's unterminated last line rather
+  than parse it.
+- Stored messages must be the same on every machine. A runaway schema
+  reaches the time limit or the memory limit first depending on machine
+  speed, so both kills record one message. Rust's stack-overflow message
+  names the thread with its OS thread id; replace it. Keep timings, pids,
+  and addresses out of messages.
+- The allocator keeps memory a large generation freed, so a worker's
+  footprint after one group counts against the memory limit of the next.
+  typify-0.10 retries a memory kill in a fresh worker, so the verdict
+  doesn't depend on which groups ran first (which the cache changes), and
+  replaces a worker that holds over 1 GiB after a group.
 - Review before committing: have a second agent read the generator against
   this checklist and run it; every generator so far had at least one real
   bug found that way.

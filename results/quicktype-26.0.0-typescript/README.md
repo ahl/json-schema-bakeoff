@@ -6,7 +6,7 @@ shape is out of scope, so bounds, lengths, patterns, `const`, and `oneOf`
 exclusivity sail through. TypeScript adds a runtime type check; Go leans on
 encoding/json's leniency.
 
-_generated 2026-11-22T03:39:20Z_
+_generated 2026-11-30T21:03:28Z_
 
 **232 of 540 standard groups pass (43.0%)**
 
@@ -743,4 +743,373 @@ Per group:
   - cases: bar with more than 2 properties is invalid (accepted), bar with fewer than 2 properties is invalid (accepted), baz with other properties is invalid (accepted), quux is disallowed (accepted)
 - `unevaluatedItems.json::unevaluatedItems with $dynamicRef (v1)` — `accepted 'with unevaluated items' though valid: false`
   - cases: with unevaluated items (accepted)
+
+## SchemaStore
+
+| ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Pass rate |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 510 | 114 | 93 | 5 | 0 | 24 | 15 | 8 | 769 | 66.3% |
+
+### Per-case match rate
+
+| Matched | Reached run | Rate (reached) | Total cases | Rate (all) |
+|---:|---:|---:|---:|---:|
+| 2579 | 3340 | 77.2% | 3954 | 65.2% |
+
+### Chart
+
+| File | ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Per group |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| schemastore/a* | 56 | 11 | 54 | 0 | 0 | 0 | 2 | 1 | 124 | 🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧✅🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧✅🙈🙈✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅🙈🙈✅✅✅✅✅🙈✅✅✅✅✅✅✅✅✅🚧✅❌🙈✅✅✅✅✅✅❌✅🙈✅✅✅✅🙈🙈🤯🚧✅🙈✅🙈✅✅🚧🚧🚧🚧🚧🚧🚧🚧✅🚧🚧 |
+| schemastore/b* | 24 | 8 | 2 | 0 | 0 | 2 | 1 | 0 | 37 | 🦀🦀✅✅✅🙈✅🚧✅✅✅✅🙈✅🙈✅✅✅✅✅🚧🙈🙈✅✅✅✅🙈✅✅🙈✅✅✅✅🙈❌ |
+| schemastore/c* | 39 | 13 | 1 | 0 | 0 | 3 | 0 | 1 | 57 | 🦀✅✅🤯✅🦀✅✅✅🙈🙈🙈✅🚧🙈✅🙈✅✅✅✅🙈✅🙈✅✅🙈🙈✅🙈✅🙈✅✅✅✅🙈✅✅✅🙈✅✅✅✅✅✅✅✅✅✅✅🦀✅✅✅✅ |
+| schemastore/d* | 34 | 7 | 1 | 0 | 0 | 2 | 0 | 2 | 46 | ✅✅🙈✅✅✅✅🙈🙈✅🙈✅✅✅✅✅✅✅✅🤯✅✅✅✅✅🤯✅✅✅🚧✅✅🙈✅✅✅✅✅✅✅🦀✅🦀🙈✅🙈 |
+| schemastore/e* | 61 | 12 | 5 | 0 | 0 | 0 | 0 | 0 | 78 | ✅✅🚧✅🚧✅✅✅✅✅✅✅✅✅✅✅✅🙈🙈🙈🙈🙈🙈✅✅✅✅✅✅✅✅✅✅✅✅🙈🙈🙈✅✅✅✅✅✅✅✅✅🙈🙈🙈🚧🚧🚧✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/f* | 3 | 3 | 3 | 0 | 0 | 0 | 1 | 0 | 10 | ✅🚧🚧✅🚧✅🙈🙈🙈❌ |
+| schemastore/g* | 27 | 6 | 3 | 1 | 0 | 1 | 1 | 0 | 39 | ✅✅✅✅✅✅✅✅✅✅✅✅✅🤪🙈✅✅🙈✅🙈❌🙈✅✅✅🚧✅🚧✅🙈✅✅🙈✅🚧✅✅✅🦀 |
+| schemastore/h* | 20 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 22 | ✅✅✅✅✅✅✅✅✅✅❌✅✅✅✅✅✅✅✅🦀✅✅ |
+| schemastore/i* | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | ✅🙈✅✅🙈 |
+| schemastore/j* | 14 | 3 | 0 | 0 | 0 | 2 | 0 | 1 | 20 | ✅🦀✅✅🙈✅✅✅✅✅✅✅✅✅✅✅🤯🦀🙈🙈 |
+| schemastore/k* | 12 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | ✅✅✅✅✅✅✅✅✅✅✅✅🙈 |
+| schemastore/l* | 16 | 4 | 0 | 1 | 0 | 0 | 0 | 0 | 21 | ✅✅✅✅✅✅✅✅✅✅✅🙈✅🙈🙈✅✅🙈✅✅🤪 |
+| schemastore/m* | 32 | 7 | 4 | 0 | 0 | 2 | 1 | 0 | 46 | 🙈🙈🙈🚧✅✅✅✅✅🦀🦀✅🙈🚧✅✅✅🚧✅✅✅✅✅✅✅✅✅✅✅✅🙈✅✅✅✅✅✅✅✅❌🙈🙈✅🚧✅✅ |
+| schemastore/n* | 11 | 1 | 3 | 0 | 0 | 0 | 0 | 0 | 15 | ✅🙈✅🚧✅🚧🚧✅✅✅✅✅✅✅✅ |
+| schemastore/o* | 13 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 15 | ✅✅✅✅✅✅✅✅✅🚧🙈✅✅✅✅ |
+| schemastore/p* | 27 | 8 | 3 | 2 | 0 | 6 | 3 | 0 | 49 | ❌✅✅✅✅🙈✅✅✅✅🦀✅🦀🦀✅✅✅✅✅✅🤪✅🙈🦀✅✅🙈🙈✅❌✅🙈✅✅🙈🤪🚧🚧✅🚧✅🙈🙈✅🦀🦀✅✅❌ |
+| schemastore/q* | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 4 | ✅🙈🤯✅ |
+| schemastore/r* | 16 | 3 | 0 | 0 | 0 | 0 | 0 | 1 | 20 | ✅✅✅✅✅✅✅✅✅✅✅🤯🙈✅🙈✅✅🙈✅✅ |
+| schemastore/s* | 44 | 4 | 2 | 0 | 0 | 3 | 3 | 0 | 56 | ✅✅✅🙈✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅❌🦀🦀🦀✅🙈✅✅✅❌✅✅✅🚧✅🙈✅✅✅✅✅✅✅✅🙈✅✅✅✅✅✅🚧❌✅✅✅ |
+| schemastore/t* | 29 | 8 | 6 | 0 | 0 | 2 | 0 | 0 | 45 | ✅✅✅🚧✅✅🙈🙈🦀🙈✅✅✅✅🦀✅🚧✅🚧✅✅🚧✅✅✅✅✅✅🚧✅🙈🙈🙈✅✅✅🚧✅✅✅✅✅🙈✅🙈 |
+| schemastore/u* | 6 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 9 | ✅✅✅✅✅🙈🙈✅❌ |
+| schemastore/v* | 12 | 0 | 1 | 1 | 0 | 0 | 1 | 0 | 15 | ✅✅❌✅✅✅🤪✅✅🚧✅✅✅✅✅ |
+| schemastore/w* | 5 | 3 | 3 | 0 | 0 | 0 | 0 | 1 | 12 | 🙈✅🤯🚧🙈🙈✅✅✅✅🚧🚧 |
+| schemastore/x* | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | ✅ |
+| schemastore/y* | 1 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 4 | 🙈🚧✅🙈 |
+| schemastore/z* | 2 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | ✅🙈🙈🙈🙈✅ |
+| **Total** | **510** | **114** | **93** | **5** | **0** | **24** | **15** | **8** | **769** |  |
+
+### Failures
+
+#### 🤯 `generation_panic` (8)
+
+1 distinct first-line errors; most common:
+
+- **8×** `RangeError: Maximum call stack size exceeded`
+
+Per group:
+
+- `schemastore/avro-avsc.json::Avro Schema Definition (7)` — `RangeError: Maximum call stack size exceeded`
+- `schemastore/cargo.json::Cargo.toml (7)` — `RangeError: Maximum call stack size exceeded`
+- `schemastore/devup.json::DevupJson (7)` — `RangeError: Maximum call stack size exceeded`
+- `schemastore/dofigen.json::Dofigen (7)` — `RangeError: Maximum call stack size exceeded`
+- `schemastore/jsone.json::JSON-e templates (2019-09)` — `RangeError: Maximum call stack size exceeded`
+- `schemastore/quikrun.json::quikrun (7)` — `RangeError: Maximum call stack size exceeded`
+- `schemastore/resjson.json::JSON schema for Windows resource files (.resjson) (7)` — `RangeError: Maximum call stack size exceeded`
+- `schemastore/web-types.json::JSON schema for Web-Types (7)` — `RangeError: Maximum call stack size exceeded`
+
+#### ❌ `generation_error` (15)
+
+10 distinct first-line errors; most common:
+
+- **6×** `IRNoEmptyUnions: Trying to make an empty union - do you have an impossible type in your schema?`
+- **1×** `SchemaFalseNotSupported: Schema "false" is not supported at Root#/allOf/1/properties/destination`
+- **1×** `SchemaFalseNotSupported: Schema "false" is not supported at Root#/properties/additionalProperties`
+- **1×** `SchemaFalseNotSupported: Schema "false" is not supported at Root#/properties/checkmarx`
+- **1×** `SchemaFalseNotSupported: Schema "false" is not supported at Root#/properties/resources/additionalProperties/oneOf/1/properties/build`
+
+Per group:
+
+- `schemastore/apple-app-site-association.json::Apple Universal Links Config (7)` — `IRNoEmptyUnions: Trying to make an empty union - do you have an impossible type in your schema?`
+- `schemastore/aspire-8.0.json::aspire-8.0 (7)` — `SchemaFalseNotSupported: Schema "false" is not supported at Root#/properties/resources/additionalProperties/oneOf/1/properties/build`
+- `schemastore/bxci.schema-3.x.json::bxci.schema-3.x (7)` — `SchemaFalseNotSupported: Schema "false" is not supported at Root#definitions/outputDockerBuildArgs/oneOf/0/properties/additionalProperties`
+- `schemastore/function.json::JSON schema for Azure Functions function.json files (7)` — `IRNoEmptyUnions: Trying to make an empty union - do you have an impossible type in your schema?`
+- `schemastore/github-pages-jekyll.json::GitHub Pages Jekyll config schema (7)` — `SchemaFalseNotSupported: Schema "false" is not supported at Root#/allOf/1/properties/destination`
+- `schemastore/hatch.json::Hatch (7)` — `SchemaFalseNotSupported: Schema "false" is not supported at Root#definitions/Build/anyOf/0/properties/dev-mode-dirs`
+- `schemastore/monade-stack-config.json::Monade CLI Stack Configuration (7)` — `SchemaFalseNotSupported: Schema "false" is not supported at Root#/properties/additionalProperties`
+- `schemastore/package.json::JSON schema for NPM package.json files (7)` — `IRNoEmptyUnions: Trying to make an empty union - do you have an impossible type in your schema?`
+- `schemastore/prek.json::prek.toml (7)` — `SchemaFalseNotSupported: Schema "false" is not supported at Root#definitions/LocalRepo/properties/rev`
+- `schemastore/pyproject.json::JSON schema for Python project metadata and configuration (7)` — `SchemaFalseNotSupported: Schema "false" is not supported at https://json.schemastore.org/hatch.json#definitions/Build/anyOf/0/properties/dev-mode-dirs`
+- `schemastore/schema-org-action.json::JSON schema for schema.org / Action (7)` — `IRNoEmptyUnions: Trying to make an empty union - do you have an impossible type in your schema?`
+- `schemastore/sigrid-scope-file.schema.json::Sigrid scope configuration file (7)` — `SchemaFalseNotSupported: Schema "false" is not supported at Root#/properties/checkmarx`
+- `schemastore/stylelintrc.json::JSON schema for the Stylelint configuration files (7)` — `IRNoEmptyUnions: Trying to make an empty union - do you have an impossible type in your schema?`
+- `schemastore/uxp-manifest-5.json::Adobe UXP plug-in manifest (7)` — `IRNoEmptyUnions: Trying to make an empty union - do you have an impossible type in your schema?`
+- `schemastore/vector.json::vector (2019-09)` — `SchemaFalseNotSupported: Schema "false" is not supported at Root#definitions/vector::sinks::nats::config::NatsSinkConfig/properties/jetstream/properties/headers…`
+
+#### 🦀 `compile_fail` (24)
+
+24 distinct first-line errors; most common:
+
+- **1×** `g_15911847eb23c9bb.ts(11,5): error TS2411: Property 'options' of type 'Options' is not assignable to 'string' index type 'Target'.`
+- **1×** `g_2077ec92207b4d91.ts(50,5): error TS2411: Property 'id' of type 'unknown' is not assignable to 'string' index type 'Attribute'.`
+- **1×** `g_26ac47a4fc175b09.ts(124,5): error TS2411: Property '"otel.exporter.otlp.metrics.append_resource_attributes"' of type 'boolean' is not assignable to 'string' i…`
+- **1×** `g_2b9cb52aa8e907b7.ts(11,5): error TS2411: Property '$schema' of type '"https://json.schemastore.org/popxf-corr-1.0.json"' is not assignable to 'string' index t…`
+- **1×** `g_4e9298ae9ff24770.ts(78,5): error TS2411: Property '"@base"' of type 'string' is not assignable to 'string' index type 'CommonValue'.`
+
+Per group:
+
+- `schemastore/babelrc.json::JSON schema for Babel 6+ configuration files (7)` — `g_c643b81df9a196fd.ts(438,5): error TS2411: Property 'browsers' of type 'string | string[]' is not assignable to 'string' index type 'string | number'.`
+- `schemastore/bamboo-spec.json::Bamboo CI Specification (7)` — `g_c5a7aa7a1f2e2b8c.ts(17,5): error TS2411: Property '"branch-overrides"' of type '{ [key: string]: unknown; }[]' is not assignable to 'string' index type 'Job'.`
+- `schemastore/cargo-config.json::cargo configuration (7)` — `g_512c2058bf3fc53e.ts(387,5): error TS2411: Property 'ar' of type 'string' is not assignable to 'string' index type 'TargetEntry'.`
+- `schemastore/catalog-info.json::catalog-info (7)` — `g_90f3042ad8fa91e9.ts(385,5): error TS2411: Property 'links' of type 'OutputLink[]' is not assignable to 'string' index type 'string'.`
+- `schemastore/crucible-code-schema.json::crucible configuration (7)` — `g_d78a59224213562f.ts(174,5): error TS2411: Property 'CRUCIBLE_CODE_MOUSE_SCROLL_SPEED' of type 'string | number' is not assignable to 'string' index type 'stri…`
+- `schemastore/drupal-permissions.json::JSON schema for Drupal permissions file (7)` — `g_fada3e6a663cb271.ts(11,5): error TS2411: Property 'permission_callbacks' of type 'string[]' is not assignable to 'string' index type 'PermissionDefinition'.`
+- `schemastore/drupal-routing.json::JSON schema for Drupal routing file (7)` — `g_ad98cdbcfd6492c3.ts(11,5): error TS2411: Property 'route_callbacks' of type 'string[]' is not assignable to 'string' index type 'RootValue'.`
+- `schemastore/grunt-watch-task.json::JSON schema for the Grunt Watch task (7)` — `g_15911847eb23c9bb.ts(11,5): error TS2411: Property 'options' of type 'Options' is not assignable to 'string' index type 'Target'.`
+- `schemastore/hugo.json::Hugo static site generator config file schema (7)` — `g_b10aa3369c2286dd.ts(643,5): error TS2411: Property '_merge' of type 'MergeType' is not assignable to 'string' index type 'CacheOption'.`
+- `schemastore/jdt.json::JSON schema for JSON Document Transforms (7)` — `g_cd1b4e88ae3f4ef7.ts(14,5): error TS2411: Property '"@jdt.merge"' of type 'PurpleJdtMerge[] | FluffyJdtMerge' is not assignable to 'string' index type 'JSONSch…`
+- `schemastore/jsonld.json::Schema for JSON-LD (7)` — `g_ab09c5717ca7d03c.ts(21,5): error TS2411: Property '"@base"' of type 'string' is not assignable to 'string' index type 'CommonValue'.`
+- `schemastore/metricshub-connector.json::metricshub-connector (7)` — `g_fc989510d72d3201.ts(815,5): error TS2411: Property 'logical_disk' of type 'LogicalDisk' is not assignable to 'string' index type 'Monitor'.`
+- `schemastore/metricshub.json::metricshub (7)` — `g_26ac47a4fc175b09.ts(124,5): error TS2411: Property '"otel.exporter.otlp.metrics.append_resource_attributes"' of type 'boolean' is not assignable to 'string' i…`
+- `schemastore/partial-pixi.json::'[tool.pixi]' for 'pyproject.toml' (7)` — `g_dcb5fb6ce91c3ca0.ts(161,5): error TS2411: Property 'extras' of type 'string | string[] | ExtrasPinSubpackageSpec' is not assignable to 'string' index type 'st…`
+- `schemastore/pdm.json::JSON schema for PDM Python package manager configuration. https://pdm-project.org/latest/reference/configuration/ (7)` — `g_99eb80ddd64b516a.ts(55,5): error TS2411: Property 'ignore_stored_index' of type 'boolean' is not assignable to 'string' index type 'PypiDef'.`
+- `schemastore/pep-723.json::pep-723 (7)` — `g_9f11169630f670af.ts(37,5): error TS2411: Property 'uv' of type 'CombinedOptions' is not assignable to 'string' index type '{ [key: string]: unknown; }'.`
+- `schemastore/popxf-corr-1.0.json::popxf-corr-1.0 (7)` — `g_2b9cb52aa8e907b7.ts(11,5): error TS2411: Property '$schema' of type '"https://json.schemastore.org/popxf-corr-1.0.json"' is not assignable to 'string' index t…`
+- `schemastore/pull-request-labeler-5.json::Pull Request Labeler (7)` — `g_7b7ca2992a43ad1e.ts(14,5): error TS2411: Property '"changed-files-labels-limit"' of type 'string | number' is not assignable to 'string' index type 'Label[]'.`
+- `schemastore/pull-request-labeler.json::Pull Request Labeler (7)` — `g_a3bc9b9847f72049.ts(14,5): error TS2411: Property '"changed-files-labels-limit"' of type 'string | number' is not assignable to 'string' index type 'Label[]'.`
+- `schemastore/schema-org-contact-point.json::JSON schema for schema.org / ContactPoint (7)` — `g_990ba833fe75ed65.ts(205,5): error TS2411: Property '"@base"' of type 'string' is not assignable to 'string' index type 'CommonValue'.`
+- `schemastore/schema-org-place.json::JSON schema for schema.org / Place (7)` — `g_d444a925dbc0411d.ts(176,5): error TS2411: Property '"@base"' of type 'string' is not assignable to 'string' index type 'CommonValue'.`
+- `schemastore/schema-org-thing.json::JSON schema for schema.org / Thing (7)` — `g_4e9298ae9ff24770.ts(78,5): error TS2411: Property '"@base"' of type 'string' is not assignable to 'string' index type 'CommonValue'.`
+- `schemastore/tfpowershell-resource.json::Terraform PowerShell provider resource manifest (7)` — `g_2077ec92207b4d91.ts(50,5): error TS2411: Property 'id' of type 'unknown' is not assignable to 'string' index type 'Attribute'.`
+- `schemastore/tox.json::tox configuration (7)` — `g_c6110dc81a5adcaa.ts(177,5): error TS2411: Property 'default' of type 'string | (string | SubsReplaceEnv)[] | PurpleFactorDict' is not assignable to 'string' i…`
+
+#### 🤪 `mixed` (5)
+
+- `schemastore/github-action.json::github-action (7)` — `test/github-action/composite-run-steps.json: Invalid value for key "inputs" on Root. Expected an optional object but got {"who-to-greet":{"default":"World","des…`
+  - cases: test/github-action/composite-run-steps.json (rejected), test/github-action/docker.json (rejected), test/github-action/javascript.json (rejected), negative_test/github-action/composite-output-missing-value.json (accepted), negative_test/github-action/javascript-output-with-value.json (accepted)
+- `schemastore/luaurc.json::luaurc (7)` — `test/luaurc/luaurc.json: Invalid value for key "aliases" on Root. Expected an optional object but got {"packages":"./packages"}`
+  - cases: test/luaurc/luaurc.json (rejected), negative_test/luaurc/invalid-global.json (accepted)
+- `schemastore/pnpm-workspace.json::pnpm Workspace Specification (7)` — `test/pnpm-workspace/pnpm-workspace.yaml: Invalid value for key "include" on Root. Expected an optional object but got {"../pnpm-settings.yml":"*","./config/rele…`
+  - cases: test/pnpm-workspace/pnpm-workspace.yaml (rejected), negative_test/pnpm-workspace/virtual-store-type-env-empty.yaml (accepted), negative_test/pnpm-workspace/virtual-store-type-env-unbraced.yaml (accepted), negative_test/pnpm-workspace/virtual-store-type-unknown.yaml (accepted)
+- `schemastore/prometheus.json::Prometheus (7)` — `test/prometheus/prometheus.json: Cannot read properties of null (reading 'literal')`
+  - cases: test/prometheus/prometheus.json (rejected), negative_test/prometheus/retention-percentage-negative.yaml (accepted), negative_test/prometheus/retention-percentage-over-max.yaml (accepted)
+- `schemastore/vhwdebugger-binding-schema.json::Vector CANoe Hardware Debugger Binding Configuration Schema (7)` — `test/vhwdebugger-binding-schema/success.1.0.vhwdebugger-binding.yaml: Invalid value for key "DefaultValues" on DebuggerConfigurations. Expected boolean but got …`
+  - cases: test/vhwdebugger-binding-schema/success.1.0.vhwdebugger-binding.yaml (rejected), test/vhwdebugger-binding-schema/success.1.1.vhwdebugger-binding.yaml (rejected), test/vhwdebugger-binding-schema/success.1.2.vhwdebugger-binding.yaml (rejected), negative_test/vhwdebugger-binding-schema/no_debugger.vhwdebugger-binding.yaml (accepted)
+
+#### 🚧 `false_reject` (93)
+
+93 distinct first-line errors; most common:
+
+- **1×** `test/abc-clinical-demand-forecast-1.0.0/abc-clinical-demand-forecast.json: Invalid value for key "arm-1780000000030" on ByArmSequenceKitDateMap. Expected boolea…`
+- **1×** `test/abc-clinical-demand-forecast-2.0.0/abc-clinical-demand-forecast.json: Invalid value for key "arm-1780000000030" on ByArmSequenceKitDateMap. Expected boolea…`
+- **1×** `test/abc-clinical-demand-forecast-3.0.0/abc-clinical-demand-forecast.json: Invalid value for key "arm-1780000000030" on ByArmSequenceKitDateMap. Expected boolea…`
+- **1×** `test/abc-clinical-demand-forecast-4.0.0/abc-clinical-demand-forecast.json: Invalid value for key "arm-1780000000030" on ByArmSequenceKitDateMap. Expected boolea…`
+- **1×** `test/abc-clinical-demand-forecast-5.0.0/abc-clinical-demand-forecast.json: Invalid value for key "arm-1763600274097" on ByArmSequenceKitDateMap. Expected boolea…`
+
+Per group:
+
+- `schemastore/abc-clinical-demand-forecast-1.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `test/abc-clinical-demand-forecast-1.0.0/abc-clinical-demand-forecast.json: Invalid value for key "arm-1780000000030" on ByArmSequenceKitDateMap. Expected boolea…`
+  - cases: test/abc-clinical-demand-forecast-1.0.0/abc-clinical-demand-forecast.json (rejected)
+- `schemastore/abc-clinical-demand-forecast-2.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `test/abc-clinical-demand-forecast-2.0.0/abc-clinical-demand-forecast.json: Invalid value for key "arm-1780000000030" on ByArmSequenceKitDateMap. Expected boolea…`
+  - cases: test/abc-clinical-demand-forecast-2.0.0/abc-clinical-demand-forecast.json (rejected)
+- `schemastore/abc-clinical-demand-forecast-3.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `test/abc-clinical-demand-forecast-3.0.0/abc-clinical-demand-forecast.json: Invalid value for key "arm-1780000000030" on ByArmSequenceKitDateMap. Expected boolea…`
+  - cases: test/abc-clinical-demand-forecast-3.0.0/abc-clinical-demand-forecast.json (rejected)
+- `schemastore/abc-clinical-demand-forecast-4.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `test/abc-clinical-demand-forecast-4.0.0/abc-clinical-demand-forecast.json: Invalid value for key "arm-1780000000030" on ByArmSequenceKitDateMap. Expected boolea…`
+  - cases: test/abc-clinical-demand-forecast-4.0.0/abc-clinical-demand-forecast.json (rejected)
+- `schemastore/abc-clinical-demand-forecast-5.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `test/abc-clinical-demand-forecast-5.0.0/abc-clinical-demand-forecast.json: Invalid value for key "arm-1763600274097" on ByArmSequenceKitDateMap. Expected boolea…`
+  - cases: test/abc-clinical-demand-forecast-5.0.0/abc-clinical-demand-forecast.json (rejected)
+- `schemastore/abc-clinical-demand-forecast-5.1.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `test/abc-clinical-demand-forecast-5.1.0/abc-clinical-demand-forecast.json: Invalid value for key "arm-1763600274097" on ByArmSequenceKitDateMap. Expected boolea…`
+  - cases: test/abc-clinical-demand-forecast-5.1.0/abc-clinical-demand-forecast.json (rejected)
+- `schemastore/abc-clinical-demand-forecast-5.2.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `test/abc-clinical-demand-forecast-5.2.0/abc-clinical-demand-forecast.json: Invalid value for key "arm-1763600274097" on ByArmSequenceKitDateMap. Expected boolea…`
+  - cases: test/abc-clinical-demand-forecast-5.2.0/abc-clinical-demand-forecast.json (rejected)
+- `schemastore/abc-clinical-demand-forecast-5.3.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `test/abc-clinical-demand-forecast-5.3.0/abc-clinical-demand-forecast.json: Invalid value for key "arm-1763600274097" on ByArmSequenceKitDateMap. Expected boolea…`
+  - cases: test/abc-clinical-demand-forecast-5.3.0/abc-clinical-demand-forecast.json (rejected)
+- `schemastore/abc-clinical-demand-forecast-6.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `test/abc-clinical-demand-forecast-6.0.0/abc-clinical-demand-forecast.json: Invalid value for key "arm-1763600274097" on ByArmSequenceKitDateMap. Expected boolea…`
+  - cases: test/abc-clinical-demand-forecast-6.0.0/abc-clinical-demand-forecast.json (rejected)
+- `schemastore/abc-clinical-demand-forecast-6.1.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `test/abc-clinical-demand-forecast-6.1.0/abc-clinical-demand-forecast.json: Invalid value for key "arm-1763600274097" on ByArmSequenceKitDateMap. Expected boolea…`
+  - cases: test/abc-clinical-demand-forecast-6.1.0/abc-clinical-demand-forecast.json (rejected)
+- `schemastore/abc-inventory-module-data-1.0.0.json::ABCInventoryModuleData JSON Schema (7)` — `test/abc-inventory-module-data-1.0.0/abc-inventory-module-data.json: Invalid value for key "1GBivOszVaVBlGzr9SMW" on ABCInventoryEntries. Expected boolean but g…`
+  - cases: test/abc-inventory-module-data-1.0.0/abc-inventory-module-data.json (rejected)
+- `schemastore/abc-inventory-module-data-2.0.0.json::ABCInventoryModuleData JSON Schema (7)` — `test/abc-inventory-module-data-2.0.0/abc-inventory-module-data.json: Invalid value for key "1GBivOszVaVBlGzr9SMW" on ABCInventoryEntries. Expected boolean but g…`
+  - cases: test/abc-inventory-module-data-2.0.0/abc-inventory-module-data.json (rejected)
+- `schemastore/abc-inventory-module-data-3.0.0.json::ABCInventoryModuleData JSON Schema (7)` — `test/abc-inventory-module-data-3.0.0/abc-inventory-module-data.json: Invalid value for key "2hpDNvUCH1EJaqKRCzE5" on ABCInventoryEntries. Expected boolean but g…`
+  - cases: test/abc-inventory-module-data-3.0.0/abc-inventory-module-data.json (rejected)
+- `schemastore/abc-inventory-module-data-4.0.0.json::ABCInventoryModuleData JSON Schema (7)` — `test/abc-inventory-module-data-4.0.0/abc-inventory-module-data.json: Invalid value for key "AGXfoaDQvtjFUbU43s7U" on ABCInventoryEntries. Expected boolean but g…`
+  - cases: test/abc-inventory-module-data-4.0.0/abc-inventory-module-data.json (rejected)
+- `schemastore/abc-inventory-module-data-5.1.0.json::ABCInventoryModuleData JSON Schema (7)` — `test/abc-inventory-module-data-5.1.0/abc-inventory-module-data.json: Invalid value for key "AGXfoaDQvtjFUbU43s7U" on ABCInventoryEntries. Expected boolean but g…`
+  - cases: test/abc-inventory-module-data-5.1.0/abc-inventory-module-data.json (rejected)
+- `schemastore/abc-inventory-module-data-5.2.0.json::ABCInventoryModuleData JSON Schema (7)` — `test/abc-inventory-module-data-5.2.0/abc-inventory-module-data.json: Invalid value for key "AGXfoaDQvtjFUbU43s7U" on ABCInventoryEntries. Expected boolean but g…`
+  - cases: test/abc-inventory-module-data-5.2.0/abc-inventory-module-data.json (rejected)
+- `schemastore/abc-inventory-module-data-5.3.0.json::ABCInventoryModuleData JSON Schema (7)` — `test/abc-inventory-module-data-5.3.0/abc-inventory-module-data.json: Invalid value for key "AGXfoaDQvtjFUbU43s7U" on ABCInventoryEntries. Expected boolean but g…`
+  - cases: test/abc-inventory-module-data-5.3.0/abc-inventory-module-data.json (rejected)
+- `schemastore/abc-inventory-module-data-5.4.0.json::ABCInventoryModuleData JSON Schema (7)` — `test/abc-inventory-module-data-5.4.0/abc-inventory-module-data.json: Invalid value for key "AGXfoaDQvtjFUbU43s7U" on ABCInventoryEntries. Expected boolean but g…`
+  - cases: test/abc-inventory-module-data-5.4.0/abc-inventory-module-data.json (rejected)
+- `schemastore/abc-supply-plan-1.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-1.0.0/abc-supply-plan.json: Invalid value for key "1" on ABCMaterialsMap. Expected boolean but got {"abcMaterialName":"FDP","actuals":{},"c…`
+  - cases: test/abc-supply-plan-1.0.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-10.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-10.0.0/abc-supply-plan.json: Invalid value for key "1" on ABCMaterialsMap. Expected boolean but got {"abcMaterialName":"FDP","actuals":{},"…`
+  - cases: test/abc-supply-plan-10.0.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-10.1.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-10.1.0/abc-supply-plan.json: Invalid value for key "1" on ABCMaterialsMap. Expected boolean but got {"abcMaterialName":"FDP","actuals":{},"…`
+  - cases: test/abc-supply-plan-10.1.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-11.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-11.0.0/abc-supply-plan.json: Invalid value for key "1" on ABCMaterialsMap. Expected boolean but got {"abcMaterialName":"FDP","actuals":{},"…`
+  - cases: test/abc-supply-plan-11.0.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-11.1.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-11.1.0/abc-supply-plan.json: Invalid value for key "1" on ABCMaterialsMap. Expected boolean but got {"abcMaterialName":"FDP","actuals":{},"…`
+  - cases: test/abc-supply-plan-11.1.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-11.2.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-11.2.0/abc-supply-plan.json: Invalid value for key "1" on ABCMaterialsMap. Expected boolean but got {"abcMaterialName":"FDP","actuals":{},"…`
+  - cases: test/abc-supply-plan-11.2.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-11.3.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-11.3.0/abc-supply-plan.json: Invalid value for key "1" on ABCMaterialsMap. Expected boolean but got {"abcMaterialName":"FDP","actuals":{},"…`
+  - cases: test/abc-supply-plan-11.3.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-11.4.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-11.4.0/abc-supply-plan.json: Invalid value for key "1" on ABCMaterialsMap. Expected boolean but got {"abcMaterialName":"FDP","actuals":{},"…`
+  - cases: test/abc-supply-plan-11.4.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-12.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-12.0.0/abc-supply-plan.json: Invalid value for key "1" on ABCMaterialsMap. Expected boolean but got {"abcMaterialName":"FDP","actuals":{},"…`
+  - cases: test/abc-supply-plan-12.0.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-13.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-13.0.0/abc-supply-plan.json: Invalid value for key "1" on ABCMaterialsMap. Expected boolean but got {"abcMaterialName":"FDP","actuals":{},"…`
+  - cases: test/abc-supply-plan-13.0.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-14.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-14.0.0/abc-supply-plan.json: Invalid value for key "1" on ABCMaterialsMap. Expected boolean but got {"abcMaterialName":"FDP","actuals":{},"…`
+  - cases: test/abc-supply-plan-14.0.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-14.1.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-14.1.0/abc-supply-plan.json: Invalid value for key "1" on ABCMaterialsMap. Expected boolean but got {"abcMaterialName":"FDP","actuals":{},"…`
+  - cases: test/abc-supply-plan-14.1.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-14.2.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-14.2.0/abc-supply-plan.json: Invalid value for key "1" on ABCMaterialsMap. Expected boolean but got {"abcMaterialName":"FDP","actuals":{},"…`
+  - cases: test/abc-supply-plan-14.2.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-14.3.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-14.3.0/abc-supply-plan.json: Invalid value for key "1" on ABCMaterialsMap. Expected boolean but got {"abcMaterialName":"FDP","actuals":{},"…`
+  - cases: test/abc-supply-plan-14.3.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-14.4.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-14.4.0/abc-supply-plan.json: Invalid value for key "1" on ABCMaterialsMap. Expected boolean but got {"abcMaterialName":"FDP","actuals":{},"…`
+  - cases: test/abc-supply-plan-14.4.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-14.5.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-14.5.0/abc-supply-plan.json: Invalid value for key "1" on ABCMaterialsMap. Expected boolean but got {"abcMaterialName":"FDP","actuals":{},"…`
+  - cases: test/abc-supply-plan-14.5.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-2.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-2.0.0/abc-supply-plan.json: Invalid value for key "1" on ABCMaterialsMap. Expected boolean but got {"abcMaterialName":"FDP","actuals":{},"c…`
+  - cases: test/abc-supply-plan-2.0.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-3.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-3.0.0/abc-supply-plan.json: Invalid value for key "1" on ABCMaterialsMap. Expected boolean but got {"abcMaterialName":"FDP","actuals":{},"c…`
+  - cases: test/abc-supply-plan-3.0.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-4.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-4.0.0/abc-supply-plan.json: Invalid value for key "1" on ABCMaterialsMap. Expected boolean but got {"abcMaterialName":"FDP","actuals":{},"c…`
+  - cases: test/abc-supply-plan-4.0.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-5.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-5.0.0/abc-supply-plan.json: Invalid value for key "1" on ABCMaterialsMap. Expected boolean but got {"abcMaterialName":"FDP","actuals":{},"c…`
+  - cases: test/abc-supply-plan-5.0.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-6.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-6.0.0/abc-supply-plan.json: Invalid value for key "1" on ABCMaterialsMap. Expected boolean but got {"abcMaterialName":"FDP","actuals":{},"c…`
+  - cases: test/abc-supply-plan-6.0.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-7.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-7.0.0/abc-supply-plan.json: Invalid value for key "1" on ABCMaterialsMap. Expected boolean but got {"abcMaterialName":"FDP","actuals":{},"c…`
+  - cases: test/abc-supply-plan-7.0.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-8.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-8.0.0/abc-supply-plan.json: Invalid value for key "1" on ABCMaterialsMap. Expected boolean but got {"abcMaterialName":"FDP","actuals":{},"c…`
+  - cases: test/abc-supply-plan-8.0.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-9.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-9.0.0/abc-supply-plan.json: Invalid value for key "1" on ABCMaterialsMap. Expected boolean but got {"abcMaterialName":"FDP","actuals":{},"c…`
+  - cases: test/abc-supply-plan-9.0.0/abc-supply-plan.json (rejected)
+- `schemastore/apibuilder.json::API Builder Schema (7)` — `test/apibuilder/apibuilder-api.json: Invalid value for key "models" on Root. Expected an optional object but got {"application":{"description":"An application h…`
+  - cases: test/apibuilder/apibuilder-api.json (rejected)
+- `schemastore/aws-cdk-appconfig-featureflags-1.0.0.json::aws-cdk-appconfig-featureflags-1.0.0 (7)` — `test/aws-cdk-appconfig-featureflags-1.0.0/aws-example.json: Invalid value for key "allow-cryptocurrency-at-checkout" on FlagDefinitions. Expected boolean but go…`
+  - cases: test/aws-cdk-appconfig-featureflags-1.0.0/aws-example.json (rejected)
+- `schemastore/azure-iot-edge-deployment-1.0.json::JSON schema for Azure IoT Edge Deployment version 1.0 (7)` — `test/azure-iot-edge-deployment-1.0/deployment.json: Invalid value for key "CMODULE" on Modules. Expected boolean but got {"restartPolicy":"always","settings":{"…`
+  - cases: test/azure-iot-edge-deployment-1.0/deployment.json (rejected)
+- `schemastore/azure-iot-edge-deployment-2.0.json::JSON schema for Azure IoT Edge Deployment version 2.0 (7)` — `test/azure-iot-edge-deployment-2.0/deployment.json: Invalid value for key "CMODULE" on Modules. Expected boolean but got {"restartPolicy":"always","settings":{"…`
+  - cases: test/azure-iot-edge-deployment-2.0/deployment.json (rejected)
+- `schemastore/azure-iot-edge-deployment-template-1.0.json::JSON schema for Azure IoT Edge Deployment Template version 1.0 (7)` — `test/azure-iot-edge-deployment-template-1.0/deployment.template.json: Invalid value for key "001ModuleNameStartWithNumber" on Modules. Expected boolean but got …`
+  - cases: test/azure-iot-edge-deployment-template-1.0/deployment.template.json (rejected)
+- `schemastore/azure-iot-edge-deployment-template-2.0.json::JSON schema for Azure IoT Edge Deployment Template version 2.0 (7)` — `test/azure-iot-edge-deployment-template-2.0/connectivity_deployment.template.json: Invalid value for key "cloudToDeviceMessageReceiver1" on Modules. Expected bo…`
+  - cases: test/azure-iot-edge-deployment-template-2.0/connectivity_deployment.template.json (rejected), test/azure-iot-edge-deployment-template-2.0/deployment.template.json (rejected), test/azure-iot-edge-deployment-template-2.0/dm_module_to_module_deployment.json (rejected), test/azure-iot-edge-deployment-template-2.0/edgehub_restart_deployment.template.json (rejected), test/azure-iot-edge-deployment-template-2.0/long_haul_deployment.template.json (rejected), test/azure-iot-edge-deployment-template-2.0/long_haul_deployment_constrained.template.json (rejected), … and 5 more
+- `schemastore/azure-iot-edge-deployment-template-3.0.json::JSON schema for Azure IoT Edge Deployment Template version 3.0 (Edge Agent schema v1.1 + Edge Hub schema v1.1 ) (7)` — `test/azure-iot-edge-deployment-template-3.0/deployment.template.json: Invalid value for key "$edgeHub" on TheConfigurationForAllTheModules. Expected an optional…`
+  - cases: test/azure-iot-edge-deployment-template-3.0/deployment.template.json (rejected)
+- `schemastore/azure-iot-edge-deployment-template-4.0.json::JSON schema for Azure IoT Edge Deployment Template version 4.0 (Edge Agent schema v1.1 + Edge Hub schema v1.2 ) (7)` — `test/azure-iot-edge-deployment-template-4.0/deployment.template.json: Invalid value for key "$edgeHub" on TheConfigurationForAllTheModules. Expected an optional…`
+  - cases: test/azure-iot-edge-deployment-template-4.0/deployment.template.json (rejected), test/azure-iot-edge-deployment-template-4.0/nestededge_bottomLayerBaseDeployment_connectivity_mqtt.template.json (rejected), test/azure-iot-edge-deployment-template-4.0/nestededge_bottomLayerBaseDeployment_long_haul_amqp.template.json (rejected), test/azure-iot-edge-deployment-template-4.0/nestededge_bottomLayerBaseDeployment_long_haul_mqtt.template.json (rejected), test/azure-iot-edge-deployment-template-4.0/nestededge_isa95_smoke_test_BaseDeployment.json (rejected), test/azure-iot-edge-deployment-template-4.0/nestededge_middleLayerBaseDeployment_amqp.json (rejected), … and 3 more
+- … and 43 more
+
+#### 🙈 `false_accept` (114)
+
+114 distinct first-line errors; most common:
+
+- **1×** `accepted 'negative_test/accelerator/accelerator-invalid-include-ant-pattern.yaml' though valid: false`
+- **1×** `accepted 'negative_test/act3/invalid-workflow.yml' though valid: false`
+- **1×** `accepted 'negative_test/algovoi-compliance-receipt-v1/empty-jurisdiction-flags.json' though valid: false`
+- **1×** `accepted 'negative_test/all-contributors/empty-contributions.json' though valid: false`
+- **1×** `accepted 'negative_test/allstar-config/invalid-base-config.yaml' though valid: false`
+
+Per group:
+
+- `schemastore/accelerator.json::accelerator (7)` — `accepted 'negative_test/accelerator/accelerator-invalid-include-ant-pattern.yaml' though valid: false`
+  - cases: negative_test/accelerator/accelerator-invalid-include-ant-pattern.yaml (accepted), negative_test/accelerator/accelerator-invalid-options-datatype.yaml (accepted), negative_test/accelerator/accelerator-invalid-options-name.yaml (accepted)
+- `schemastore/act3.json::act3 configuration (7)` — `accepted 'negative_test/act3/invalid-workflow.yml' though valid: false`
+  - cases: negative_test/act3/invalid-workflow.yml (accepted)
+- `schemastore/algovoi-compliance-receipt-v1.json::AlgoVoi Compliance Receipt v1 (7)` — `accepted 'negative_test/algovoi-compliance-receipt-v1/empty-jurisdiction-flags.json' though valid: false`
+  - cases: negative_test/algovoi-compliance-receipt-v1/empty-jurisdiction-flags.json (accepted), negative_test/algovoi-compliance-receipt-v1/float-timestamp.json (accepted), negative_test/algovoi-compliance-receipt-v1/invalid-did-format.json (accepted)
+- `schemastore/all-contributors.json::All Contributors configuration file (7)` — `accepted 'negative_test/all-contributors/empty-contributions.json' though valid: false`
+  - cases: negative_test/all-contributors/empty-contributions.json (accepted), negative_test/all-contributors/non-uri-avatar.json (accepted), negative_test/all-contributors/non-uri-profile.json (accepted)
+- `schemastore/allstar-config.json::allstar.yaml (7)` — `accepted 'negative_test/allstar-config/invalid-base-config.yaml' though valid: false`
+  - cases: negative_test/allstar-config/invalid-base-config.yaml (accepted)
+- `schemastore/appsettings.json::JSON schema ASP.NET Core's appsettings.json file (7)` — `accepted 'negative_test/appsettings/serilog-1.json' though valid: false`
+  - cases: negative_test/appsettings/serilog-1.json (accepted), negative_test/appsettings/serilog-2.json (accepted)
+- `schemastore/attw.json::attw configuration (7)` — `accepted 'negative_test/attw/incompatible-source.json' though valid: false`
+  - cases: negative_test/attw/incompatible-source.json (accepted)
+- `schemastore/aurora-2.0.json::Aurora Agile Meta Framework (7)` — `accepted 'negative_test/aurora-2.0/invalid-additional-api-excluded-layers-duplicate.aurora.yaml' though valid: false`
+  - cases: negative_test/aurora-2.0/invalid-additional-api-excluded-layers-duplicate.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-additional-api-excluded-layers-empty.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-excluded-operation-duplicate-layers.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-excluded-operation-empty-layers.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-property-both-readonly-spellings.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-read-only-and-create-only.aurora.yaml (accepted), … and 1 more
+- `schemastore/ava.json::AVA Config Schema (7)` — `accepted 'negative_test/ava/concurrency-negative.json' though valid: false`
+  - cases: negative_test/ava/concurrency-negative.json (accepted), negative_test/ava/invalid_timeout_fails.json (accepted), negative_test/ava/require-empty-argument-array.json (accepted)
+- `schemastore/azure-deviceupdate-import-manifest-4.0.json::JSON Schema for Azure Device Update for IoT Hub 'Import Manifest' version 4.0 (7)` — `accepted 'negative_test/azure-deviceupdate-import-manifest-4.0/invalidstep-importmanifest.json' though valid: false`
+  - cases: negative_test/azure-deviceupdate-import-manifest-4.0/invalidstep-importmanifest.json (accepted), negative_test/azure-deviceupdate-import-manifest-4.0/nosteps-importmanifest.json (accepted), negative_test/azure-deviceupdate-import-manifest-4.0/toomanycompatinfo-importmanifest.json (accepted)
+- `schemastore/azure-deviceupdate-update-manifest-4.json::JSON Schema for Azure Device Update for IoT Hub 'Update Manifest' version 4.0 (7)` — `accepted 'negative_test/azure-deviceupdate-update-manifest-4/toomanyfiles-mini-updatemanifest.json' though valid: false`
+  - cases: negative_test/azure-deviceupdate-update-manifest-4/toomanyfiles-mini-updatemanifest.json (accepted)
+- `schemastore/bigquery-table.json::bigquery-table (7)` — `accepted 'negative_test/bigquery-table/range-missing-element-type.bigquery.json' though valid: false`
+  - cases: negative_test/bigquery-table/range-missing-element-type.bigquery.json (accepted)
+- `schemastore/bosh-deploy-config.json::bosh-deploy-config (7)` — `accepted 'negative_test/bosh-deploy-config/invalid-flag-and-exclude.yaml' though valid: false`
+  - cases: negative_test/bosh-deploy-config/invalid-flag-and-exclude.yaml (accepted), negative_test/bosh-deploy-config/invalid-flag-and-include.yaml (accepted), negative_test/bosh-deploy-config/invalid-flag-only.yaml (accepted)
+- `schemastore/bosh-ops-file.json::BOSH Ops File (7)` — `accepted 'negative_test/bosh-ops-file/replace-missing-value.yaml' though valid: false`
+  - cases: negative_test/bosh-ops-file/replace-missing-value.yaml (accepted)
+- `schemastore/buf.gen.json::buf.gen.yaml (7)` — `accepted 'negative_test/buf.gen/buf.gen.v1.unknown-top-level-key.yaml' though valid: false`
+  - cases: negative_test/buf.gen/buf.gen.v1.unknown-top-level-key.yaml (accepted), negative_test/buf.gen/buf.gen.v2.unknown-top-level-key.yaml (accepted)
+- `schemastore/buf.json::buf.yaml (7)` — `accepted 'negative_test/buf/buf.unknown-top-level-key.yaml' though valid: false`
+  - cases: negative_test/buf/buf.unknown-top-level-key.yaml (accepted), negative_test/buf/buf.v2.unknown-top-level-key.yaml (accepted)
+- `schemastore/bukkit-plugin.json::JSON schema for Bukkit Plugin YAML (7)` — `accepted 'negative_test/bukkit-plugin/provides-invalid-name.yml' though valid: false`
+  - cases: negative_test/bukkit-plugin/provides-invalid-name.yml (accepted)
+- `schemastore/bunfig.json::Bun configuration (7)` — `accepted 'negative_test/bunfig/minimum-release-age-string.toml' though valid: false`
+  - cases: negative_test/bunfig/minimum-release-age-string.toml (accepted)
+- `schemastore/bxci.schema-2.x.json::bxci.schema-2.x (7)` — `accepted 'negative_test/bxci.schema-2.x/bxci-output-docker-wrong-args.yml' though valid: false`
+  - cases: negative_test/bxci.schema-2.x/bxci-output-docker-wrong-args.yml (accepted), negative_test/bxci.schema-2.x/bxci-stages-parallel-stage-no-stages.yml (accepted), negative_test/bxci.schema-2.x/bxci-stages-singe-stage-no-steps.yml (accepted), negative_test/bxci.schema-2.x/bxci-stages-wrong-fail-fast.yml (accepted), negative_test/bxci.schema-2.x/bxci-wrong-commit-threshold.yml (accepted)
+- `schemastore/chart.json::Helm Chart.yaml (7)` — `accepted 'negative_test/chart/v2-with-depends-on.json' though valid: false`
+  - cases: negative_test/chart/v2-with-depends-on.json (accepted), negative_test/chart/v2-with-depends-on.yaml (accepted)
+- `schemastore/cheatsheets.json::A cheatsheet config schema (7)` — `accepted 'negative_test/cheatsheets/duplicate-tags.yml' though valid: false`
+  - cases: negative_test/cheatsheets/duplicate-tags.yml (accepted), negative_test/cheatsheets/empty-name.yml (accepted), negative_test/cheatsheets/empty-path.yml (accepted)
+- `schemastore/chezmoi.json::chezmoi configuration (7)` — `accepted 'negative_test/chezmoi/env-and-script-env.toml' though valid: false`
+  - cases: negative_test/chezmoi/env-and-script-env.toml (accepted), negative_test/chezmoi/git-template-conflict.toml (accepted), negative_test/chezmoi/hook-command-and-script.toml (accepted), negative_test/chezmoi/invalid-output-format-jsonc.toml (accepted), negative_test/chezmoi/invalid-output-format-toml.toml (accepted)
+- `schemastore/chrome-manifest.json::JSON schema for Google Chrome extension manifest files (7)` — `accepted 'negative_test/chrome-manifest/v3_browser_action_is_no_longer_in_the_root_issue_1986.json' though valid: false`
+  - cases: negative_test/chrome-manifest/v3_browser_action_is_no_longer_in_the_root_issue_1986.json (accepted), negative_test/chrome-manifest/v3_global_command_key_must_end_in_number.json (accepted), negative_test/chrome-manifest/v3_global_command_key_must_include_shift.json (accepted), negative_test/chrome-manifest/v3_page_action_is_no_longer_in_the_root_issue_1986.json (accepted), negative_test/chrome-manifest/v3_unknown_media_key.json (accepted)
+- `schemastore/cibuildwheel.json::cibuildwheel (7)` — `accepted 'negative_test/cibuildwheel/cibuildwheel-bad-override.toml' though valid: false`
+  - cases: negative_test/cibuildwheel/cibuildwheel-bad-override.toml (accepted)
+- `schemastore/clangd.json::clangd (7)` — `accepted 'negative_test/clangd/external-file-and-server.yml' though valid: false`
+  - cases: negative_test/clangd/external-file-and-server.yml (accepted)
+- `schemastore/claude-code-keybindings.json::Claude Code Keybindings (7)` — `accepted 'negative_test/claude-code-keybindings/invalid-action.json' though valid: false`
+  - cases: negative_test/claude-code-keybindings/invalid-action.json (accepted), negative_test/claude-code-keybindings/invalid-command-pattern.json (accepted), negative_test/claude-code-keybindings/removed-doctor-action.json (accepted)
+- `schemastore/claude-code-plugin-manifest.json::Claude Code Plugin Manifest (7)` — `accepted 'negative_test/claude-code-plugin-manifest/user-config-options-empty-value.json' though valid: false`
+  - cases: negative_test/claude-code-plugin-manifest/user-config-options-empty-value.json (accepted)
+- `schemastore/claude-code-settings.json::Claude Code Settings (7)` — `accepted 'negative_test/claude-code-settings/invalid-blocked-marketplace-git-url.json' though valid: false`
+  - cases: negative_test/claude-code-settings/invalid-blocked-marketplace-git-url.json (accepted), negative_test/claude-code-settings/invalid-env-variable-name.json (accepted), negative_test/claude-code-settings/invalid-inline-marketplace-source.json (accepted), negative_test/claude-code-settings/invalid-marketplace-host-pattern.json (accepted), negative_test/claude-code-settings/invalid-mcp-server-name.json (accepted), negative_test/claude-code-settings/invalid-permission-rule.json (accepted), … and 3 more
+- `schemastore/cloud-run-v1.json::Cloud Run Admin API (7)` — `accepted 'negative_test/cloud-run-v1/incorrect-name.yaml' though valid: false`
+  - cases: negative_test/cloud-run-v1/incorrect-name.yaml (accepted), negative_test/cloud-run-v1/incorrect-port.yaml (accepted)
+- `schemastore/cloudbuild.json::Google Cloud Build build config file (7)` — `accepted 'negative_test/cloudbuild/go-modules-missing-project-id.yaml' though valid: false`
+  - cases: negative_test/cloudbuild/go-modules-missing-project-id.yaml (accepted)
+- `schemastore/codex-hooks.json::Codex hooks configuration (7)` — `accepted 'negative_test/codex-hooks/fractional-timeout.json' though valid: false`
+  - cases: negative_test/codex-hooks/fractional-timeout.json (accepted), negative_test/codex-hooks/missing-command.json (accepted)
+- `schemastore/commit-check.json::commit-check (7)` — `accepted 'negative_test/commit-check/minimum-violation.toml' though valid: false`
+  - cases: negative_test/commit-check/minimum-violation.toml (accepted)
+- `schemastore/databricks-metric-view.json::Databricks Unity Catalog metric view (7)` — `accepted 'negative_test/databricks-metric-view/missing-currency-code.metric_view.yaml' though valid: false`
+  - cases: negative_test/databricks-metric-view/missing-currency-code.metric_view.yaml (accepted), negative_test/databricks-metric-view/no-columns.metric_view.yaml (accepted)
+- `schemastore/dep-sync.json::dep_sync workspace manifest (7)` — `accepted 'negative_test/dep-sync/absolute-clone-root.yaml' though valid: false`
+  - cases: negative_test/dep-sync/absolute-clone-root.yaml (accepted), negative_test/dep-sync/escaping-clone-root.yaml (accepted), negative_test/dep-sync/package-glob.yaml (accepted)
+- `schemastore/dependabot-2.0.json::GitHub Dependabot v2 config (7)` — `accepted 'negative_test/dependabot-2.0/allow-no-subkeys-present.json' though valid: false`
+  - cases: negative_test/dependabot-2.0/allow-no-subkeys-present.json (accepted), negative_test/dependabot-2.0/assignees-duplicate-values.json (accepted), negative_test/dependabot-2.0/assignees-no-values.json (accepted), negative_test/dependabot-2.0/assignees-value-is-empty-string.json (accepted), negative_test/dependabot-2.0/commit-message-no-subkeys.json (accepted), negative_test/dependabot-2.0/commit-message.prefix-development-max-length-exceeded.json (accepted), … and 117 more
+- `schemastore/deployed.json::deployed cli (7)` — `accepted 'negative_test/deployed/.deployed.json' though valid: false`
+  - cases: negative_test/deployed/.deployed.json (accepted)
+- `schemastore/drupal-info.json::JSON schema for Drupal extension info file (7)` — `accepted 'negative_test/drupal-info/theme-info-wrong-library-name.yml' though valid: false`
+  - cases: negative_test/drupal-info/theme-info-wrong-library-name.yml (accepted)
+- `schemastore/drupal-services.json::JSON schema for Drupal services file (7)` — `accepted 'negative_test/drupal-services/drupal-services-alias.yml' though valid: false`
+  - cases: negative_test/drupal-services/drupal-services-alias.yml (accepted)
+- `schemastore/dust.json::Dust configuration (7)` — `accepted 'negative_test/dust/negative-integer.toml' though valid: false`
+  - cases: negative_test/dust/negative-integer.toml (accepted)
+- `schemastore/enonic-xp-cms-8.0.0-B4.json::enonic-xp-cms-8.0.0-B4 (2020-12)` — `accepted 'negative_test/enonic-xp-cms-8.0.0-B4/invalid-cms-descriptor.yaml' though valid: false`
+  - cases: negative_test/enonic-xp-cms-8.0.0-B4/invalid-cms-descriptor.yaml (accepted)
+- `schemastore/enonic-xp-cms-8.0.0-B5.json::enonic-xp-cms-8.0.0-B5 (2020-12)` — `accepted 'negative_test/enonic-xp-cms-8.0.0-B5/invalid-cms-descriptor.yaml' though valid: false`
+  - cases: negative_test/enonic-xp-cms-8.0.0-B5/invalid-cms-descriptor.yaml (accepted)
+- `schemastore/enonic-xp-cms-8.0.0.json::enonic-xp-cms-8.0.0 (2020-12)` — `accepted 'negative_test/enonic-xp-cms-8.0.0/invalid-cms-descriptor.yaml' though valid: false`
+  - cases: negative_test/enonic-xp-cms-8.0.0/invalid-cms-descriptor.yaml (accepted)
+- `schemastore/enonic-xp-content-type-8.0.0-B4.json::enonic-xp-content-type-8.0.0-B4 (2020-12)` — `accepted 'negative_test/enonic-xp-content-type-8.0.0-B4/invalid-content-type-descriptor.yaml' though valid: false`
+  - cases: negative_test/enonic-xp-content-type-8.0.0-B4/invalid-content-type-descriptor.yaml (accepted)
+- `schemastore/enonic-xp-content-type-8.0.0-B5.json::enonic-xp-content-type-8.0.0-B5 (2020-12)` — `accepted 'negative_test/enonic-xp-content-type-8.0.0-B5/invalid-content-type-descriptor.yaml' though valid: false`
+  - cases: negative_test/enonic-xp-content-type-8.0.0-B5/invalid-content-type-descriptor.yaml (accepted)
+- `schemastore/enonic-xp-content-type-8.0.0.json::enonic-xp-content-type-8.0.0 (2020-12)` — `accepted 'negative_test/enonic-xp-content-type-8.0.0/invalid-content-type-descriptor.yaml' though valid: false`
+  - cases: negative_test/enonic-xp-content-type-8.0.0/invalid-content-type-descriptor.yaml (accepted)
+- `schemastore/enonic-xp-mixin-8.0.0-B4.json::enonic-xp-mixin-8.0.0-B4 (2020-12)` — `accepted 'negative_test/enonic-xp-mixin-8.0.0-B4/invalid-mixin-descriptor.yaml' though valid: false`
+  - cases: negative_test/enonic-xp-mixin-8.0.0-B4/invalid-mixin-descriptor.yaml (accepted)
+- `schemastore/enonic-xp-mixin-8.0.0-B5.json::enonic-xp-mixin-8.0.0-B5 (2020-12)` — `accepted 'negative_test/enonic-xp-mixin-8.0.0-B5/invalid-mixin-descriptor.yaml' though valid: false`
+  - cases: negative_test/enonic-xp-mixin-8.0.0-B5/invalid-mixin-descriptor.yaml (accepted)
+- `schemastore/enonic-xp-mixin-8.0.0.json::enonic-xp-mixin-8.0.0 (2020-12)` — `accepted 'negative_test/enonic-xp-mixin-8.0.0/invalid-mixin-descriptor.yaml' though valid: false`
+  - cases: negative_test/enonic-xp-mixin-8.0.0/invalid-mixin-descriptor.yaml (accepted)
+- `schemastore/enonic-xp-site-8.0.0-B4.json::enonic-xp-site-8.0.0-B4 (2020-12)` — `accepted 'negative_test/enonic-xp-site-8.0.0-B4/invalid-site-descriptor.yaml' though valid: false`
+  - cases: negative_test/enonic-xp-site-8.0.0-B4/invalid-site-descriptor.yaml (accepted)
+- `schemastore/enonic-xp-site-8.0.0-B5.json::enonic-xp-site-8.0.0-B5 (2020-12)` — `accepted 'negative_test/enonic-xp-site-8.0.0-B5/invalid-site-descriptor.yaml' though valid: false`
+  - cases: negative_test/enonic-xp-site-8.0.0-B5/invalid-site-descriptor.yaml (accepted)
+- … and 64 more
 

@@ -7,7 +7,7 @@ with the schema as a component (3.1 schema objects are JSON Schema 2020-12,
 so nothing is translated), and the check calls both `Decode` and
 `Validate`.
 
-_generated 2026-11-22T03:50:51Z_
+_generated 2026-11-30T20:59:15Z_
 
 **103 of 540 standard groups pass (19.1%)**
 
@@ -677,4 +677,216 @@ Per group:
   - cases: disallows bar if foo != foo1 (accepted), disallows bar if foo is absent (accepted)
 - `proposals/propertyDependencies/unevaluatedProperties.json::propertyDependencies with unevaluatedProperties (v1)` — `accepted 'unevaluatedProperties doesn't consider propertyDependencies' though valid: false`
   - cases: unevaluatedProperties doesn't consider propertyDependencies (accepted), unevaluatedProperties doesn't see buz when foo2 is absent (accepted)
+
+## SchemaStore
+
+| ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Pass rate |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 263 | 18 | 3 | 0 | 0 | 31 | 454 | 0 | 769 | 34.2% |
+
+### Per-case match rate
+
+| Matched | Reached run | Rate (reached) | Total cases | Rate (all) |
+|---:|---:|---:|---:|---:|
+| 777 | 871 | 89.2% | 3954 | 19.7% |
+
+### Chart
+
+| File | ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Per group |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| schemastore/a* | 29 | 0 | 0 | 0 | 0 | 2 | 93 | 0 | 124 | ❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌✅❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌✅❌✅🦀✅✅✅❌✅❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌✅❌🦀❌❌❌❌✅❌❌❌❌✅✅✅✅✅✅❌❌❌❌❌✅✅❌❌❌❌❌✅✅✅✅❌❌❌❌❌❌❌❌❌✅✅✅❌❌❌❌✅✅✅✅✅ |
+| schemastore/b* | 10 | 4 | 0 | 0 | 0 | 4 | 19 | 0 | 37 | ❌❌❌✅❌🙈🦀❌✅❌❌🦀❌🦀❌🦀✅✅✅✅✅🙈🙈✅❌🙈✅❌❌❌❌✅❌❌❌❌❌ |
+| schemastore/c* | 17 | 1 | 2 | 0 | 0 | 4 | 33 | 0 | 57 | ❌❌❌❌✅❌✅❌✅❌❌❌🦀✅❌❌❌❌✅✅❌❌✅❌❌❌❌❌✅🙈🚧❌🦀❌✅❌❌❌✅✅❌✅❌❌❌❌🦀❌✅✅❌✅❌🚧✅✅🦀 |
+| schemastore/d* | 30 | 1 | 1 | 0 | 0 | 1 | 13 | 0 | 46 | 🦀❌❌❌🚧✅❌❌❌✅❌✅✅✅✅✅✅✅✅❌❌✅✅✅✅❌✅✅✅❌✅✅🙈✅✅✅✅✅✅✅✅❌✅❌✅✅ |
+| schemastore/e* | 32 | 0 | 0 | 0 | 0 | 1 | 45 | 0 | 78 | ✅❌❌✅✅✅✅✅✅✅✅✅✅✅✅✅✅❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌✅✅✅❌❌❌✅✅✅❌❌❌✅✅✅✅❌✅❌✅✅✅✅✅✅🦀❌❌❌❌❌❌❌❌ |
+| schemastore/f* | 2 | 0 | 0 | 0 | 0 | 1 | 7 | 0 | 10 | 🦀❌❌✅❌✅❌❌❌❌ |
+| schemastore/g* | 19 | 4 | 0 | 0 | 0 | 0 | 16 | 0 | 39 | ✅✅❌❌❌❌❌✅✅✅✅✅✅❌🙈✅✅🙈✅🙈❌✅✅✅✅❌❌✅✅🙈✅✅❌❌❌❌❌❌❌ |
+| schemastore/h* | 9 | 0 | 0 | 0 | 0 | 1 | 12 | 0 | 22 | ✅✅❌❌❌✅✅✅✅❌❌✅❌❌✅❌❌🦀❌❌✅❌ |
+| schemastore/i* | 3 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 5 | ✅✅❌✅❌ |
+| schemastore/j* | 3 | 0 | 0 | 0 | 0 | 0 | 17 | 0 | 20 | ❌❌❌❌❌✅❌❌❌❌❌❌❌❌✅❌❌❌✅❌ |
+| schemastore/k* | 1 | 1 | 0 | 0 | 0 | 1 | 10 | 0 | 13 | ❌❌❌❌❌❌❌❌🙈✅❌❌🦀 |
+| schemastore/l* | 9 | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 21 | ✅❌❌❌❌✅❌❌❌❌✅✅❌❌✅✅✅✅❌✅❌ |
+| schemastore/m* | 21 | 0 | 0 | 0 | 0 | 3 | 22 | 0 | 46 | ❌✅✅❌✅🦀🦀🦀❌❌❌✅❌✅❌❌✅❌✅✅✅✅✅✅❌✅✅✅❌✅❌✅✅❌❌✅❌✅✅❌❌❌❌❌❌❌ |
+| schemastore/n* | 5 | 0 | 0 | 0 | 0 | 0 | 10 | 0 | 15 | ❌❌❌❌❌❌❌❌❌❌✅✅✅✅✅ |
+| schemastore/o* | 9 | 2 | 0 | 0 | 0 | 1 | 3 | 0 | 15 | ✅✅❌✅🙈🙈✅✅🦀❌❌✅✅✅✅ |
+| schemastore/p* | 17 | 1 | 0 | 0 | 0 | 2 | 29 | 0 | 49 | ❌❌❌✅✅✅✅❌✅🦀❌✅❌❌🦀✅❌❌✅❌❌✅❌❌✅✅🙈❌❌❌❌❌✅❌❌❌✅✅✅❌✅❌❌✅❌❌❌❌❌ |
+| schemastore/q* | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 4 | ✅❌❌✅ |
+| schemastore/r* | 5 | 0 | 0 | 0 | 0 | 3 | 12 | 0 | 20 | ❌✅❌✅❌❌✅❌❌🦀✅🦀❌🦀❌❌✅❌❌❌ |
+| schemastore/s* | 10 | 1 | 0 | 0 | 0 | 2 | 43 | 0 | 56 | ✅❌✅🦀❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌✅❌❌❌❌❌❌❌✅❌❌❌❌❌✅❌❌❌❌✅✅❌❌❌❌🙈✅❌🦀❌❌❌❌❌✅❌✅ |
+| schemastore/t* | 15 | 1 | 0 | 0 | 0 | 0 | 29 | 0 | 45 | ❌✅❌❌✅❌❌❌❌✅❌❌❌✅❌✅❌✅❌✅❌✅❌✅❌❌✅✅❌❌❌❌🙈❌✅✅❌✅❌❌✅❌❌❌❌ |
+| schemastore/u* | 5 | 1 | 0 | 0 | 0 | 1 | 2 | 0 | 9 | ✅🦀❌✅✅✅🙈✅❌ |
+| schemastore/v* | 3 | 0 | 0 | 0 | 0 | 2 | 10 | 0 | 15 | 🦀❌❌❌❌❌❌❌❌❌✅✅✅❌🦀 |
+| schemastore/w* | 5 | 0 | 0 | 0 | 0 | 1 | 6 | 0 | 12 | ✅❌❌❌❌❌✅🦀❌✅✅✅ |
+| schemastore/x* | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | ❌ |
+| schemastore/y* | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 | 4 | ❌🦀✅🙈 |
+| schemastore/z* | 1 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 6 | ✅❌❌❌❌❌ |
+| **Total** | **263** | **18** | **3** | **0** | **0** | **31** | **454** | **0** | **769** |  |
+
+### Failures
+
+#### ❌ `generation_error` (454)
+
+293 distinct first-line errors; most common:
+
+- **30×** `make ir: operations: path "/": post: requestBody: contents: media: "application/json": generate schema: field form: item: FormItemsDef: oneOf: collect variants:…`
+- **24×** `parse spec: at 1:1: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "recipeMap": pattern schema "^\\d+-\\d+$": $ref: resolve "#…`
+- **13×** `make ir: operations: path "/": post: requestBody: contents: media: "application/json": generate schema: field BlackBoxSettings: field Authentication: RootBlackB…`
+- **12×** `make ir: operations: path "/": post: requestBody: contents: media: "application/json": generate schema: RootSum: anyOf: complex anyOf not implemented`
+- **9×** `parse spec: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "inlineExternalProperties": items: $ref: resolve "#/definitions/ext…`
+
+Per group:
+
+- `schemastore/abc-clinical-demand-forecast-1.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `parse spec: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "clinicalDemandForecastConfiguration": $ref: resolve "#/definitions…`
+- `schemastore/abc-clinical-demand-forecast-2.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `parse spec: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "clinicalDemandForecastConfiguration": $ref: resolve "#/definitions…`
+- `schemastore/abc-clinical-demand-forecast-3.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `parse spec: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "clinicalDemandForecastConfiguration": $ref: resolve "#/definitions…`
+- `schemastore/abc-clinical-demand-forecast-4.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `parse spec: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "clinicalDemandForecastConfiguration": $ref: resolve "#/definitions…`
+- `schemastore/abc-clinical-demand-forecast-5.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `parse spec: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "clinicalDemandForecastConfiguration": $ref: resolve "#/definitions…`
+- `schemastore/abc-clinical-demand-forecast-5.1.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `parse spec: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "clinicalDemandForecastConfiguration": $ref: resolve "#/definitions…`
+- `schemastore/abc-clinical-demand-forecast-5.2.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `parse spec: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "clinicalDemandCalculatedForecast": $ref: resolve "#/definitions/Cl…`
+- `schemastore/abc-clinical-demand-forecast-5.3.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `parse spec: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "clinicalDemandCalculatedForecast": $ref: resolve "#/definitions/Cl…`
+- `schemastore/abc-clinical-demand-forecast-6.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `parse spec: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "clinicalDemandCalculatedForecast": $ref: resolve "#/definitions/Cl…`
+- `schemastore/abc-clinical-demand-forecast-6.1.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `parse spec: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "clinicalDemandCalculatedForecast": $ref: resolve "#/definitions/Cl…`
+- `schemastore/abc-inventory-module-data-1.0.0.json::ABCInventoryModuleData JSON Schema (7)` — `make ir: operations: path "/": post: requestBody: contents: media: "application/json": generate schema: field ABCTransactions: item: ABCInventoryTransaction: on…`
+- `schemastore/abc-inventory-module-data-2.0.0.json::ABCInventoryModuleData JSON Schema (7)` — `make ir: operations: path "/": post: requestBody: contents: media: "application/json": generate schema: field ABCTransactions: item: ABCInventoryTransaction: on…`
+- `schemastore/abc-inventory-module-data-3.0.0.json::ABCInventoryModuleData JSON Schema (7)` — `make ir: operations: path "/": post: requestBody: contents: media: "application/json": generate schema: field ABCInventoryEntries: pattern schema "^[a-zA-Z0-9_-…`
+- `schemastore/abc-inventory-module-data-4.0.0.json::ABCInventoryModuleData JSON Schema (7)` — `make ir: operations: path "/": post: requestBody: contents: media: "application/json": generate schema: field ABCInventoryEntries: pattern schema "^[a-zA-Z0-9_-…`
+- `schemastore/abc-inventory-module-data-5.1.0.json::ABCInventoryModuleData JSON Schema (7)` — `make ir: operations: path "/": post: requestBody: contents: media: "application/json": generate schema: field ABCInventoryEntries: pattern schema "^[a-zA-Z0-9_-…`
+- `schemastore/abc-inventory-module-data-5.2.0.json::ABCInventoryModuleData JSON Schema (7)` — `make ir: operations: path "/": post: requestBody: contents: media: "application/json": generate schema: field ABCInventoryEntries: pattern schema "^[a-zA-Z0-9_-…`
+- `schemastore/abc-inventory-module-data-5.3.0.json::ABCInventoryModuleData JSON Schema (7)` — `parse spec: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "ABCTransactions": items: $ref: resolve "#/definitions/ABCInventory…`
+- `schemastore/abc-inventory-module-data-5.4.0.json::ABCInventoryModuleData JSON Schema (7)` — `parse spec: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "ABCTransactions": items: $ref: resolve "#/definitions/ABCInventory…`
+- `schemastore/abc-supply-plan-1.0.0.json::ABCSupplyPlan JSON Schema (7)` — `parse spec: at 1:1: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "recipeMap": pattern schema "^\\d+-\\d+$": $ref: resolve "#…`
+- `schemastore/abc-supply-plan-10.0.0.json::ABCSupplyPlan JSON Schema (7)` — `parse spec: at 1:1: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "recipeMap": pattern schema "^\\d+-\\d+$": $ref: resolve "#…`
+- `schemastore/abc-supply-plan-10.1.0.json::ABCSupplyPlan JSON Schema (7)` — `parse spec: at 1:1: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "recipeMap": pattern schema "^\\d+-\\d+$": $ref: resolve "#…`
+- `schemastore/abc-supply-plan-11.0.0.json::ABCSupplyPlan JSON Schema (7)` — `parse spec: at 1:1: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "recipeMap": pattern schema "^\\d+-\\d+$": $ref: resolve "#…`
+- `schemastore/abc-supply-plan-11.1.0.json::ABCSupplyPlan JSON Schema (7)` — `parse spec: at 1:1: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "recipeMap": pattern schema "^\\d+-\\d+$": $ref: resolve "#…`
+- `schemastore/abc-supply-plan-11.2.0.json::ABCSupplyPlan JSON Schema (7)` — `parse spec: at 1:1: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "recipeMap": pattern schema "^\\d+-\\d+$": $ref: resolve "#…`
+- `schemastore/abc-supply-plan-11.3.0.json::ABCSupplyPlan JSON Schema (7)` — `parse spec: at 1:1: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "recipeMap": pattern schema "^\\d+-\\d+$": $ref: resolve "#…`
+- `schemastore/abc-supply-plan-11.4.0.json::ABCSupplyPlan JSON Schema (7)` — `parse spec: at 1:1: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "recipeMap": pattern schema "^\\d+-\\d+$": $ref: resolve "#…`
+- `schemastore/abc-supply-plan-12.0.0.json::ABCSupplyPlan JSON Schema (7)` — `parse spec: at 1:1: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "recipeMap": pattern schema "^\\d+-\\d+$": $ref: resolve "#…`
+- `schemastore/abc-supply-plan-13.0.0.json::ABCSupplyPlan JSON Schema (7)` — `parse spec: at 1:1: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "recipeMap": pattern schema "^\\d+-\\d+$": $ref: resolve "#…`
+- `schemastore/abc-supply-plan-14.0.0.json::ABCSupplyPlan JSON Schema (7)` — `parse spec: at 1:1: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "recipeMap": pattern schema "^\\d+-\\d+$": $ref: resolve "#…`
+- `schemastore/abc-supply-plan-14.1.0.json::ABCSupplyPlan JSON Schema (7)` — `parse spec: at 1:1: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "recipeMap": pattern schema "^\\d+-\\d+$": $ref: resolve "#…`
+- `schemastore/abc-supply-plan-14.2.0.json::ABCSupplyPlan JSON Schema (7)` — `parse spec: at 1:1: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "recipeMap": pattern schema "^\\d+-\\d+$": $ref: resolve "#…`
+- `schemastore/abc-supply-plan-14.3.0.json::ABCSupplyPlan JSON Schema (7)` — `parse spec: at 1:1: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "recipeMap": pattern schema "^\\d+-\\d+$": $ref: resolve "#…`
+- `schemastore/abc-supply-plan-14.4.0.json::ABCSupplyPlan JSON Schema (7)` — `parse spec: at 1:1: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "recipeMap": pattern schema "^\\d+-\\d+$": $ref: resolve "#…`
+- `schemastore/abc-supply-plan-14.5.0.json::ABCSupplyPlan JSON Schema (7)` — `parse spec: at 1:1: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "recipeMap": pattern schema "^\\d+-\\d+$": $ref: resolve "#…`
+- `schemastore/abc-supply-plan-2.0.0.json::ABCSupplyPlan JSON Schema (7)` — `parse spec: at 1:1: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "recipeMap": pattern schema "^\\d+-\\d+$": $ref: resolve "#…`
+- `schemastore/abc-supply-plan-3.0.0.json::ABCSupplyPlan JSON Schema (7)` — `parse spec: at 1:1: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "recipeMap": pattern schema "^\\d+-\\d+$": $ref: resolve "#…`
+- `schemastore/abc-supply-plan-4.0.0.json::ABCSupplyPlan JSON Schema (7)` — `parse spec: at 1:1: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "recipeMap": pattern schema "^\\d+-\\d+$": $ref: resolve "#…`
+- `schemastore/abc-supply-plan-5.0.0.json::ABCSupplyPlan JSON Schema (7)` — `parse spec: at 1:1: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "recipeMap": pattern schema "^\\d+-\\d+$": $ref: resolve "#…`
+- `schemastore/abc-supply-plan-6.0.0.json::ABCSupplyPlan JSON Schema (7)` — `parse spec: at 1:1: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "recipeMap": pattern schema "^\\d+-\\d+$": $ref: resolve "#…`
+- `schemastore/abc-supply-plan-7.0.0.json::ABCSupplyPlan JSON Schema (7)` — `parse spec: at 1:1: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "recipeMap": pattern schema "^\\d+-\\d+$": $ref: resolve "#…`
+- `schemastore/abc-supply-plan-8.0.0.json::ABCSupplyPlan JSON Schema (7)` — `parse spec: at 1:1: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "recipeMap": pattern schema "^\\d+-\\d+$": $ref: resolve "#…`
+- `schemastore/abc-supply-plan-9.0.0.json::ABCSupplyPlan JSON Schema (7)` — `parse spec: at 1:1: parse components: schemas: "Root": resolve "#/components/schemas/Root": property "recipeMap": pattern schema "^\\d+-\\d+$": $ref: resolve "#…`
+- `schemastore/accelerator.json::accelerator (7)` — `make ir: operations: path "/": post: requestBody: contents: media: "application/json": generate schema: field accelerator: field options: item: AcceleratorOptio…`
+- `schemastore/aiconfig-1.0.json::aiconfig-1.0 (7)` — `make ir: operations: path "/": post: requestBody: contents: media: "application/json": generate schema: field prompts: item: field outputs: item: Output: anyOf:…`
+- `schemastore/aih-org-policy.json::AI Harness org policy (7)` — `make ir: operations: path "/": post: requestBody: contents: media: "application/json": generate schema: field licenses: field disposition: object defaults not i…`
+- `schemastore/aiproj-1.0.json::aiproj (7)` — `make ir: operations: path "/": post: requestBody: contents: media: "application/json": generate schema: field BlackBoxSettings: field Authentication: RootBlackB…`
+- `schemastore/aiproj-1.1.json::aiproj (7)` — `make ir: operations: path "/": post: requestBody: contents: media: "application/json": generate schema: field BlackBoxSettings: field Authentication: RootBlackB…`
+- `schemastore/aiproj-1.10.json::aiproj (7)` — `make ir: operations: path "/": post: requestBody: contents: media: "application/json": generate schema: field BlackBoxSettings: field Authentication: RootBlackB…`
+- `schemastore/aiproj-1.11.json::aiproj (7)` — `make ir: operations: path "/": post: requestBody: contents: media: "application/json": generate schema: field BlackBoxSettings: field Authentication: RootBlackB…`
+- `schemastore/aiproj-1.12.json::aiproj (7)` — `make ir: operations: path "/": post: requestBody: contents: media: "application/json": generate schema: field BlackBoxSettings: field Authentication: RootBlackB…`
+- … and 404 more
+
+#### 🦀 `compile_fail` (31)
+
+31 distinct first-line errors; most common:
+
+- **1×** `g_0b93a1b253bafdf9/g_0b93a1b253bafdf9.go:3777:8: undefined: Root`
+- **1×** `g_0ba757211dbe50e3/g_0ba757211dbe50e3.go:518:10: s.AnyOf.encodeFields undefined (type RootSum has no field or method encodeFields)`
+- **1×** `g_123efbdd6e374afe/g_123efbdd6e374afe.go:4025:8: undefined: Root`
+- **1×** `g_1d10ea396a18c101/g_1d10ea396a18c101.go:77:9: cannot use 1 (untyped int constant) as []byte value in argument to e.Raw`
+- **1×** `g_249e3cb4407b4165/g_249e3cb4407b4165.go:4278:8: undefined: Root`
+
+Per group:
+
+- `schemastore/actionlint.json::actionlint configuration (7)` — `g_35fbd74006a6ca20/g_35fbd74006a6ca20.go:25:19: cannot convert []interface{}(nil) (value of type []interface{}) to type []string`
+- `schemastore/allstar-action.json::Allstar Action policy configuration (7)` — `g_0ba757211dbe50e3/g_0ba757211dbe50e3.go:518:10: s.AnyOf.encodeFields undefined (type RootSum has no field or method encodeFields)`
+- `schemastore/bitrise-step.json::bitrise-step (7)` — `g_0b93a1b253bafdf9/g_0b93a1b253bafdf9.go:3777:8: undefined: Root`
+- `schemastore/bosh-cpi-config.json::bosh-cpi-config (7)` — `g_91e125c3f3484b57/g_91e125c3f3484b57.go:631:8: undefined: Root`
+- `schemastore/bosh-job-spec.json::BOSH Job Spec (7)` — `g_d8a3f0fa84934a8c/g_d8a3f0fa84934a8c.go:1370:8: undefined: Root`
+- `schemastore/bosh-package-spec.json::BOSH Package Spec (7)` — `g_5bfee9380c7d430b/g_5bfee9380c7d430b.go:401:8: undefined: Root`
+- `schemastore/chisel-slices.json::Canonical Chisel Slice Definition (7)` — `g_b22d8d749c8ad902/g_b22d8d749c8ad902.go:1402:33: jx.Raw does not satisfy comparable`
+- `schemastore/cloudfoundry-application-manifest.json::cloudfoundry-application-manifest (7)` — `g_249e3cb4407b4165/g_249e3cb4407b4165.go:4278:8: undefined: Root`
+- `schemastore/component-detection-manifest.json::Component Detection manifest (7)` — `g_c49ea82f56d34489/g_c49ea82f56d34489.go:8488:8: undefined: Root`
+- `schemastore/ctfd.json::ctfd (2020-12)` — `g_660c5ef6573dc662/g_660c5ef6573dc662.go:6932:8: undefined: Root`
+- `schemastore/dart-build.json::build.yaml files (7)` — `g_123efbdd6e374afe/g_123efbdd6e374afe.go:4025:8: undefined: Root`
+- `schemastore/expo-40.0.0.json::JSON schema for Expo SDK 40 app manifest (7)` — `g_ce2a93f62338f4d3/g_ce2a93f62338f4d3.go:8814:6: invalid operation: a.Category.Value != b.Category.Value (struct containing []string cannot be compared)`
+- `schemastore/factorial-drupal-breakpoints-css-0.2.0.json::factorial-drupal-breakpoints-css-0.2.0 (7)` — `g_86e86982c898c212/g_86e86982c898c212.go:1430:8: undefined: Root`
+- `schemastore/httpmockrc.json::Http-mocker configuration. (7)` — `g_e0ac7234954104a9/g_e0ac7234954104a9.go:443:15: s.Validate.Encode undefined (type func() error has no field or method Encode)`
+- `schemastore/kustomization.json::kustomization (7)` — `g_d89a4612e143ff79/g_d89a4612e143ff79.go:2688:7: duplicate case jx.Object (constant 6 of int type jx.Type) in expression switch`
+- `schemastore/maru-tasks.json::maru-tasks (2020-12)` — `g_47f6cee6fbf9de44/g_47f6cee6fbf9de44.go:4627:8: undefined: Root`
+- `schemastore/mboats-config-0.1.json::mboats-config-0.1 (7)` — `g_f30d23bb8266193e/g_f30d23bb8266193e.go:4453:8: undefined: Root`
+- `schemastore/mboats-config-0.2.json::mboats-config-0.2 (7)` — `g_8dbcf72ff12f34f4/g_8dbcf72ff12f34f4.go:4076:8: undefined: Root`
+- `schemastore/one-service-descriptor-schema-0.1.json::one-service-descriptor-schema-0.1 (7)` — `g_b22745d3dad82dd8/g_b22745d3dad82dd8.go:1122:8: undefined: Root`
+- `schemastore/partial-k2f-signatures.json::K2F Signatures v1 (2020-12)` — `g_1d10ea396a18c101/g_1d10ea396a18c101.go:77:9: cannot use 1 (untyped int constant) as []byte value in argument to e.Raw`
+- `schemastore/petstore-v1.0.json::petstore-v1.0 (7)` — `g_e9f92013f2954de9/g_e9f92013f2954de9.go:5717:8: undefined: Root`
+- `schemastore/replacement-transformer.json::Kustomize ReplacementTransformer (7)` — `g_b65df688f7652443/g_b65df688f7652443.go:1045:9: cannot use "builtin" (untyped string constant) as []byte value in argument to e.Raw`
+- `schemastore/resjson.json::JSON schema for Windows resource files (.resjson) (7)` — `g_42282553e9157e18/g_42282553e9157e18.go:245:8: undefined: Root`
+- `schemastore/roomodes.json::Roo Coder Custom Modes (7)` — `g_43ac22bae0ac5be7/g_43ac22bae0ac5be7.go:372:9: cannot use "edit" (untyped string constant) as []byte value in argument to e.Raw`
+- `schemastore/samt.json::samt (7)` — `g_38f0934302c87756/g_38f0934302c87756.go:635:9: cannot use "local" (untyped string constant) as []byte value in argument to e.Raw`
+- `schemastore/sqlc-2.0.json::sqlc-2.0 (7)` — `g_7fa397ac29d6e632/g_7fa397ac29d6e632.go:816:9: cannot use "2" (untyped string constant) as []byte value in argument to e.Raw`
+- `schemastore/uds-bundle.json::uds-bundle (4)` — `g_693bd64b4f2266f5/g_693bd64b4f2266f5.go:5006:8: undefined: Root`
+- `schemastore/value-add-transformer.json::Kustomize ValueAddTransformer (7)` — `g_5b9c9dcdd4b528bf/g_5b9c9dcdd4b528bf.go:476:9: cannot use "builtin" (untyped string constant) as []byte value in argument to e.Raw`
+- `schemastore/vtcfg-v19.0.0.json::VT System Configuration (7)` — `g_774f3ce897bed716/g_774f3ce897bed716.go:5864:8: undefined: Root`
+- `schemastore/winget-pkgs-installer-1.0.0.json::winget-pkgs-installer-1.0.0 (7)` — `g_d3d56d0fe62ec1f7/g_d3d56d0fe62ec1f7.go:6062:15: undefined: validateUniqueDependenciesPackageDependenciesItem`
+- `schemastore/yamllint.json::yamllint (2020-12)` — `g_82db0d5e6b8acf0e/g_82db0d5e6b8acf0e.go:621:8: undefined: Root`
+
+#### 🚧 `false_reject` (3)
+
+- `schemastore/cloud-sdk-pipeline-config-schema.json::SAP Cloud SDK pipeline_config JSON schema (7)` — `test/cloud-sdk-pipeline-config-schema/empty.json: decode Root: callback: decode field "general": decode RootGeneral: "{" expected: unexpected byte 110 'n' at 11`
+  - cases: test/cloud-sdk-pipeline-config-schema/empty.json (rejected)
+- `schemastore/cryproj.json::CryProj schema (7)` — `test/cryproj/cryproj-52-test.json: invalid: info (invalid: guid (string: no regex match: [a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}))`
+  - cases: test/cryproj/cryproj-52-test.json (rejected), test/cryproj/cryproj-53-test.json (rejected), test/cryproj/cryproj-54-test.json (rejected), test/cryproj/cryproj-55-test.json (rejected), test/cryproj/cryproj-dev-test.json (rejected), test/cryproj/cryproj-test.json (rejected)
+- `schemastore/datalogic-scan2deploy-ce.json::CE-Scan2Deploy Schema (7)` — `test/datalogic-scan2deploy-ce/sample-eapfast-and-dxu-file.json: invalid: network (invalid: mode-key (string: len 0 less than minimum 5))`
+  - cases: test/datalogic-scan2deploy-ce/sample-eapfast-and-dxu-file.json (rejected)
+
+#### 🙈 `false_accept` (18)
+
+18 distinct first-line errors; most common:
+
+- **1×** `accepted 'negative_test/bigquery-table/range-missing-element-type.bigquery.json' though valid: false`
+- **1×** `accepted 'negative_test/buf.gen/buf.gen.v1.unknown-top-level-key.yaml' though valid: false`
+- **1×** `accepted 'negative_test/buf.policy/buf.policy.wrong-version.yaml' though valid: false`
+- **1×** `accepted 'negative_test/buf/buf.unknown-top-level-key.yaml' though valid: false`
+- **1×** `accepted 'negative_test/cloud-run-v1/incorrect-name.yaml' though valid: false`
+
+Per group:
+
+- `schemastore/bigquery-table.json::bigquery-table (7)` — `accepted 'negative_test/bigquery-table/range-missing-element-type.bigquery.json' though valid: false`
+  - cases: negative_test/bigquery-table/range-missing-element-type.bigquery.json (accepted)
+- `schemastore/buf.gen.json::buf.gen.yaml (7)` — `accepted 'negative_test/buf.gen/buf.gen.v1.unknown-top-level-key.yaml' though valid: false`
+  - cases: negative_test/buf.gen/buf.gen.v1.unknown-top-level-key.yaml (accepted), negative_test/buf.gen/buf.gen.v2.unknown-top-level-key.yaml (accepted)
+- `schemastore/buf.json::buf.yaml (7)` — `accepted 'negative_test/buf/buf.unknown-top-level-key.yaml' though valid: false`
+  - cases: negative_test/buf/buf.unknown-top-level-key.yaml (accepted), negative_test/buf/buf.v2.unknown-top-level-key.yaml (accepted)
+- `schemastore/buf.policy.json::buf.policy.yaml (7)` — `accepted 'negative_test/buf.policy/buf.policy.wrong-version.yaml' though valid: false`
+  - cases: negative_test/buf.policy/buf.policy.wrong-version.yaml (accepted)
+- `schemastore/cloud-run-v1.json::Cloud Run Admin API (7)` — `accepted 'negative_test/cloud-run-v1/incorrect-name.yaml' though valid: false`
+  - cases: negative_test/cloud-run-v1/incorrect-name.yaml (accepted), negative_test/cloud-run-v1/incorrect-port.yaml (accepted)
+- `schemastore/drupal-info.json::JSON schema for Drupal extension info file (7)` — `accepted 'negative_test/drupal-info/theme-info-wrong-library-name.yml' though valid: false`
+  - cases: negative_test/drupal-info/theme-info-wrong-library-name.yml (accepted)
+- `schemastore/github-cli-config.json::GitHub CLI configuration (7)` — `accepted 'negative_test/github-cli-config/unsupported-version.yml' though valid: false`
+  - cases: negative_test/github-cli-config/unsupported-version.yml (accepted)
+- `schemastore/github-funding.json::GitHub Funding (7)` — `accepted 'negative_test/github-funding/custom-array-bad-format.json' though valid: false`
+  - cases: negative_test/github-funding/custom-array-bad-format.json (accepted), negative_test/github-funding/custom-string-bad-format.json (accepted)
+- `schemastore/github-issue-forms.json::GitHub issue forms config file schema (7)` — `accepted 'negative_test/github-issue-forms/check_additionalProperties_at_attribute.json' though valid: false`
+  - cases: negative_test/github-issue-forms/check_additionalProperties_at_attribute.json (accepted), negative_test/github-issue-forms/check_additionalProperties_at_body.json (accepted), negative_test/github-issue-forms/wrong_render_name.yml (accepted)
+- `schemastore/global.json::JSON schema for the .NET global configuration file (7)` — `accepted 'negative_test/global/rollforward-requires-version.json' though valid: false`
+  - cases: negative_test/global/rollforward-requires-version.json (accepted)
+- `schemastore/kind-cluster.json::kind cluster configuration (7)` — `accepted 'negative_test/kind-cluster/invalid-kind.yaml' though valid: false`
+  - cases: negative_test/kind-cluster/invalid-kind.yaml (accepted)
+- `schemastore/okf-0.1.json::OKF Knowledge Graph (7)` — `accepted 'negative_test/okf-0.1/wrong-version.json' though valid: false`
+  - cases: negative_test/okf-0.1/wrong-version.json (accepted)
+- `schemastore/okf-0.2.json::OKF Knowledge Graph (7)` — `accepted 'negative_test/okf-0.2/wrong-version.json' though valid: false`
+  - cases: negative_test/okf-0.2/wrong-version.json (accepted)
+- `schemastore/powerpages.config.json::JSON schema for the Power Pages configuration file (7)` — `accepted 'negative_test/powerpages.config/angular-with-build-format.json' though valid: false`
+  - cases: negative_test/powerpages.config/angular-with-build-format.json (accepted), negative_test/powerpages.config/astro-missing-build-format.json (accepted), negative_test/powerpages.config/invalid-build-format.json (accepted), negative_test/powerpages.config/missing-framework-options.json (accepted), negative_test/powerpages.config/react-with-build-format.json (accepted), negative_test/powerpages.config/unknown-astro-option.json (accepted), … and 1 more
+- `schemastore/specmatic.json::Specmatic Configuration (7)` — `accepted 'negative_test/specmatic/auth-bearer-env-wrong-type.json' though valid: false`
+  - cases: negative_test/specmatic/auth-bearer-env-wrong-type.json (accepted), negative_test/specmatic/auth-bearer-file-wrong-type.json (accepted), negative_test/specmatic/consumes-basepath-wrong-type.json (accepted), negative_test/specmatic/consumes-baseurl-wrong-type.json (accepted), negative_test/specmatic/consumes-host-wrong-type.json (accepted), negative_test/specmatic/consumes-object-additional-properties.json (accepted), … and 49 more
+- `schemastore/ttheme-work.json::ttheme work (7)` — `accepted 'negative_test/ttheme-work/sites-without-danbooru.toml' though valid: false`
+  - cases: negative_test/ttheme-work/sites-without-danbooru.toml (accepted)
+- `schemastore/utam-page-object.json::UI Test Automation Model Page Object (7)` — `accepted 'negative_test/utam-page-object/invalid-element-type.utam.json' though valid: false`
+  - cases: negative_test/utam-page-object/invalid-element-type.utam.json (accepted), negative_test/utam-page-object/invalid-interface-with-elements.utam.json (accepted), negative_test/utam-page-object/missing-root-selector.utam.json (accepted)
+- `schemastore/youtrack-app.json::JetBrains YouTrack App Manifest Schema (7)` — `accepted 'negative_test/youtrack-app/showHeader-not-allowed-extension-point.json' though valid: false`
+  - cases: negative_test/youtrack-app/showHeader-not-allowed-extension-point.json (accepted)
 

@@ -1,8 +1,10 @@
 mod diff;
+mod formats;
 mod generator;
 mod pipeline;
 mod results;
 mod runner;
+mod schemastore;
 mod suite;
 mod summary;
 
@@ -44,6 +46,10 @@ enum Cmd {
         /// numbers).
         #[arg(long)]
         no_upcoming: bool,
+        /// Skip SchemaStore's schemas and their instance files (they are
+        /// reported separately, never counted in headline numbers).
+        #[arg(long)]
+        no_schemastore: bool,
         /// Recompute every selected group even if the stored results
         /// already have a record with a matching hash.
         #[arg(long)]
@@ -65,7 +71,7 @@ enum Cmd {
 
 fn main() -> Result<()> {
     match Cli::parse().cmd {
-        Cmd::Run { generator, target, filter, no_optional, no_compound, no_upcoming, no_cache, out } => {
+        Cmd::Run { generator, target, filter, no_optional, no_compound, no_upcoming, no_schemastore, no_cache, out } => {
             pipeline::run(pipeline::RunOpts {
                 generator,
                 target,
@@ -73,6 +79,7 @@ fn main() -> Result<()> {
                 optional: !no_optional,
                 compound: !no_compound,
                 upcoming: !no_upcoming,
+                schemastore: !no_schemastore,
                 no_cache,
                 out,
             })

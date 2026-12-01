@@ -1,14 +1,28 @@
-//! Emit generated modules into one batch crate, `cargo check` it, drop
-//! modules that fail, and build a runner binary over the survivors.
+//! Emit generated modules into a batch workspace, build it, drop modules
+//! that fail, and build a runner over the survivors.
 //!
-//! The batch crate is a plain binary crate with one module per generated
-//! group plus a `main.rs` that holds a static dispatch table. Each module
-//! (written by the generator) exposes `__conformance_check`, which
-//! deserializes a `serde_json::Value` into that group's root type. Because rustc stops at phase boundaries
-//! (parse, name resolution, typeck) we can't learn about every broken
-//! module in one go, so we loop: attribute each error to a module by the
-//! file name in its spans, drop those modules from `main.rs`, and check
-//! again. Two or three passes is typical.
+//! Each module (written by the generator) exposes `__conformance_check`,
+//! which deserializes a `serde_json::Value` into that group's root type. The
+//! modules are split into chunks, and each chunk is a binary crate, a worker
+//! whose root declares its modules and holds a static dispatch table. The
+//! runner crate (`dispatch.inc.rs`) depends on no chunk: it speaks the
+//! harness's protocol and hands each case to its chunk's worker. Every file
+//! lives in `src/`, so rustc names a module's file `src/<key>.rs` whichever
+//! chunk holds it.
+//!
+//! Chunks bound rustc's memory. One crate that holds every module of a cold
+//! run peaks above 20 GB for some generators; peak memory grows with the
+//! number of derives a crate expands, so a chunk is capped by that count
+//! (see `weight`). Cargo builds a few chunks at a time, in waves, so the
+//! total stays bounded too. Each worker links only its own chunk: one
+//! binary over every chunk of json-schema-rs's output takes the linker
+//! about 10 GB.
+//!
+//! Because rustc stops at phase boundaries (parse, name resolution, typeck)
+//! we can't learn about every broken module in one go, so we loop: attribute
+//! each error to a module by the file name in its spans, drop those modules
+//! from their chunk's root, and build again. Only the chunks that lost a
+//! module are rebuilt. Two or three passes is typical.
 
 use anyhow::{Context, Result};
 use std::collections::{BTreeMap, BTreeSet};
@@ -36,16 +50,20 @@ pub enum CompileOutcome {
 #[derive(Debug)]
 pub struct CompiledBatch {
     pub outcomes: BTreeMap<String, CompileOutcome>,
-    /// Path to the built runner binary (None if no module survived).
-    pub runner: Option<PathBuf>,
+    /// The runner command: the runner binary and the chunk table it reads
+    /// (empty if no module survived).
+    pub runner: Vec<PathBuf>,
 }
 
 /// Name of the per-module entry point every generator must define.
 pub const CHECK_FN: &str = "__conformance_check";
 
 /// Turns `SIGABRT` into a plain exit so a crash in the runner doesn't raise
-/// the macOS Crash Reporter dialog. Embedded in the generated `main.rs`.
+/// the macOS Crash Reporter dialog. Embedded in each chunk's worker.
 const CRASHGUARD: &str = include_str!("crashguard.inc.rs");
+
+/// The runner crate's `main.rs`, which hands each case to its chunk's worker.
+const DISPATCH: &str = include_str!("dispatch.inc.rs");
 
 /// How many check/build passes we'll spend shaking out broken modules.
 const MAX_PASSES: usize = 10;
@@ -57,21 +75,84 @@ const MAX_DIAG_LEN: usize = 4000;
 /// How many rendered errors to keep per module.
 const MAX_DIAGS_PER_MODULE: usize = 3;
 
-/// Build the batch crate at `crate_dir` (created/overwritten) using the
-/// shared `target_dir`, and return per-module outcomes plus the runner.
+/// The package that builds the runner.
+const RUNNER_PACKAGE: &str = "conformance-batch";
+
+/// How chunks are sized and scheduled.
+#[derive(Debug, Clone, Copy)]
+pub struct Limits {
+    /// Cap on the summed `weight` of a chunk's modules. A module heavier
+    /// than this is a chunk by itself.
+    pub chunk_weight: usize,
+    /// How many chunks one cargo invocation builds. A wave also stops at
+    /// this many times `chunk_weight`, so a heavy module shares its wave
+    /// with less.
+    pub chunks_per_wave: usize,
+}
+
+/// Measured on SchemaStore output (cold builds, opt-level 0): rustc peaks at
+/// 1.4 to 2.4 GB per 1000 derives across typify, quicktype, schemafy and
+/// json-schema-rs, plus a few hundred MB for the dependencies' metadata. A
+/// chunk of 600 is about 1.5 GB, and a wave of four stays under 8 GB. The
+/// largest single module (json-schema-rs, 1564 derives) peaks at 5.2 GB
+/// built alone. On full cold runs the compilers peaked at 2.5 to 3.9 GB in
+/// total.
+pub const LIMITS: Limits = Limits { chunk_weight: 600, chunks_per_wave: 4 };
+
+/// A module's share of a chunk: one per derive attribute, which tracks
+/// rustc's peak memory better than bytes or lines do, plus one for the
+/// module's own `__conformance_check` instantiation.
+fn weight(source: &str) -> usize {
+    1 + source.matches("#[derive").count()
+}
+
+/// One library crate in the batch workspace.
+struct Chunk {
+    /// Every module assigned to this chunk, alive or not.
+    keys: Vec<String>,
+    weight: usize,
+}
+
+impl Chunk {
+    /// The package and worker name, which carries the batch's runner name.
+    /// Cargo hashes a workspace member's path relative to the workspace root,
+    /// so two batches' `chunks/000` with the same name would share build
+    /// outputs in the shared target dir, and one would run the other's
+    /// worker.
+    fn package(bin: &str, index: usize) -> String {
+        format!("{bin}-chunk-{index:03}")
+    }
+
+    /// The crate root in `src/`; no module key can be named this.
+    fn root(index: usize) -> String {
+        format!("chunk-{index:03}.rs")
+    }
+}
+
+/// Build the batch at `crate_dir` (created/overwritten) using the shared
+/// `target_dir`, and return per-module outcomes plus the runner.
 ///
 /// Inputs that repeat a key with byte-identical code collapse into one
 /// module (and one entry in `outcomes`); a key reused for different code
 /// is an error.
 pub fn compile_batch(crate_dir: &Path, target_dir: &Path, inputs: &[BatchInput], extra_deps: &str) -> Result<CompiledBatch> {
+    compile_batch_with(crate_dir, target_dir, inputs, extra_deps, LIMITS)
+}
+
+pub fn compile_batch_with(
+    crate_dir: &Path,
+    target_dir: &Path,
+    inputs: &[BatchInput],
+    extra_deps: &str,
+    limits: Limits,
+) -> Result<CompiledBatch> {
     let src = crate_dir.join("src");
-    // Clear the sources but keep the crate directory: Cargo.lock lives
-    // there, and re-resolving dependencies on every run both costs a
-    // network round trip and risks a version bump that invalidates the
-    // shared target dir.
-    if src.exists() {
-        std::fs::remove_dir_all(&src).with_context(|| format!("clearing {}", src.display()))?;
-    }
+    // Keep the crate directory: Cargo.lock lives there, and re-resolving
+    // dependencies on every run both costs a network round trip and risks a
+    // version bump that invalidates the shared target dir. Files are only
+    // rewritten when their contents change, so cargo sees an unchanged chunk
+    // as fresh and a repeated build of the same modules reuses every chunk
+    // that lost no module.
     std::fs::create_dir_all(&src).with_context(|| format!("creating {}", src.display()))?;
     std::fs::create_dir_all(target_dir).with_context(|| format!("creating {}", target_dir.display()))?;
 
@@ -79,67 +160,94 @@ pub fn compile_batch(crate_dir: &Path, target_dir: &Path, inputs: &[BatchInput],
     // to `<target>/debug/<bin name>`, so the name has to be per-batch or
     // concurrent batches overwrite each other's runner.
     let bin = bin_name(crate_dir);
-    std::fs::write(crate_dir.join("Cargo.toml"), cargo_toml(&bin, extra_deps))?;
 
     // Keys are content-derived upstream, so two identical groups (the same
     // schema in two different suite files, say) can share one. That's
     // harmless: they'd compile to the same module and the caller looks
     // results up by key. Only a key reused for *different* code is a bug.
-    let mut seen: BTreeMap<&str, &BatchInput> = BTreeMap::new();
+    let mut modules: BTreeMap<&str, &str> = BTreeMap::new();
     for input in inputs {
         anyhow::ensure!(is_ident(&input.key), "module key {:?} is not a plain identifier", input.key);
         // `src/main.rs` is ours; a module claiming it would be silently
         // clobbered by (or clobber) the dispatch table.
         anyhow::ensure!(input.key != "main", "module key \"main\" collides with the batch crate's main.rs");
-        match seen.get(input.key.as_str()) {
+        match modules.get(input.key.as_str()) {
             Some(first) => anyhow::ensure!(
-                first.source == input.source,
+                *first == input.source,
                 "module key {:?} used for two different modules",
                 input.key
             ),
             None => {
-                std::fs::write(src.join(format!("{}.rs", input.key)), &input.source)?;
-                seen.insert(&input.key, input);
+                modules.insert(&input.key, &input.source);
             }
         }
     }
-    let keys: BTreeSet<String> = seen.into_keys().map(str::to_string).collect();
+    if modules.is_empty() {
+        return Ok(CompiledBatch { outcomes: BTreeMap::new(), runner: Vec::new() });
+    }
 
+    let chunks = plan_chunks(&modules, limits.chunk_weight);
+    let chunk_of: BTreeMap<&str, usize> =
+        chunks.iter().enumerate().flat_map(|(i, c)| c.keys.iter().map(move |k| (k.as_str(), i))).collect();
+
+    // `src/` holds the modules, each chunk's root (`chunk-NNN.rs`, which no
+    // key can collide with) and the runner's `main.rs`. Anything else is
+    // left from an earlier batch.
+    let mut wanted: BTreeSet<String> = modules.keys().map(|k| format!("{k}.rs")).collect();
+    wanted.insert("main.rs".to_string());
+    wanted.extend((0..chunks.len()).map(Chunk::root));
+    remove_unwanted(&src, &wanted)?;
+    let wanted_chunks: BTreeSet<String> = (0..chunks.len()).map(|i| format!("{i:03}")).collect();
+    remove_unwanted(&crate_dir.join("chunks"), &wanted_chunks)?;
+    for (key, source) in &modules {
+        write_if_changed(&src.join(format!("{key}.rs")), source)?;
+    }
+
+    write_if_changed(&crate_dir.join("Cargo.toml"), WORKSPACE_TOML)?;
+    write_if_changed(&crate_dir.join("runner").join("Cargo.toml"), &runner_toml(&bin))?;
+    write_if_changed(&src.join("main.rs"), DISPATCH)?;
+    // Cargo names a member's files relative to the workspace root when the
+    // target path is absolute and under it, so rustc's spans read
+    // `src/<key>.rs`. A relative `../../src` would show up as
+    // `chunks/000/../../src/<key>.rs`. Cargo finds the root from its working
+    // directory, which the OS reports with symlinks resolved.
+    let abs_src = std::fs::canonicalize(&src).with_context(|| format!("resolving {}", src.display()))?;
+    for i in 0..chunks.len() {
+        let manifest = crate_dir.join("chunks").join(format!("{i:03}")).join("Cargo.toml");
+        write_if_changed(&manifest, &chunk_toml(&bin, i, &abs_src, extra_deps))?;
+    }
+
+    let keys: BTreeSet<String> = modules.keys().map(|k| k.to_string()).collect();
     let mut alive = keys.clone();
     let mut failures: BTreeMap<String, String> = BTreeMap::new();
+    let mut dirty: BTreeSet<usize> = (0..chunks.len()).collect();
+    let built = converge(crate_dir, target_dir, &bin, &chunks, &chunk_of, limits, &mut alive, &mut dirty, &mut failures)?;
 
-    // Pass 1..n: `cargo check`, dropping whatever rustc complains about.
-    converge(crate_dir, target_dir, &bin, &mut alive, &mut failures, &["check"])?;
-
-    // Pass n+1..: the real build. `check` catches essentially everything,
-    // but codegen and linking can still fail, so the same loop applies.
-    let mut runner = None;
-    if !alive.is_empty() {
-        runner = converge(
-            crate_dir,
-            target_dir,
-            &bin,
-            &mut alive,
-            &mut failures,
-            &["build", "--bin", &bin],
-        )?;
-        anyhow::ensure!(
-            runner.is_some() || alive.is_empty(),
-            "cargo build reported no runner executable"
-        );
-        // The uplifted binary lives in the shared target dir, which the
-        // next build (or a `cargo clean`) is free to churn. Keep a private
-        // copy next to the batch's sources.
-        if let Some(built) = runner.take() {
-            let mine = crate_dir.join("runner-bin");
-            std::fs::copy(&built, &mine)
-                .with_context(|| format!("copying {} to {}", built.display(), mine.display()))?;
-            runner = Some(mine);
+    // The uplifted binaries live in the shared target dir, which the
+    // next build (or a `cargo clean`) is free to churn. Keep a private
+    // copy next to the batch's sources.
+    let mut runner = Vec::new();
+    let bins = crate_dir.join("bins");
+    let mut wanted_bins = BTreeSet::new();
+    if let Some(built) = built {
+        let abs = std::fs::canonicalize(crate_dir).with_context(|| format!("resolving {}", crate_dir.display()))?;
+        let mut table: BTreeMap<&str, PathBuf> = BTreeMap::new();
+        for (i, exe) in &built.workers {
+            let name = Chunk::package(&bin, *i);
+            let mine = abs.join("bins").join(&name);
+            copy_file(exe, &mine)?;
+            for key in chunks[*i].keys.iter().filter(|k| alive.contains(*k)) {
+                table.insert(key, mine.clone());
+            }
+            wanted_bins.insert(name);
         }
+        let table_path = abs.join("chunks.json");
+        write_if_changed(&table_path, &serde_json::to_string_pretty(&table)?)?;
+        let mine = abs.join("runner-bin");
+        copy_file(&built.runner, &mine)?;
+        runner = vec![mine, table_path];
     }
-    if alive.is_empty() {
-        runner = None;
-    }
+    remove_unwanted(&bins, &wanted_bins)?;
 
     let mut outcomes: BTreeMap<String, CompileOutcome> = BTreeMap::new();
     for key in keys {
@@ -156,33 +264,86 @@ pub fn compile_batch(crate_dir: &Path, target_dir: &Path, inputs: &[BatchInput],
     Ok(CompiledBatch { outcomes, runner })
 }
 
-/// Re-run `cargo <args>` until it succeeds, removing the modules it blames
-/// from `main.rs` between passes. Returns the runner executable if the
-/// invocation produced one.
+/// Assign modules to chunks in key order, closing a chunk when the next
+/// module would take it past `cap`.
+fn plan_chunks(modules: &BTreeMap<&str, &str>, cap: usize) -> Vec<Chunk> {
+    let mut chunks: Vec<Chunk> = Vec::new();
+    for (key, source) in modules {
+        let w = weight(source);
+        match chunks.last_mut() {
+            Some(c) if c.weight + w <= cap => {
+                c.keys.push(key.to_string());
+                c.weight += w;
+            }
+            _ => chunks.push(Chunk { keys: vec![key.to_string()], weight: w }),
+        }
+    }
+    chunks
+}
+
+/// Group the dirty chunks into waves of at most `chunks_per_wave` chunks and
+/// `chunks_per_wave * chunk_weight` weight, in chunk order.
+fn waves(chunks: &[Chunk], dirty: &BTreeSet<usize>, limits: Limits) -> Vec<Vec<usize>> {
+    let cap = limits.chunks_per_wave * limits.chunk_weight;
+    let mut out: Vec<Vec<usize>> = Vec::new();
+    let mut weight = 0;
+    for &i in dirty {
+        match out.last_mut() {
+            Some(wave) if wave.len() < limits.chunks_per_wave && weight + chunks[i].weight <= cap => {
+                wave.push(i);
+                weight += chunks[i].weight;
+            }
+            _ => {
+                out.push(vec![i]);
+                weight = chunks[i].weight;
+            }
+        }
+    }
+    out
+}
+
+/// What a converged build produced.
+struct Built {
+    /// The runner executable.
+    runner: PathBuf,
+    /// Chunk index -> worker executable, for every chunk with a live module.
+    workers: BTreeMap<usize, PathBuf>,
+}
+
+/// Build the dirty chunks in waves, removing the modules rustc blames from
+/// their chunk's root between passes, then build the runner. Returns `None`
+/// if no module survived.
+#[allow(clippy::too_many_arguments)]
 fn converge(
     crate_dir: &Path,
     target_dir: &Path,
     bin: &str,
+    chunks: &[Chunk],
+    chunk_of: &BTreeMap<&str, usize>,
+    limits: Limits,
     alive: &mut BTreeSet<String>,
+    dirty: &mut BTreeSet<usize>,
     failures: &mut BTreeMap<String, String>,
-    args: &[&str],
-) -> Result<Option<PathBuf>> {
+) -> Result<Option<Built>> {
+    let src = crate_dir.join("src");
+    let mut workers: BTreeMap<usize, PathBuf> = BTreeMap::new();
     let mut last_diag = String::new();
     for _ in 0..MAX_PASSES {
-        write_main(crate_dir, alive)?;
-        let pass = cargo_pass(crate_dir, target_dir, bin, args, alive)?;
+        for &i in dirty.iter() {
+            write_chunk_root(&src, i, &chunks[i], alive)?;
+            workers.remove(&i);
+        }
 
-        if pass.module_errors.is_empty() {
-            if !pass.unattributed.is_empty() {
-                // Nothing to drop, so this is our bug (bad main.rs, bad
-                // Cargo.toml) rather than a bad schema.
-                anyhow::bail!(
-                    "cargo {} reported errors that don't belong to any module:\n{}",
-                    args.join(" "),
-                    pass.unattributed.join("\n")
-                );
+        let mut module_errors: BTreeMap<String, String> = BTreeMap::new();
+        let mut unattributed: Vec<String> = Vec::new();
+        for wave in waves(chunks, dirty, limits) {
+            let mut args = vec!["build".to_string(), "--keep-going".to_string()];
+            for &i in &wave {
+                args.push("-p".to_string());
+                args.push(Chunk::package(bin, i));
             }
-            if !pass.success {
+            let pass = cargo_pass(crate_dir, target_dir, &args, alive)?;
+            if pass.module_errors.is_empty() && pass.unattributed.is_empty() && !pass.success {
                 anyhow::bail!(
                     "cargo {} failed with no error diagnostics (status {}):\n{}",
                     args.join(" "),
@@ -190,27 +351,83 @@ fn converge(
                     tail(&pass.stderr, 4000)
                 );
             }
-            return Ok(pass.runner);
+            for i in wave {
+                match pass.executables.get(&Chunk::package(bin, i)) {
+                    Some(exe) => {
+                        workers.insert(i, exe.clone());
+                    }
+                    // A chunk that built nothing and lost no module failed
+                    // for a reason of its own (the linker, a dependency).
+                    None if !chunks[i].keys.iter().any(|k| pass.module_errors.contains_key(k)) => {
+                        anyhow::bail!(
+                            "cargo {} built no worker for {} and blamed none of its modules:\n{}\n{}",
+                            args.join(" "),
+                            Chunk::package(bin, i),
+                            pass.unattributed.join("\n"),
+                            tail(&pass.stderr, 4000)
+                        );
+                    }
+                    None => {}
+                }
+            }
+            module_errors.extend(pass.module_errors);
+            unattributed.extend(pass.unattributed);
+        }
+
+        if module_errors.is_empty() {
+            if !unattributed.is_empty() {
+                // Nothing to drop, so this is our bug (bad main.rs, bad
+                // Cargo.toml) rather than a bad schema.
+                anyhow::bail!(
+                    "cargo build reported errors that don't belong to any module:\n{}",
+                    unattributed.join("\n")
+                );
+            }
+            if alive.is_empty() {
+                return Ok(None);
+            }
+            // The runner depends on no chunk; its build fails only on our
+            // own bug.
+            let args: Vec<String> =
+                ["build", "-p", RUNNER_PACKAGE, "--bin", bin].iter().map(|s| s.to_string()).collect();
+            let pass = cargo_pass(crate_dir, target_dir, &args, alive)?;
+            anyhow::ensure!(
+                pass.success,
+                "cargo {} failed (status {}):\n{}",
+                args.join(" "),
+                pass.status,
+                tail(&pass.stderr, 4000)
+            );
+            let runner = pass.executables.get(bin).cloned().context("cargo build reported no runner executable")?;
+            workers.retain(|i, _| chunks[*i].keys.iter().any(|k| alive.contains(k)));
+            for (i, chunk) in chunks.iter().enumerate() {
+                anyhow::ensure!(
+                    workers.contains_key(&i) || !chunk.keys.iter().any(|k| alive.contains(k)),
+                    "cargo build reported no worker executable for {}",
+                    Chunk::package(bin, i)
+                );
+            }
+            return Ok(Some(Built { runner, workers }));
         }
 
         // Keep one diagnostic from the most recent pass: if we run out of
         // passes, that bail is otherwise undebuggable.
-        if let Some((key, text)) = pass.module_errors.first_key_value() {
+        if let Some((key, text)) = module_errors.first_key_value() {
             last_diag = format!("{key}: {}", first_lines(text, 10));
         }
-        for (key, text) in pass.module_errors {
+        dirty.clear();
+        for (key, text) in module_errors {
             alive.remove(&key);
+            dirty.insert(chunk_of[key.as_str()]);
             failures.entry(key).or_insert(text);
         }
         if alive.is_empty() {
-            // Nothing left to compile; the caller skips the build.
-            write_main(crate_dir, alive)?;
+            // Nothing left to compile; the caller skips the run.
             return Ok(None);
         }
     }
     anyhow::bail!(
-        "cargo {} still failing after {MAX_PASSES} passes ({} modules left); last diagnostic:\n{}",
-        args.join(" "),
+        "cargo build still failing after {MAX_PASSES} passes ({} modules left); last diagnostic:\n{}",
         alive.len(),
         last_diag
     )
@@ -224,14 +441,14 @@ struct Pass {
     success: bool,
     status: String,
     stderr: String,
-    runner: Option<PathBuf>,
+    /// Target name -> executable, for every binary built or found fresh.
+    executables: BTreeMap<String, PathBuf>,
 }
 
 fn cargo_pass(
     crate_dir: &Path,
     target_dir: &Path,
-    bin: &str,
-    args: &[&str],
+    args: &[String],
     keys: &BTreeSet<String>,
 ) -> Result<Pass> {
     let cargo = std::env::var_os("CARGO").unwrap_or_else(|| "cargo".into());
@@ -256,7 +473,7 @@ fn cargo_pass(
 
     let mut module_errors: BTreeMap<String, Vec<String>> = BTreeMap::new();
     let mut unattributed: Vec<String> = Vec::new();
-    let mut runner = None;
+    let mut executables = BTreeMap::new();
 
     for line in stdout.lines() {
         let line = line.trim();
@@ -280,7 +497,16 @@ fn cargo_pass(
                     .trim_end()
                     .to_string();
                 match attribute(message, keys) {
-                    Some(key) => module_errors.entry(key).or_default().push(rendered),
+                    Some(key) => {
+                        // rustc drops a repeated diagnostic only when it is
+                        // identical, help included, so two that differ only
+                        // in what `isolate` removes come through. Keep one.
+                        let isolated = isolate(&rendered, &key, keys);
+                        let diags = module_errors.entry(key).or_default();
+                        if !diags.contains(&isolated) {
+                            diags.push(isolated);
+                        }
+                    }
                     // rustc's trailing "aborting due to N previous errors"
                     // and friends carry no spans and no information; don't
                     // mistake them for harness bugs.
@@ -288,9 +514,10 @@ fn cargo_pass(
                     None => unattributed.push(rendered),
                 }
             }
-            Some("compiler-artifact") if msg["target"]["name"].as_str() == Some(bin) => {
-                if let Some(exe) = msg.get("executable").and_then(|e| e.as_str()) {
-                    runner = Some(PathBuf::from(exe));
+            Some("compiler-artifact") => {
+                let name = msg["target"]["name"].as_str();
+                if let (Some(name), Some(exe)) = (name, msg.get("executable").and_then(|e| e.as_str())) {
+                    executables.insert(name.to_string(), PathBuf::from(exe));
                 }
             }
             _ => {}
@@ -311,7 +538,7 @@ fn cargo_pass(
         success: out.status.success(),
         status: out.status.to_string(),
         stderr,
-        runner,
+        executables,
     })
 }
 
@@ -383,6 +610,94 @@ fn is_summary_error(message: &serde_json::Value) -> bool {
             || text.starts_with("For more information"))
 }
 
+/// Remove what a rendered diagnostic says about the modules that share its
+/// crate, so that a module's diagnostic is the same whichever chunk holds
+/// it:
+///
+/// - help and note sections that name another module, such as "consider
+///   importing" suggestions (`use crate::g_other::Foo;`) and enum variant
+///   suggestions;
+/// - "consider importing" sections that end in "and N other candidates",
+///   which may count other modules' items;
+/// - lists of "the following other types implement trait", which end in a
+///   count of every implementing type in scope, the crate's included;
+/// - the notes naming the file a long type name was written to, which is
+///   named for the crate;
+/// - "you might be missing a type parameter", which rustc offers for an
+///   unresolved name only when no module has an item to import.
+///
+/// rustc also qualifies a type with its module (`g_abc::Root`) only when
+/// another module of the crate has an item of the same name, so the module's
+/// own prefix is removed.
+fn isolate(rendered: &str, key: &str, keys: &BTreeSet<String>) -> String {
+    let lines: Vec<&str> = rendered.lines().collect();
+    let mut out: Vec<&str> = Vec::new();
+    let mut dropped_last = false;
+    let mut start = 0;
+    while start < lines.len() {
+        let end = (start + 1..lines.len()).find(|&i| starts_section(lines[i])).unwrap_or(lines.len());
+        let section = &lines[start..end];
+        // The first section is the error itself.
+        dropped_last = start > 0 && depends_on_batch(section, key, keys);
+        if !dropped_last {
+            out.extend_from_slice(section);
+        }
+        start = end;
+    }
+    // rustc separates sections with an empty gutter line, which is left
+    // trailing when the last section is dropped.
+    if dropped_last {
+        while out.last().is_some_and(|l| l.trim() == "|") {
+            out.pop();
+        }
+    }
+    strip_module_prefix(&out.join("\n"), key)
+}
+
+/// A child diagnostic: `help:` or `note:` at the left margin when it has a
+/// source snippet, or after `=` in the gutter when it doesn't.
+fn starts_section(line: &str) -> bool {
+    line.starts_with("help:")
+        || line.starts_with("note:")
+        || line.trim_start().starts_with("= help:")
+        || line.trim_start().starts_with("= note:")
+}
+
+fn depends_on_batch(section: &[&str], key: &str, keys: &BTreeSet<String>) -> bool {
+    let first = section[0].trim_start();
+    if first.starts_with("= help: the following other types implement trait")
+        || first.starts_with("help: you might be missing a type parameter")
+        || first.contains("the full name for the type has been written to")
+        || first.contains("consider using `--verbose` to print the full type name")
+    {
+        return true;
+    }
+    if first.starts_with("help: consider importing") && section.iter().any(|l| l.contains("other candidates")) {
+        return true;
+    }
+    section.iter().any(|line| {
+        line.split(|c: char| !(c.is_ascii_alphanumeric() || c == '_')).any(|word| word != key && keys.contains(word))
+    })
+}
+
+/// `g_abc::Root` -> `Root` for the module's own key, except in a path that
+/// starts before it (`crate::g_abc::Root`).
+fn strip_module_prefix(text: &str, key: &str) -> String {
+    let prefix = format!("{key}::");
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(i) = rest.find(&prefix) {
+        let before = rest[..i].chars().next_back();
+        out.push_str(&rest[..i]);
+        if before.is_some_and(|c| c.is_ascii_alphanumeric() || c == '_' || c == ':') {
+            out.push_str(&prefix);
+        }
+        rest = &rest[i + prefix.len()..];
+    }
+    out.push_str(rest);
+    out
+}
+
 fn is_ident(s: &str) -> bool {
     !s.is_empty()
         && !s.starts_with(|c: char| c.is_ascii_digit())
@@ -443,57 +758,84 @@ fn tail(s: &str, max: usize) -> String {
     format!("... (truncated)\n{}", &s[start..])
 }
 
-fn write_main(crate_dir: &Path, alive: &BTreeSet<String>) -> Result<()> {
-    let mut s = String::from(MAIN_PRELUDE);
+/// A chunk's crate root: the worker, with a module and a dispatch table
+/// entry per live module.
+fn write_chunk_root(src: &Path, index: usize, chunk: &Chunk, alive: &BTreeSet<String>) -> Result<()> {
+    let live: Vec<&String> = chunk.keys.iter().filter(|k| alive.contains(*k)).collect();
+    let mut s = String::from(WORKER_PRELUDE);
     s.push_str("mod crashguard {\n");
     s.push_str(CRASHGUARD);
     s.push_str("}\n\n");
-    for key in alive {
+    for key in &live {
         s.push_str(&format!("mod {key};\n"));
     }
     s.push_str("\nstatic MODULES: &[(&str, Check)] = &[\n");
-    for key in alive {
+    for key in &live {
         s.push_str(&format!("    (\"{key}\", {key}::{CHECK_FN}),\n"));
     }
     s.push_str("];\n");
-    s.push_str(MAIN_BODY);
-    std::fs::write(crate_dir.join("src").join("main.rs"), s)?;
+    s.push_str(WORKER_BODY);
+    write_if_changed(&src.join(Chunk::root(index)), &s)
+}
+
+/// Copy `from` to `to`, creating the directory. The old file is removed
+/// first: rewriting an executable in place fails on Linux while it runs
+/// (ETXTBSY) and gets it killed at its next launch on macOS (the kernel
+/// caches its code signature by inode).
+fn copy_file(from: &Path, to: &Path) -> Result<()> {
+    if let Some(parent) = to.parent() {
+        std::fs::create_dir_all(parent).with_context(|| format!("creating {}", parent.display()))?;
+    }
+    match std::fs::remove_file(to) {
+        Err(e) if e.kind() != std::io::ErrorKind::NotFound => {
+            return Err(e).with_context(|| format!("removing {}", to.display()));
+        }
+        _ => {}
+    }
+    std::fs::copy(from, to).with_context(|| format!("copying {} to {}", from.display(), to.display()))?;
     Ok(())
 }
 
-/// The batch crate's manifest. `extra_deps` is the generator's
-/// `batch-deps.toml` (lines for the `[dependencies]` table), so each
-/// generator declares what its own output needs.
-fn cargo_toml(bin: &str, extra_deps: &str) -> String {
-    format!(
-        r#"[package]
-name = "conformance-batch"
-version = "0.0.0"
-edition = "2021"
-publish = false
-
-# Keep this crate out of any enclosing workspace.
-[workspace]
-
-[[bin]]
-name = "{bin}"
-path = "src/main.rs"
-
-[dependencies]
-serde = {{ version = "1", features = ["derive"] }}
-serde_json = {{ version = "1", features = ["float_roundtrip"] }}
-regress = "0.12"
-chrono = {{ version = "0.4", features = ["serde"] }}
-uuid = {{ version = "1", features = ["serde"] }}
-{extra_deps}
-{CARGO_TOML_TAIL}"#
-    )
+/// Write `contents` unless the file already holds exactly that. Cargo
+/// decides freshness by modification time, so an unchanged file keeps its
+/// chunk fresh.
+fn write_if_changed(path: &Path, contents: &str) -> Result<()> {
+    if std::fs::read(path).is_ok_and(|old| old == contents.as_bytes()) {
+        return Ok(());
+    }
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent).with_context(|| format!("creating {}", parent.display()))?;
+    }
+    std::fs::write(path, contents).with_context(|| format!("writing {}", path.display()))
 }
 
-const CARGO_TOML_TAIL: &str = r#"
-# Generated code is noisy by construction; none of it is our problem.
-[lints.rust]
-warnings = "allow"
+/// Remove every entry of `dir` whose name is not in `wanted`.
+fn remove_unwanted(dir: &Path, wanted: &BTreeSet<String>) -> Result<()> {
+    let Ok(entries) = std::fs::read_dir(dir) else {
+        return Ok(());
+    };
+    for entry in entries {
+        let entry = entry?;
+        if wanted.contains(entry.file_name().to_string_lossy().as_ref()) {
+            continue;
+        }
+        let path = entry.path();
+        if entry.file_type()?.is_dir() {
+            std::fs::remove_dir_all(&path)
+        } else {
+            std::fs::remove_file(&path)
+        }
+        .with_context(|| format!("removing {}", path.display()))?;
+    }
+    Ok(())
+}
+
+/// The batch workspace's manifest: the runner and every chunk are members,
+/// and profiles can only be set here.
+const WORKSPACE_TOML: &str = r#"# Keep this workspace out of any enclosing one.
+[workspace]
+resolver = "2"
+members = ["runner", "chunks/*"]
 
 [profile.dev]
 opt-level = 0
@@ -509,31 +851,109 @@ opt-level = 0
 debug = false
 "#;
 
-const MAIN_PRELUDE: &str = r#"#![allow(warnings)]
-//! Generated by typify-conformance. See src/runner.rs for the protocol.
+/// The dependencies every member declares. `extra_deps` is the generator's
+/// `batch-deps.toml` (lines for the `[dependencies]` table), so each
+/// generator declares what its own output needs.
+fn dependencies(extra_deps: &str) -> String {
+    format!(
+        r#"[dependencies]
+serde = {{ version = "1", features = ["derive"] }}
+serde_json = {{ version = "1", features = ["float_roundtrip"] }}
+regress = "0.12"
+chrono = {{ version = "0.4", features = ["serde"] }}
+uuid = {{ version = "1", features = ["serde"] }}
+{extra_deps}
+"#
+    )
+}
+
+/// Generated code is noisy by construction; none of it is our problem.
+const LINTS: &str = r#"
+[lints.rust]
+warnings = "allow"
+"#;
+
+fn chunk_toml(bin: &str, index: usize, src: &Path, extra_deps: &str) -> String {
+    format!(
+        r#"[package]
+name = "{}"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "{}"
+path = {}
+
+{}{LINTS}"#,
+        Chunk::package(bin, index),
+        Chunk::package(bin, index),
+        toml_string(&src.join(Chunk::root(index))),
+        dependencies(extra_deps)
+    )
+}
+
+/// A path as a TOML basic string.
+fn toml_string(path: &Path) -> String {
+    serde_json::to_string(&path.to_string_lossy()).expect("a string serializes")
+}
+
+/// The runner reads the case data as raw JSON text and hands it on
+/// unparsed, so it needs nothing the chunks' features could change.
+fn runner_toml(bin: &str) -> String {
+    format!(
+        r#"[package]
+name = "{RUNNER_PACKAGE}"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "{bin}"
+path = "../src/main.rs"
+
+[dependencies]
+serde = {{ version = "1", features = ["derive"] }}
+serde_json = {{ version = "1", features = ["raw_value"] }}
+"#
+    )
+}
+
+const WORKER_PRELUDE: &str = r#"#![allow(warnings)]
+//! Generated by rust-batch: one chunk's worker. The batch's runner sends a
+//! case per line on stdin, `{"i": <index>, "key": <key>, "data": <data>}`,
+//! and the worker answers each with the runner protocol's case line.
 
 type Check = fn(::serde_json::Value) -> ::std::result::Result<(), ::std::string::String>;
 
 "#;
 
-const MAIN_BODY: &str = r#"
+const WORKER_BODY: &str = r#"
 static PANIC_MESSAGE: ::std::sync::Mutex<Option<String>> = ::std::sync::Mutex::new(None);
+
+mod watchdog {
+    unsafe extern "C" {
+        fn getppid() -> i32;
+        fn _exit(code: i32) -> !;
+    }
+
+    /// Exit once the runner is gone. A worker stuck in a case doesn't read
+    /// stdin, so it would outlive a runner the harness killed for timing
+    /// out, holding the harness's stderr pipe open.
+    pub fn install() {
+        let parent = unsafe { getppid() };
+        ::std::thread::spawn(move || loop {
+            ::std::thread::sleep(::std::time::Duration::from_millis(200));
+            if unsafe { getppid() } != parent {
+                unsafe { _exit(1) }
+            }
+        });
+    }
+}
 
 fn main() {
     crashguard::install();
-    let args: Vec<String> = ::std::env::args().collect();
-    if args.len() != 3 {
-        eprintln!("usage: runner <cases.json> <start-index>");
-        ::std::process::exit(2);
-    }
-    let text = ::std::fs::read_to_string(&args[1]).expect("read cases file");
-    let start: usize = args[2].parse().expect("parse start index");
-    let cases: Vec<::serde_json::Value> = ::serde_json::from_str(&text).expect("parse cases file");
-
-    // We got far enough to run cases; anything that kills us from here on
-    // is a case's fault, not a setup problem. (println! flushes on the
-    // newline, so this survives an abort on the very first case.)
-    println!("{}", ::serde_json::json!({ "ready": start }));
+    watchdog::install();
 
     // Capture panic messages instead of letting the default hook write to
     // stderr; the harness only reads stdout.
@@ -552,11 +972,15 @@ fn main() {
         *PANIC_MESSAGE.lock().unwrap_or_else(|e| e.into_inner()) = Some(message);
     }));
 
-    use ::std::io::Write;
+    use ::std::io::{BufRead, Write};
     let stdout = ::std::io::stdout();
-    for (i, case) in cases.iter().enumerate().skip(start) {
-        let key = case["key"].as_str().unwrap_or("").to_string();
-        let data = case["data"].clone();
+    println!("{}", ::serde_json::json!({ "ready": 0 }));
+    for line in ::std::io::stdin().lock().lines() {
+        let Ok(line) = line else { break };
+        let request: ::serde_json::Value = ::serde_json::from_str(&line).expect("parse request");
+        let i = request["i"].clone();
+        let key = request["key"].as_str().unwrap_or("").to_string();
+        let data = request["data"].clone();
         let outcome = match MODULES.iter().find(|(k, _)| *k == key) {
             Some((_, check)) => run_one(*check, data),
             None => ::serde_json::json!({ "panic": "module not compiled" }),
@@ -640,8 +1064,9 @@ mod tests {
 
     /// Drive the runner once from `start`, returning its parsed stdout
     /// lines and whether it exited cleanly.
-    fn run_from(runner: &Path, cases: &Path, start: usize) -> (Vec<serde_json::Value>, bool) {
-        let mut child = Command::new(runner)
+    fn run_from(runner: &[PathBuf], cases: &Path, start: usize) -> (Vec<serde_json::Value>, bool) {
+        let mut child = Command::new(&runner[0])
+            .args(&runner[1..])
             .arg(cases)
             .arg(start.to_string())
             .stdout(Stdio::piped())
@@ -678,8 +1103,8 @@ mod tests {
             }
             other => panic!("expected g_bad to fail to compile, got {other:?}"),
         }
-        let runner_bin = batch.runner.clone().expect("runner binary");
-        assert!(runner_bin.exists(), "{} does not exist", runner_bin.display());
+        let runner_bin = batch.runner.clone();
+        assert!(runner_bin[0].exists(), "{} does not exist", runner_bin[0].display());
 
         let case = |key: &str, data: serde_json::Value| serde_json::json!({ "key": key, "data": data });
         let cases = vec![
@@ -748,8 +1173,191 @@ mod tests {
                 other => panic!("expected {key} to fail to compile, got {other:?}"),
             }
         }
-        assert!(batch.runner.expect("runner binary").exists());
+        assert!(batch.runner[0].exists());
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// One module per chunk and one chunk for all must agree on every
+    /// outcome, diagnostics included, and the runner must reach modules in
+    /// every chunk.
+    #[test]
+    fn chunking_does_not_change_outcomes() {
+        let dir = std::env::temp_dir().join(format!("rust-batch-chunks-{}", std::process::id()));
+        let target_dir = dir.join("target");
+        let inputs = vec![
+            mk("g_ok", "#[derive(::serde::Deserialize)]\npub struct Root {\n    pub a: i64,\n}\n", "Root"),
+            mk("g_foo", "#[derive(::serde::Deserialize)]\npub struct Foo {\n    pub b: i64,\n}\n", "Foo"),
+            mk(
+                "g_uses_foo",
+                "#[derive(::serde::Deserialize)]\npub struct Root {\n    pub foo: Option<Foo>,\n}\n",
+                "Root",
+            ),
+            mk("g_builtin", "", "i64"),
+            // Output without a newline runs into the worker's case line.
+            mk(
+                "g_noisy",
+                "pub struct Root;\n\
+                 impl<'de> ::serde::Deserialize<'de> for Root {\n\
+                 fn deserialize<D: ::serde::Deserializer<'de>>(_: D) -> ::std::result::Result<Self, D::Error> { print!(\"noise\"); Ok(Root) }\n\
+                 }\n",
+                "Root",
+            ),
+        ];
+        let one = compile_batch_with(
+            &dir.join("one"),
+            &target_dir,
+            &inputs,
+            "",
+            Limits { chunk_weight: 1000, chunks_per_wave: 4 },
+        )
+        .expect("compile one chunk");
+        let many = compile_batch_with(
+            &dir.join("many"),
+            &target_dir,
+            &inputs,
+            "",
+            Limits { chunk_weight: 1, chunks_per_wave: 2 },
+        )
+        .expect("compile many chunks");
+        assert_eq!(one.outcomes, many.outcomes);
+        match &many.outcomes["g_uses_foo"] {
+            CompileOutcome::Fail(text) => {
+                assert!(text.contains("--> src/g_uses_foo.rs"), "unexpected diagnostic: {text}");
+                assert!(!text.contains("g_foo"), "diagnostic names a batch-mate: {text}");
+            }
+            other => panic!("expected g_uses_foo to fail to compile, got {other:?}"),
+        }
+
+        let case = |key: &str, data: serde_json::Value| serde_json::json!({ "key": key, "data": data });
+        let cases = vec![
+            case("g_ok", serde_json::json!({ "a": 1 })),
+            case("g_foo", serde_json::json!({ "b": 2 })),
+            case("g_builtin", serde_json::json!("x")),
+            case("g_noisy", serde_json::json!(null)),
+        ];
+        let cases_path = dir.join("cases.json");
+        std::fs::write(&cases_path, serde_json::to_vec(&cases).unwrap()).unwrap();
+        let (lines, ok) = run_from(&many.runner, &cases_path, 0);
+        assert!(ok);
+        assert_eq!(lines[1]["case"]["r"], serde_json::json!("accept"));
+        assert_eq!(lines[2]["case"]["r"], serde_json::json!("accept"));
+        assert!(lines[3]["case"]["r"].get("reject").is_some(), "{:?}", lines[3]);
+        assert_eq!(lines[4]["case"], serde_json::json!({ "i": 3, "r": "accept" }));
+
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Two batches sharing a target dir each build their own chunks, though
+    /// their chunks sit at the same path relative to each workspace.
+    #[test]
+    fn batches_do_not_share_chunks() {
+        let dir = std::env::temp_dir().join(format!("rust-batch-shared-{}", std::process::id()));
+        let target_dir = dir.join("target");
+        let first = vec![mk("g_first", "", "i64")];
+        let second = vec![mk("g_second", "", "bool")];
+        let a = compile_batch(&dir.join("a"), &target_dir, &first, "").expect("compile first batch");
+        assert_eq!(a.outcomes["g_first"], CompileOutcome::Ok);
+        let b = compile_batch(&dir.join("b"), &target_dir, &second, "").expect("compile second batch");
+        assert_eq!(b.outcomes["g_second"], CompileOutcome::Ok);
+
+        let cases = vec![serde_json::json!({ "key": "g_second", "data": true })];
+        let cases_path = dir.join("cases.json");
+        std::fs::write(&cases_path, serde_json::to_vec(&cases).unwrap()).unwrap();
+        let (lines, ok) = run_from(&b.runner, &cases_path, 0);
+        assert!(ok);
+        assert_eq!(lines[1]["case"]["r"], serde_json::json!("accept"));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn plan_and_waves() {
+        let derives = |n: usize| "#[derive(Debug)]\n".repeat(n);
+        let sources = [derives(2), derives(2), derives(9), derives(0), derives(1)];
+        let modules: BTreeMap<&str, &str> =
+            ["g_a", "g_b", "g_c", "g_d", "g_e"].into_iter().zip(sources.iter().map(String::as_str)).collect();
+        let chunks = plan_chunks(&modules, 6);
+        let keys: Vec<Vec<&str>> = chunks.iter().map(|c| c.keys.iter().map(String::as_str).collect()).collect();
+        assert_eq!(keys, vec![vec!["g_a", "g_b"], vec!["g_c"], vec!["g_d", "g_e"]]);
+        assert_eq!(chunks.iter().map(|c| c.weight).collect::<Vec<_>>(), vec![6, 10, 3]);
+
+        let all: BTreeSet<usize> = (0..chunks.len()).collect();
+        let limits = Limits { chunk_weight: 6, chunks_per_wave: 2 };
+        assert_eq!(waves(&chunks, &all, limits), vec![vec![0], vec![1], vec![2]]);
+        let limits = Limits { chunk_weight: 6, chunks_per_wave: 3 };
+        assert_eq!(waves(&chunks, &all, limits), vec![vec![0, 1], vec![2]]);
+    }
+
+    #[test]
+    fn isolate_drops_batch_mates() {
+        let keys: BTreeSet<String> = ["g_own", "g_other"].into_iter().map(String::from).collect();
+        let rendered = "\
+error[E0425]: cannot find type `Foo` in this scope
+ --> src/g_own.rs:9:21
+  |
+9 |     pub foo: Option<Foo>,
+  |                     ^^^ not found in this scope
+  |
+help: consider importing one of these items
+  |
+3 + use crate::g_other::Foo;
+  |
+3 + use std::fmt::Foo;
+  |";
+        assert_eq!(
+            isolate(rendered, "g_own", &keys),
+            "\
+error[E0425]: cannot find type `Foo` in this scope
+ --> src/g_own.rs:9:21
+  |
+9 |     pub foo: Option<Foo>,
+  |                     ^^^ not found in this scope"
+        );
+
+        let rendered = "\
+error[E0277]: the trait bound `g_own::RootClass: serde::Serialize` is not satisfied
+  --> src/g_own.rs:3:24
+   |
+ 3 | #[derive(Serialize)]
+   |          ^^^^^^^^^ unsatisfied trait bound
+   |
+help: the trait `Serialize` is not implemented for `g_own::RootClass`
+  --> src/g_own.rs:21:1
+   |
+21 | pub struct RootClass {
+   | ^^^^^^^^^^^^^^^^^^^^
+   = note: for local types consider adding `#[derive(serde::Serialize)]` to your `g_own::RootClass` type
+   = help: the following other types implement trait `Serialize`:
+             &'a T
+             ()
+           and 16231 others
+   = note: the full name for the type has been written to '/x/y.long-type-1.txt'
+   = note: consider using `--verbose` to print the full type name to the console
+   = note: this error originates in the derive macro `Serialize`
+help: consider importing this struct
+  |
+1 + use std::fmt::Foo;
+  |";
+        assert_eq!(
+            isolate(rendered, "g_own", &keys),
+            "\
+error[E0277]: the trait bound `RootClass: serde::Serialize` is not satisfied
+  --> src/g_own.rs:3:24
+   |
+ 3 | #[derive(Serialize)]
+   |          ^^^^^^^^^ unsatisfied trait bound
+   |
+help: the trait `Serialize` is not implemented for `RootClass`
+  --> src/g_own.rs:21:1
+   |
+21 | pub struct RootClass {
+   | ^^^^^^^^^^^^^^^^^^^^
+   = note: for local types consider adding `#[derive(serde::Serialize)]` to your `RootClass` type
+   = note: this error originates in the derive macro `Serialize`
+help: consider importing this struct
+  |
+1 + use std::fmt::Foo;
+  |"
+        );
     }
 
     #[test]

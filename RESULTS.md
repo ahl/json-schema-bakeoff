@@ -8,25 +8,25 @@ Standard is the suite outside `optional/`, less the format cases tagged `format-
 
 | | Standard | Optional | Compound | Generated |
 |---|:---:|:---:|:---:|---|
-| [json-schema-rs 0.0.6+8032443](results/json-schema-rs-0.0.6-8032443/README.md) | 56.3% | 46.9% | 80.0% | 2026-11-22T03:39:29Z |
-| [jsonschema 0.60.2](results/jsonschema-0.60.2/README.md) [𝓥](#notes) | 100.0% | 65.3% | 100.0% | 2026-11-22T01:59:39Z |
-| [quicktype 26.0.0](results/quicktype-26.0.0-rust/README.md) | 40.0% | 14.3% | 0.0% | 2026-11-22T03:39:13Z |
-| [schemafy 0.6.0](results/schemafy-0.6.0/README.md) | 23.3% | 10.2% | 0.0% | 2026-11-22T02:41:27Z |
-| [typify 0.10.2](results/typify-0.10.2/README.md) | 28.1% | 28.6% | 20.0% | 2026-11-25T20:23:27Z |
+| [json-schema-rs 0.0.6+8032443](results/json-schema-rs-0.0.6-8032443/README.md) | 56.3% | 46.9% | 80.0% | 2026-12-01T04:31:58Z |
+| [jsonschema 0.60.2](results/jsonschema-0.60.2/README.md) [𝓥](#notes) | 100.0% | 65.3% | 100.0% | 2026-11-30T20:22:25Z |
+| [quicktype 26.0.0](results/quicktype-26.0.0-rust/README.md) | 40.0% | 14.3% | 0.0% | 2026-12-01T03:00:20Z |
+| [schemafy 0.6.0](results/schemafy-0.6.0/README.md) | 23.3% | 10.2% | 0.0% | 2026-12-01T04:53:56Z |
+| [typify 0.10.2](results/typify-0.10.2/README.md) | 28.1% | 28.6% | 20.0% | 2026-11-30T20:53:31Z |
 | [typify 0.10.1](results/typify-0.10.1/README.md) | 25.0% | 28.6% | 20.0% | 2026-11-22T01:57:31Z |
-| [typify 0.8.0](results/typify-0.8.0/README.md) | 24.6% | 24.5% | 20.0% | 2026-11-22T01:57:36Z |
+| [typify 0.8.0](results/typify-0.8.0/README.md) | 24.6% | 24.5% | 20.0% | 2026-12-01T02:57:44Z |
 
 ## Other languages
 
 | | Standard | Optional | Compound | Generated |
 |---|:---:|:---:|:---:|---|
-| [ajv 8.20.0 (js)](results/ajv-8.20.0/README.md) [𝓥](#notes) | 92.2% | 48.0% | 100.0% | 2026-11-22T02:30:50Z |
-| [go-jsonschema v0.24.1 (go)](results/go-jsonschema-v0.24.1/README.md) | 2.6% | 10.2% | 0.0% | 2026-11-22T03:50:44Z |
-| [json-schema-to-zod 2.8.1 + zod 4.6.7 (ts)](results/json-schema-to-zod-2.8.1-zod-4.6.7/README.md) | 32.0% | 22.4% | 80.0% | 2026-11-22T02:41:31Z |
-| [ogen v1.24.0 (go)](results/ogen-v1.24.0/README.md) | 19.1% | 25.5% | 80.0% | 2026-11-22T03:50:51Z |
-| [quicktype 26.0.0 (ts)](results/quicktype-26.0.0-typescript/README.md) | 43.0% | 14.3% | 40.0% | 2026-11-22T03:39:20Z |
-| [quicktype 26.0.0 (go)](results/quicktype-26.0.0-go/README.md) | 23.0% | 9.2% | 0.0% | 2026-11-22T03:39:16Z |
-| [typebox 0.34.52 + schema2typebox 1.7.8 (ts)](results/typebox-0.34.52-schema2typebox-1.7.8/README.md) | 10.9% | 15.3% | 100.0% | 2026-11-22T02:41:30Z |
+| [ajv 8.20.0 (js)](results/ajv-8.20.0/README.md) [𝓥](#notes) | 92.2% | 48.0% | 100.0% | 2026-11-30T20:22:39Z |
+| [go-jsonschema v0.24.1 (go)](results/go-jsonschema-v0.24.1/README.md) | 2.6% | 10.2% | 0.0% | 2026-11-30T22:25:12Z |
+| [json-schema-to-zod 2.8.1 + zod 4.6.7 (ts)](results/json-schema-to-zod-2.8.1-zod-4.6.7/README.md) | 32.0% | 22.4% | 80.0% | 2026-11-30T20:38:04Z |
+| [ogen v1.24.0 (go)](results/ogen-v1.24.0/README.md) | 19.1% | 25.5% | 80.0% | 2026-11-30T20:59:15Z |
+| [quicktype 26.0.0 (ts)](results/quicktype-26.0.0-typescript/README.md) | 43.0% | 14.3% | 40.0% | 2026-11-30T21:03:28Z |
+| [quicktype 26.0.0 (go)](results/quicktype-26.0.0-go/README.md) | 23.0% | 9.2% | 0.0% | 2026-11-30T21:02:45Z |
+| [typebox 0.34.52 + schema2typebox 1.7.8 (ts)](results/typebox-0.34.52-schema2typebox-1.7.8/README.md) | 10.9% | 15.3% | 100.0% | 2026-11-30T20:42:29Z |
 
 ## Upcoming
 
@@ -48,6 +48,26 @@ Cases the suite marks for features of the unreleased JSON Schema v1, run under d
 | [quicktype 26.0.0 (ts)](results/quicktype-26.0.0-typescript/README.md) | 16.0% | 🙈🙈🙈✅🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈❌✅🙈🙈✅✅🙈🚧🚧🙈🚧 |
 | [quicktype 26.0.0 (go)](results/quicktype-26.0.0-go/README.md) | 4.0% | 🙈🙈🙈✅🦀🙈🙈🙈🙈🦀🙈🦀🦀🦀❌🙈🦀🦀🦀🦀🦀🙈🙈🙈🙈 |
 | [typebox 0.34.52 + schema2typebox 1.7.8 (ts)](results/typebox-0.34.52-schema2typebox-1.7.8/README.md) | 0.0% | ❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌ |
+
+## SchemaStore
+
+Real-world schemas from [SchemaStore](https://github.com/SchemaStore/schemastore), one group per schema with its test and negative-test instance files as the cases. Pass is the share of schemas whose every case matched; Compiled is the share for which the tool produced code that compiled (for a validator, accepted the schema); Case match is the share of all instance files with the expected verdict. They are not part of the tables above.
+
+| | Schemas | Pass | Compiled | Case match |
+|---|---:|:---:|:---:|:---:|
+| [json-schema-rs 0.0.6+8032443](results/json-schema-rs-0.0.6-8032443/README.md) | 769 | 89.5% | 97.8% | 89.9% |
+| [jsonschema 0.60.2](results/jsonschema-0.60.2/README.md) [𝓥](#notes) | 769 | 98.4% | 100.0% | 99.0% |
+| [quicktype 26.0.0](results/quicktype-26.0.0-rust/README.md) | 769 | 69.2% | 96.1% | 67.7% |
+| [schemafy 0.6.0](results/schemafy-0.6.0/README.md) | 769 | 45.3% | 61.0% | 35.8% |
+| [typify 0.10.2](results/typify-0.10.2/README.md) | 769 | 48.4% | 52.1% | 30.2% |
+| [typify 0.8.0](results/typify-0.8.0/README.md) | 769 | 47.9% | 54.9% | 31.7% |
+| [ajv 8.20.0 (js)](results/ajv-8.20.0/README.md) [𝓥](#notes) | 769 | 97.4% | 100.0% | 99.4% |
+| [go-jsonschema v0.24.1 (go)](results/go-jsonschema-v0.24.1/README.md) | 769 | 45.6% | 70.1% | 39.5% |
+| [json-schema-to-zod 2.8.1 + zod 4.6.7 (ts)](results/json-schema-to-zod-2.8.1-zod-4.6.7/README.md) | 769 | 70.6% | 100.0% | 70.2% |
+| [ogen v1.24.0 (go)](results/ogen-v1.24.0/README.md) | 769 | 34.2% | 36.9% | 19.7% |
+| [quicktype 26.0.0 (ts)](results/quicktype-26.0.0-typescript/README.md) | 769 | 66.3% | 93.9% | 65.2% |
+| [quicktype 26.0.0 (go)](results/quicktype-26.0.0-go/README.md) | 769 | 59.7% | 96.2% | 58.5% |
+| [typebox 0.34.52 + schema2typebox 1.7.8 (ts)](results/typebox-0.34.52-schema2typebox-1.7.8/README.md) | 769 | 35.2% | 49.0% | 31.3% |
 
 ## The tools
 

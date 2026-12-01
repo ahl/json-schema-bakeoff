@@ -64,6 +64,17 @@ and restarts the worker at the next index. In the limit that degenerates to
 one invocation per schema, which is the per-schema fallback — but only for
 the schemas that actually crash. (On the full suite, none do.)
 
+The worker also stops itself, with a distinct exit status, once the memory
+the Go runtime holds passes 8 GiB, the limit the Rust supervisors use; the
+parent can't read a child's footprint on macOS without cgo. Six SchemaStore
+schemas (`accelerator.json` and five `kestra-*` versions) never finish, and
+some grow past 16 GiB before the timeout. A schema that reaches either limit
+records `exceeded 60 s or 8 GiB of memory; the generator process was killed`
+with no stderr, since which limit comes first and how much the tool printed
+by then depend on the machine. A worker stopped for memory after finishing
+other schemas is retried fresh, so memory left from earlier schemas never
+decides a verdict.
+
 ## Root naming
 
 The tool names the root type after the schema's **file name**, unless a

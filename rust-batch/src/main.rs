@@ -4,17 +4,17 @@
 //! Reads a JSON array of module keys on stdin. Each `<gen_dir>/<key>.rs` is
 //! a complete module that defines
 //! `pub fn __conformance_check(v: ::serde_json::Value) -> Result<(), String>`.
-//! Compiles them all as one crate under `<batch_dir>`, drops the ones rustc
-//! rejects, builds a runner over the survivors, and prints
-//! `{"outcomes": {key: "ok" | {"fail": diagnostic}}, "runner": [exe]}`
+//! Compiles them as chunks of a cargo workspace under `<batch_dir>`, drops
+//! the ones rustc rejects, builds a runner over the survivors, and prints
+//! `{"outcomes": {key: "ok" | {"fail": diagnostic}}, "runner": [exe, table]}`
 //! on stdout. The runner speaks the harness's JSON-lines protocol.
 //!
 //! If `<gen_dir>/batch-deps.toml` exists, its contents are appended to the
-//! batch crate's `[dependencies]` table, so a generator whose output needs
-//! more than serde/serde_json/regress/chrono/uuid declares it there (one
-//! `name = "version"` line per crate, written by its generate step).
+//! `[dependencies]` table of every batch crate, so a generator whose output
+//! needs more than serde/serde_json/regress/chrono/uuid declares it there
+//! (one `name = "version"` line per crate, written by its generate step).
 //!
-//! The crate's target dir is `$CARGO_TARGET_DIR` when set (the harness
+//! The workspace's target dir is `$CARGO_TARGET_DIR` when set (the harness
 //! points every generator at the repo's shared `target/`), else
 //! `<batch_dir>/target`.
 

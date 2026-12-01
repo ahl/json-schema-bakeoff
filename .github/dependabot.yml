@@ -48,12 +48,28 @@ updates:
       - dependency-name: github.com/atombender/go-jsonschema
       - dependency-name: github.com/ogen-go/ogen
 
-  # The test suite itself. A bump reruns every generator; the cache means
-  # only groups whose schema or cases changed are recomputed.
+  # The test suite and SchemaStore, both submodules. A bump reruns every
+  # generator; the cache means only groups whose schema or cases changed are
+  # recomputed. The suite moves slowly and its groups are small, so it is
+  # checked weekly.
   - package-ecosystem: gitsubmodule
     directory: "/"
     schedule:
       interval: weekly
+    allow:
+      - dependency-name: suite
+
+  # SchemaStore changes daily, and a bump recomputes every schema it touched
+  # for every generator, which is hours of runner time. Quarterly is plenty.
+  # Dependabot wants each entry's ecosystem, directory and target branch to
+  # be unique, so this one names the branch.
+  - package-ecosystem: gitsubmodule
+    directory: "/"
+    target-branch: main
+    schedule:
+      interval: quarterly
+    allow:
+      - dependency-name: schemastore
 
   # The harness's own dependencies, grouped: they don't change results.
   - package-ecosystem: cargo

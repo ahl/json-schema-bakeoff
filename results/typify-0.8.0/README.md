@@ -3,7 +3,7 @@
 The last typify release before the typespace rewrite. Same design center as
 0.10; it's here so the rewrite has something to be measured against.
 
-_generated 2026-11-22T01:57:36Z_
+_generated 2026-12-01T02:57:44Z_
 
 **133 of 540 standard groups pass (24.6%)**
 
@@ -730,4 +730,349 @@ Per group:
   - cases: disallows bar if foo != foo1 (accepted), disallows bar if foo is absent (accepted)
 - `proposals/propertyDependencies/unevaluatedProperties.json::propertyDependencies with unevaluatedProperties (v1)` — `accepted 'unevaluatedProperties doesn't consider propertyDependencies' though valid: false`
   - cases: unevaluatedProperties doesn't consider propertyDependencies (accepted), unevaluatedProperties doesn't see buz when foo2 is absent (accepted)
+
+## SchemaStore
+
+| ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Pass rate |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 368 | 27 | 24 | 3 | 0 | 21 | 60 | 266 | 769 | 47.9% |
+
+### Per-case match rate
+
+| Matched | Reached run | Rate (reached) | Total cases | Rate (all) |
+|---:|---:|---:|---:|---:|
+| 1253 | 1364 | 91.9% | 3954 | 31.7% |
+
+### Chart
+
+| File | ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Per group |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| schemastore/a* | 59 | 4 | 4 | 2 | 0 | 3 | 5 | 47 | 124 | 🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯✅✅✅✅✅✅🤯🤯✅✅🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯✅✅✅✅✅🤯🤯🤯✅🙈✅🦀✅✅✅✅✅✅🤯✅✅✅✅✅✅✅✅✅✅✅✅❌❌❌🙈🤪✅✅✅✅✅🤯✅🙈✅✅✅✅✅🤯🤯🦀❌🦀🤯✅🤯✅✅🤯❌🚧✅🙈✅✅✅✅🤯🤯✅🤪✅🤯🤯🤯🤯🚧✅🚧🤯🤯🤯🤯✅🚧✅✅✅ |
+| schemastore/b* | 18 | 3 | 0 | 0 | 0 | 1 | 5 | 10 | 37 | ❌🤯✅✅✅🤯✅🤯🤯🤯❌✅🙈✅🙈✅✅✅✅✅✅🤯🤯🤯❌🙈✅🤯🦀✅🤯✅✅✅✅❌❌ |
+| schemastore/c* | 27 | 0 | 1 | 0 | 0 | 3 | 8 | 18 | 57 | 🤯🤯✅🤯✅🤯✅✅✅🤯🤯❌✅✅🤯✅🤯🤯🤯🤯✅🤯✅🚧✅❌❌❌✅🤯❌🦀✅🤯✅🤯✅✅✅✅✅❌✅🤯❌✅🦀🤯✅✅✅✅🦀❌✅🤯✅ |
+| schemastore/d* | 34 | 0 | 2 | 0 | 0 | 1 | 1 | 8 | 46 | ✅✅🤯🤯🤯🚧✅🦀🤯✅❌✅✅✅✅✅✅✅✅✅🚧✅✅✅✅🤯✅✅✅🤯✅✅🤯✅✅✅✅✅✅✅✅🤯✅✅✅✅ |
+| schemastore/e* | 18 | 0 | 2 | 0 | 0 | 1 | 4 | 53 | 78 | ✅✅🚧✅🚧🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯✅✅✅🤯🤯🤯✅✅✅🤯🤯🤯🤯🤯🤯✅✅✅🤯✅🦀✅✅✅✅✅❌❌❌❌🤯🤯🤯🤯 |
+| schemastore/f* | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 7 | 10 | ✅🤯🤯✅🤯✅🤯🤯🤯🤯 |
+| schemastore/g* | 16 | 4 | 1 | 0 | 0 | 1 | 0 | 17 | 39 | ✅✅🤯🤯✅🤯🤯✅✅🦀✅✅🤯🤯🙈✅✅🙈✅🤯🤯🙈✅✅🤯🤯🤯🚧🤯🙈✅✅🤯🤯🤯🤯🤯✅✅ |
+| schemastore/h* | 14 | 1 | 0 | 0 | 0 | 1 | 3 | 3 | 22 | ✅✅🦀❌✅✅✅✅✅🤯🙈✅🤯✅✅❌✅✅✅🤯✅❌ |
+| schemastore/i* | 3 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 5 | ✅✅❌✅🤯 |
+| schemastore/j* | 8 | 2 | 0 | 0 | 0 | 0 | 3 | 7 | 20 | ✅🤯🤯❌🤯✅✅✅✅✅❌❌🤯🤯✅✅🤯🤯🙈🙈 |
+| schemastore/k* | 1 | 2 | 0 | 0 | 0 | 0 | 5 | 5 | 13 | 🤯🤯🤯❌❌❌❌❌🙈✅🤯🤯🙈 |
+| schemastore/l* | 12 | 1 | 0 | 0 | 0 | 0 | 7 | 1 | 21 | ✅❌❌✅✅✅✅❌❌❌✅✅❌❌🙈🤯✅✅✅✅✅ |
+| schemastore/m* | 21 | 4 | 2 | 0 | 0 | 1 | 1 | 17 | 46 | 🙈🙈🙈✅✅✅🤯🤯🤯✅🦀✅🙈✅🤯🤯✅🤯✅✅🤯🤯✅🤯🤯✅🤯🤯🚧✅🤯✅✅✅✅✅🤯✅✅✅🤯❌🚧🤯🤯✅ |
+| schemastore/n* | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 7 | 15 | ✅🤯✅🤯🤯🤯🤯🤯🤯✅✅✅✅✅✅ |
+| schemastore/o* | 11 | 3 | 0 | 0 | 0 | 0 | 0 | 1 | 15 | ✅✅✅✅🙈🙈✅✅✅🤯🙈✅✅✅✅ |
+| schemastore/p* | 21 | 0 | 2 | 0 | 0 | 3 | 8 | 15 | 49 | 🤯✅✅✅✅✅✅❌🤯✅🦀✅❌🤯✅✅❌✅✅❌🤯🤯🤯✅🤯✅🤯🤯❌✅❌🤯✅🤯❌🤯🦀🦀✅🚧✅🤯🚧✅✅✅🤯❌🤯 |
+| schemastore/q* | 2 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 4 | ✅❌🚧✅ |
+| schemastore/r* | 10 | 2 | 1 | 0 | 0 | 0 | 0 | 7 | 20 | ✅✅🤯✅🤯🤯✅🤯🤯🙈🤯✅🙈✅✅✅✅🚧✅🤯 |
+| schemastore/s* | 40 | 1 | 2 | 0 | 0 | 1 | 4 | 8 | 56 | ✅✅✅✅🚧✅✅✅✅✅✅✅✅✅✅✅✅✅🚧✅🤯🤯🤯🤯✅🙈✅✅✅🦀🤯✅🤯✅❌❌✅✅✅✅🤯❌✅✅🤯✅✅✅✅✅✅✅❌✅✅✅ |
+| schemastore/t* | 21 | 0 | 1 | 1 | 0 | 2 | 3 | 17 | 45 | ✅✅🦀❌✅✅🤯🤯🤯✅🤯✅🚧✅🤯✅✅✅✅✅🤯✅✅🤯🤯🤯✅✅❌❌🤯🤯🦀🤯✅✅🤯✅🤪✅✅🤯🤯🤯🤯 |
+| schemastore/u* | 4 | 0 | 1 | 0 | 0 | 0 | 1 | 3 | 9 | ✅🚧🤯✅✅✅🤯❌🤯 |
+| schemastore/v* | 9 | 0 | 2 | 0 | 0 | 0 | 0 | 4 | 15 | ✅✅🤯🚧✅✅🤯🤯🤯✅✅✅✅🚧✅ |
+| schemastore/w* | 6 | 0 | 0 | 0 | 0 | 3 | 0 | 3 | 12 | 🤯✅🤯🤯✅✅✅🦀🦀🦀✅✅ |
+| schemastore/x* | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 🤯 |
+| schemastore/y* | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 4 | ✅🤯✅🤯 |
+| schemastore/z* | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 4 | 6 | 🤯🤯🤯🚧🤯🚧 |
+| **Total** | **368** | **27** | **24** | **3** | **0** | **21** | **60** | **266** | **769** |  |
+
+### Failures
+
+#### 🤯 `generation_panic` (266)
+
+94 distinct first-line errors; most common:
+
+- **78×** `not implemented: if/then/else schemas are not supported: {`
+- **55×** `not yet implemented: unhandled not schema Object(`
+- **7×** `$ref # is missing at <registry>/typify-impl-0.8.0/src/convert.rs:1363`
+- **6×** `assertion failed: any_of.is_none() || one_of.is_none() at <registry>/typify-impl-0.8.0/src/merge.rs:312`
+- **5×** `called 'Option::unwrap()' on a 'None' value at <registry>/typify-impl-0.8.0/src/convert.rs:394`
+
+Per group:
+
+- `schemastore/abc-clinical-demand-forecast-1.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `assertion failed: any_of.is_none() || one_of.is_none() at <registry>/typify-impl-0.8.0/src/merge.rs:312`
+- `schemastore/abc-clinical-demand-forecast-2.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `assertion failed: any_of.is_none() || one_of.is_none() at <registry>/typify-impl-0.8.0/src/merge.rs:312`
+- `schemastore/abc-clinical-demand-forecast-3.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `assertion failed: any_of.is_none() || one_of.is_none() at <registry>/typify-impl-0.8.0/src/merge.rs:312`
+- `schemastore/abc-clinical-demand-forecast-4.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `assertion failed: any_of.is_none() || one_of.is_none() at <registry>/typify-impl-0.8.0/src/merge.rs:312`
+- `schemastore/abc-clinical-demand-forecast-5.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/abc-clinical-demand-forecast-5.1.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/abc-clinical-demand-forecast-5.2.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/abc-clinical-demand-forecast-5.3.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/abc-clinical-demand-forecast-6.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/abc-clinical-demand-forecast-6.1.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/abc-inventory-module-data-5.3.0.json::ABCInventoryModuleData JSON Schema (7)` — `$ref #/definitions/ABCBuildTransactionUserInputs/properties/dateOfExpiry is missing at <registry>/typify-impl-0.8.0/src/convert.rs:1363`
+- `schemastore/abc-inventory-module-data-5.4.0.json::ABCInventoryModuleData JSON Schema (7)` — `$ref #/definitions/ABCBuildTransactionUserInputs/properties/dateOfExpiry is missing at <registry>/typify-impl-0.8.0/src/convert.rs:1363`
+- `schemastore/abc-supply-plan-10.0.0.json::ABCSupplyPlan JSON Schema (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/abc-supply-plan-10.1.0.json::ABCSupplyPlan JSON Schema (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/abc-supply-plan-11.0.0.json::ABCSupplyPlan JSON Schema (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/abc-supply-plan-11.1.0.json::ABCSupplyPlan JSON Schema (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/abc-supply-plan-11.2.0.json::ABCSupplyPlan JSON Schema (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/abc-supply-plan-11.3.0.json::ABCSupplyPlan JSON Schema (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/abc-supply-plan-11.4.0.json::ABCSupplyPlan JSON Schema (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/abc-supply-plan-12.0.0.json::ABCSupplyPlan JSON Schema (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/abc-supply-plan-13.0.0.json::ABCSupplyPlan JSON Schema (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/abc-supply-plan-14.0.0.json::ABCSupplyPlan JSON Schema (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/abc-supply-plan-14.1.0.json::ABCSupplyPlan JSON Schema (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/abc-supply-plan-14.2.0.json::ABCSupplyPlan JSON Schema (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/abc-supply-plan-14.3.0.json::ABCSupplyPlan JSON Schema (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/abc-supply-plan-14.4.0.json::ABCSupplyPlan JSON Schema (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/abc-supply-plan-14.5.0.json::ABCSupplyPlan JSON Schema (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/abc-supply-plan-7.0.0.json::ABCSupplyPlan JSON Schema (7)` — `assertion failed: any_of.is_none() || one_of.is_none() at <registry>/typify-impl-0.8.0/src/merge.rs:312`
+- `schemastore/abc-supply-plan-8.0.0.json::ABCSupplyPlan JSON Schema (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/abc-supply-plan-9.0.0.json::ABCSupplyPlan JSON Schema (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/aiproj-1.0.json::aiproj (7)` — `assertion failed: any_of.is_none() || one_of.is_none() at <registry>/typify-impl-0.8.0/src/merge.rs:312`
+- `schemastore/allstar-config.json::allstar.yaml (7)` — `Failed to make unique variant names for [Etc/GMT+0,Etc/GMT+1,Etc/GMT+10,Etc/GMT+11,Etc/GMT+12,Etc/GMT+2,Etc/GMT+3,Etc/GMT+4,Etc/GMT+5,Etc/GMT+6,Etc/GMT+7,Etc/GM…`
+- `schemastore/anywork-ac-1.0.json::AnyWork Automation config (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/anywork-ac-1.1.json::AnyWork Automation Configuration schema (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/appsettings.json::JSON schema ASP.NET Core's appsettings.json file (7)` — `$ref #/definitions/Serilog/definitions/MethodCallReference is missing at <registry>/typify-impl-0.8.0/src/convert.rs:1363`
+- `schemastore/appveyor.json::JSON schema for AppVeyor CI configuration files (7)` — `not yet implemented: invalid (or unexpected) schema:`
+- `schemastore/asconfig-schema.json::JSON schema for asconfig.json (7)` — `called 'Option::unwrap()' on a 'None' value at <registry>/typify-impl-0.8.0/src/util.rs:588`
+- `schemastore/aurora-2.0.json::Aurora Agile Meta Framework (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/ava.json::AVA Config Schema (7)` — `multiple implied types for an un-typed enum {Boolean, String} [Bool(false), String("tsc")] at <registry>/typify-impl-0.8.0/src/convert.rs:2067`
+- `schemastore/azure-deviceupdate-import-manifest-4.0.json::JSON Schema for Azure Device Update for IoT Hub 'Import Manifest' version 4.0 (7)` — `external references are not supported: azure-deviceupdate-manifest-definitions-4.0.json#/definitions/filename at <registry>/typify-impl-0.8.0/src/convert.rs:135…`
+- `schemastore/azure-deviceupdate-import-manifest-5.0.json::JSON Schema for Azure Device Update for IoT Hub 'Import Manifest' version 5.0 (7)` — `external references are not supported: azure-deviceupdate-manifest-definitions-5.0.json#/definitions/filename at <registry>/typify-impl-0.8.0/src/convert.rs:135…`
+- `schemastore/azure-deviceupdate-update-manifest-4.json::JSON Schema for Azure Device Update for IoT Hub 'Update Manifest' version 4.0 (7)` — `external references are not supported: azure-deviceupdate-manifest-definitions-4.0.json#/definitions/compatibility at <registry>/typify-impl-0.8.0/src/convert.r…`
+- `schemastore/azure-deviceupdate-update-manifest-5.json::JSON Schema for Azure Device Update for IoT Hub 'Update Manifest' version 4.0 (7)` — `external references are not supported: azure-deviceupdate-manifest-definitions-5.0.json#/definitions/compatibility at <registry>/typify-impl-0.8.0/src/convert.r…`
+- `schemastore/azure-iot-edge-deployment-template-1.0.json::JSON schema for Azure IoT Edge Deployment Template version 1.0 (7)` — `external references are not supported: azure-iot-edge-deployment-1.0.json#/definitions/env at <registry>/typify-impl-0.8.0/src/convert.rs:1357`
+- `schemastore/azure-iot-edge-deployment-template-2.0.json::JSON schema for Azure IoT Edge Deployment Template version 2.0 (7)` — `external references are not supported: azure-iot-edge-deployment-2.0.json#/definitions/env at <registry>/typify-impl-0.8.0/src/convert.rs:1357`
+- `schemastore/azure-iot-edge-deployment-template-3.0.json::JSON schema for Azure IoT Edge Deployment Template version 3.0 (Edge Agent schema v1.1 + Edge Hub schema v1.1 ) (7)` — `external references are not supported: azure-iot-edgeagent-deployment-1.1.json#/definitions/moduleSettings/properties/image at <registry>/typify-impl-0.8.0/src/…`
+- `schemastore/azure-iot-edge-deployment-template-4.0.json::JSON schema for Azure IoT Edge Deployment Template version 4.0 (Edge Agent schema v1.1 + Edge Hub schema v1.2 ) (7)` — `external references are not supported: azure-iot-edgeagent-deployment-1.1.json#/definitions/moduleSettings/properties/image at <registry>/typify-impl-0.8.0/src/…`
+- `schemastore/bamboo-spec.json::Bamboo CI Specification (7)` — `$ref #/definitions/job/definitions/artifact is missing at <registry>/typify-impl-0.8.0/src/convert.rs:1363`
+- `schemastore/bigquery-table.json::bigquery-table (7)` — `not implemented: if/then/else schemas are not supported: {`
+- `schemastore/bitrise.json::bitrise (7)` — `external references are not supported: bitrise-step.json at <registry>/typify-impl-0.8.0/src/convert.rs:1357`
+- … and 216 more
+
+#### ❌ `generation_error` (60)
+
+16 distinct first-line errors; most common:
+
+- **43×** `value does not conform to the given schema`
+- **3×** `schema did not parse as schemars::schema::RootSchema: data did not match any variant of untagged enum Schema`
+- **1×** `invalid schema for DeployedCliPluginItem_Variant1: unhandled array validation ArrayValidation {`
+- **1×** `invalid schema for FileMapping_libraries: unhandled array validation ArrayValidation {`
+- **1×** `invalid schema for JsonSchemaForExpoSdk42AppManifestExpoPluginsItemSubtype1: unhandled array validation ArrayValidation {`
+
+Per group:
+
+- `schemastore/airlock-microgateway-3.0.json::airlock-microgateway-3.0 (7)` — `value does not conform to the given schema`
+- `schemastore/airlock-microgateway-3.1.json::airlock-microgateway-3.1 (7)` — `value does not conform to the given schema`
+- `schemastore/airlock-microgateway-3.2.json::airlock-microgateway-3.2 (7)` — `value does not conform to the given schema`
+- `schemastore/app-config.json::Application Configuration Schema (7)` — `schema did not parse as schemars::schema::RootSchema: data did not match any variant of untagged enum Schema`
+- `schemastore/asmdef.json::Unity Assembly Definition (7)` — `value does not conform to the given schema`
+- `schemastore/babelrc.json::JSON schema for Babel 6+ configuration files (7)` — `invalid schema for OptionsPluginsItem_Array: unhandled array validation ArrayValidation {`
+- `schemastore/bosh-bpm-config.json::bosh-bpm-config (7)` — `value does not conform to the given schema`
+- `schemastore/buf.plugin.json::buf.plugin.yaml (7)` — `value does not conform to the given schema`
+- `schemastore/bxci.schema-2.x.json::bxci.schema-2.x (7)` — `value does not conform to the given schema`
+- `schemastore/bxci.schema-3.x.json::bxci.schema-3.x (7)` — `value does not conform to the given schema`
+- `schemastore/chezmoi.json::chezmoi configuration (7)` — `value does not conform to the given schema`
+- `schemastore/claude-code-marketplace.json::Claude Code Plugin Marketplace (7)` — `value does not conform to the given schema`
+- `schemastore/claude-code-plugin-manifest.json::Claude Code Plugin Manifest (7)` — `value does not conform to the given schema`
+- `schemastore/claude-code-settings.json::Claude Code Settings (7)` — `value does not conform to the given schema`
+- `schemastore/cloud-sdk-pipeline-config-schema.json::SAP Cloud SDK pipeline_config JSON schema (7)` — `value does not conform to the given schema`
+- `schemastore/commitlintrc.json::commitlintrc (7)` — `invalid schema for Rule_Variant0: unhandled array validation ArrayValidation {`
+- `schemastore/compilerdefaults.json::compilerdefaults (7)` — `value does not conform to the given schema`
+- `schemastore/cryproj.json::CryProj schema (7)` — `value does not conform to the given schema`
+- `schemastore/deployed.json::deployed cli (7)` — `invalid schema for DeployedCliPluginItem_Variant1: unhandled array validation ArrayValidation {`
+- `schemastore/expo-42.0.0.json::JSON schema for Expo SDK 42 app manifest (7)` — `invalid schema for JsonSchemaForExpoSdk42AppManifestExpoPluginsItemSubtype1: unhandled array validation ArrayValidation {`
+- `schemastore/expo-46.0.0.json::JSON schema for Expo SDK 46 app manifest (7)` — `invalid schema for JsonSchemaForExpoSdk46AppManifestExpoPluginsItemSubtype1: unhandled array validation ArrayValidation {`
+- `schemastore/expo-52.0.0.json::expo-52.0.0 (7)` — `invalid schema for JsonSchemaForExpoSdk52AppManifestPluginsItemSubtype1: unhandled array validation ArrayValidation {`
+- `schemastore/expo-53.0.0.json::JSON schema for Expo SDK 53 app manifest (7)` — `invalid schema for JsonSchemaForExpoSdk53AppManifestExpoPluginsItemSubtype1: unhandled array validation ArrayValidation {`
+- `schemastore/haijun-code-plugin-manifest.json::Haijun Code Plugin Manifest (7)` — `value does not conform to the given schema`
+- `schemastore/host.json::JSON schema for Azure Functions host.json files (7)` — `value does not conform to the given schema`
+- `schemastore/hws-config.json::Hardware Sentry configuration file (7)` — `value does not conform to the given schema`
+- `schemastore/imgbotconfig.json::JSON Schema for configuration for ImgBot (7)` — `value does not conform to the given schema`
+- `schemastore/jest.json::jest (7)` — `invalid schema for RootCoverageReportersItem_Array: unhandled array validation ArrayValidation {`
+- `schemastore/jsconfig.json::JSON schema for a JavaScript project using TypeScript tooling (7)` — `value does not conform to the given schema`
+- `schemastore/jscpd.json::jscpd (7)` — `value does not conform to the given schema`
+- `schemastore/kestra-0.18.0.json::kestra-0.18.0 (7)` — `value does not conform to the given schema`
+- `schemastore/kestra-0.18.1.json::kestra-0.18.1 (7)` — `value does not conform to the given schema`
+- `schemastore/kestra-0.18.2.json::kestra-0.18.2 (7)` — `value does not conform to the given schema`
+- `schemastore/kestra-0.18.3.json::kestra-0.18.3 (7)` — `value does not conform to the given schema`
+- `schemastore/kestra-0.19.0.json::kestra-0.19.0 (7)` — `value does not conform to the given schema`
+- `schemastore/language-configuration.json::Language configuration (7)` — `invalid schema for charPair: unhandled array validation ArrayValidation {`
+- `schemastore/launchsettings.json::JSON schema for the Visual Studio LaunchSettings.json file. (7)` — `value does not conform to the given schema`
+- `schemastore/libman.json::JSON schema for client-side library config files (7)` — `invalid schema for FileMapping_libraries: unhandled array validation ArrayValidation {`
+- `schemastore/license-report-config.json::JSON schema for license report tool configuration file (2020-12)` — `value does not conform to the given schema`
+- `schemastore/linkinator-config.json::JSON schema for Linkinator (7)` — `value does not conform to the given schema`
+- `schemastore/liquibase-3.2.json::liquibase-3.2 (7)` — `value does not conform to the given schema`
+- `schemastore/liquibase.json::liquibase (7)` — `value does not conform to the given schema`
+- `schemastore/monika-config-schema.json::monika-config-schema (7)` — `value does not conform to the given schema`
+- `schemastore/pantsbuild-2.14.0.json::pantsbuild-2.14.0 (7)` — `value does not conform to the given schema`
+- `schemastore/pdm.json::JSON schema for PDM Python package manager configuration. https://pdm-project.org/latest/reference/configuration/ (7)` — `value does not conform to the given schema`
+- `schemastore/phrase.json::JSON schema for Phrase configuration files (7)` — `schema did not parse as schemars::schema::RootSchema: data did not match any variant of untagged enum Schema`
+- `schemastore/pm2-ecosystem.json::PM2 ecosystem config file (7)` — `value does not conform to the given schema`
+- `schemastore/pre-commit-hooks.json::pre-commit-hooks (7)` — `value does not conform to the given schema`
+- `schemastore/prettierrc.json::Schema for .prettierrc (7)` — `value does not conform to the given schema`
+- `schemastore/prometheus-alertmanager.json::prometheus-alertmanager (7)` — `invalid schema for RouteGroupBySubtype0: unhandled array validation ArrayValidation {`
+- … and 10 more
+
+#### 🦀 `compile_fail` (21)
+
+19 distinct first-line errors; most common:
+
+- **2×** `error[E0428]: the name 'Duration' is defined multiple times`
+- **2×** `error[E0428]: the name 'InstallModes' is defined multiple times`
+- **1×** `error[E0124]: field 'final_stats' is already declared`
+- **1×** `error[E0124]: field 'x' is already declared`
+- **1×** `error[E0277]: the trait bound 'CrucibleConfigurationEnvExtraKey: Eq' is not satisfied`
+
+Per group:
+
+- `schemastore/actionlint.json::actionlint configuration (7)` — `error[E0428]: the name 'PathConfig' is defined multiple times`
+- `schemastore/apibuilder.json::API Builder Schema (7)` — `error[E0428]: the name 'Annotation' is defined multiple times`
+- `schemastore/apple-app-site-association.json::Apple Universal Links Config (7)` — `error[E0124]: field 'x' is already declared`
+- `schemastore/bun-lock.json::Bun.lock file (7)` — `error[E0308]: mismatched types`
+- `schemastore/cloudbuild.json::Google Cloud Build build config file (7)` — `error[E0416]: identifier 'repository_project_id' is bound more than once in the same pattern`
+- `schemastore/component-detection-manifest.json::Component Detection manifest (7)` — `error[E0428]: the name 'Other' is defined multiple times`
+- `schemastore/crucible-code-schema.json::crucible configuration (7)` — `error[E0277]: the trait bound 'CrucibleConfigurationEnvExtraKey: Eq' is not satisfied`
+- `schemastore/dep-sync.json::dep_sync workspace manifest (7)` — `error[E0277]: the trait bound 'RelativePath: Default' is not satisfied`
+- `schemastore/esquio.json::JSON schema for Esquio configuration files (7)` — `error[E0428]: the name 'Esquio' is defined multiple times`
+- `schemastore/gematik-tiger.json::Tiger environment configuration (7)` — `error[E0428]: the name 'StoreTypeNullable' is defined multiple times`
+- `schemastore/haijun-code-marketplace.json::haijun-code-marketplace (7)` — `error[E0277]: the trait bound 'RootPluginsItemHooksVariant1Key: Eq' is not satisfied`
+- `schemastore/metricshub.json::metricshub (7)` — `error[E0277]: the trait bound 'Duration: Default' is not satisfied`
+- `schemastore/partial-pixi.json::'[tool.pixi]' for 'pyproject.toml' (7)` — `error[E0428]: the name 'Environment' is defined multiple times`
+- `schemastore/prometheus.rules.json::Prometheus Rules (7)` — `error[E0428]: the name 'Duration' is defined multiple times`
+- `schemastore/prometheus.rules.test.json::Prometheus Rules Test File (7)` — `error[E0428]: the name 'Duration' is defined multiple times`
+- `schemastore/sigrid-scope-file.schema.json::Sigrid scope configuration file (7)` — `error[E0428]: the name 'Component' is defined multiple times`
+- `schemastore/taurus.json::taurus (7)` — `error[E0124]: field 'final_stats' is already declared`
+- `schemastore/ttheme-work.json::ttheme work (7)` — `error[E0277]: the trait bound 'Site: Eq' is not satisfied`
+- `schemastore/winget-pkgs-installer-1.0.0.json::winget-pkgs-installer-1.0.0 (7)` — `error[E0428]: the name 'InstallModes' is defined multiple times`
+- `schemastore/winget-pkgs-locale-1.0.0.json::winget-pkgs-locale-1.0.0 (7)` — `error[E0428]: the name 'Tag' is defined multiple times`
+- `schemastore/winget-pkgs-singleton-1.0.0.json::winget-pkgs-singleton-1.0.0 (7)` — `error[E0428]: the name 'InstallModes' is defined multiple times`
+
+#### 🤪 `mixed` (3)
+
+- `schemastore/all-contributors.json::All Contributors configuration file (7)` — `test/all-contributors/commit-type.json: invalid type: string "code", expected struct ArrayOfContributionsMadeByTheContributorItem`
+  - cases: test/all-contributors/commit-type.json (rejected), test/all-contributors/complete.json (rejected), test/all-contributors/custom-contribution-type.json (rejected), negative_test/all-contributors/empty-contributions.json (accepted)
+- `schemastore/aws-cdk-appconfig-featureflags-1.0.0.json::aws-cdk-appconfig-featureflags-1.0.0 (7)` — `test/aws-cdk-appconfig-featureflags-1.0.0/aws-example.json: data did not match any variant of untagged enum AttributeDefinitionConstraints`
+  - cases: test/aws-cdk-appconfig-featureflags-1.0.0/aws-example.json (rejected), negative_test/aws-cdk-appconfig-featureflags-1.0.0/featureflags.appConfig.json (accepted)
+- `schemastore/typo3-form-definition.json::TYPO3 form definition (7)` — `test/typo3-form-definition/contact.form.yaml: data did not match any variant of untagged enum Typo3FormDefinitionFinishers`
+  - cases: test/typo3-form-definition/contact.form.yaml (rejected), negative_test/typo3-form-definition/type-wrong-case.yaml (accepted)
+
+#### 🚧 `false_reject` (24)
+
+24 distinct first-line errors; most common:
+
+- **1×** `test/aspire-8.0/AzureContainerApps.json: data did not match any variant of untagged enum RootResourcesValue`
+- **1×** `test/azure-devops-extension-manifest-1.0/azure-devops-extension-manifest-sample.json: missing field 'path'`
+- **1×** `test/azure-iot-edge-deployment-2.0/deployment.json: unknown field 'createOptions', expected 'image'`
+- **1×** `test/azure-iot-edgeagent-deployment-1.1/deployment.json: unknown field 'createOptions', expected 'image'`
+- **1×** `test/claude-code-keybindings/all-contexts.json: invalid type: string "app:interrupt", expected struct BindingValue`
+
+Per group:
+
+- `schemastore/aspire-8.0.json::aspire-8.0 (7)` — `test/aspire-8.0/AzureContainerApps.json: data did not match any variant of untagged enum RootResourcesValue`
+  - cases: test/aspire-8.0/AzureContainerApps.json (rejected), test/aspire-8.0/WithDockerfile.2.json (rejected), test/aspire-8.0/withdockerfile.json (rejected)
+- `schemastore/azure-devops-extension-manifest-1.0.json::azure-devops-extension-manifest-1.0 (7)` — `test/azure-devops-extension-manifest-1.0/azure-devops-extension-manifest-sample.json: missing field 'path'`
+  - cases: test/azure-devops-extension-manifest-1.0/azure-devops-extension-manifest-sample.json (rejected)
+- `schemastore/azure-iot-edge-deployment-2.0.json::JSON schema for Azure IoT Edge Deployment version 2.0 (7)` — `test/azure-iot-edge-deployment-2.0/deployment.json: unknown field 'createOptions', expected 'image'`
+  - cases: test/azure-iot-edge-deployment-2.0/deployment.json (rejected)
+- `schemastore/azure-iot-edgeagent-deployment-1.1.json::JSON schema for Azure IoT EdgeAgent Deployment version 1.1 (7)` — `test/azure-iot-edgeagent-deployment-1.1/deployment.json: unknown field 'createOptions', expected 'image'`
+  - cases: test/azure-iot-edgeagent-deployment-1.1/deployment.json (rejected)
+- `schemastore/claude-code-keybindings.json::Claude Code Keybindings (7)` — `test/claude-code-keybindings/all-contexts.json: invalid type: string "app:interrupt", expected struct BindingValue`
+  - cases: test/claude-code-keybindings/all-contexts.json (rejected), test/claude-code-keybindings/basic-bindings.json (rejected), test/claude-code-keybindings/chord-bindings.json (rejected), test/claude-code-keybindings/current-actions.json (rejected), test/claude-code-keybindings/unbind-and-command.json (rejected), test/claude-code-keybindings/with-schema.json (rejected)
+- `schemastore/debugsettings.json::JSON schema for the ASP.NET DebugSettings.json files. (7)` — `test/debugsettings/none.json: data did not match any variant of untagged enum Profile`
+  - cases: test/debugsettings/none.json (rejected)
+- `schemastore/docfx.json::DocFx configuration file (7)` — `test/docfx/aspnetcore.json: invalid type: sequence, expected struct FileMappingContent`
+  - cases: test/docfx/aspnetcore.json (rejected), test/docfx/docfx-seed.json (rejected), test/docfx/dotnet-docs.json (rejected)
+- `schemastore/elm.json::elm (7)` — `test/elm/elm.json: data did not match any variant of untagged enum Root`
+  - cases: test/elm/elm.json (rejected)
+- `schemastore/emmet.json::Emmet Snippets (7)` — `test/emmet/emmet.json: unknown field 'css', expected 'variables'`
+  - cases: test/emmet/emmet.json (rejected)
+- `schemastore/glamour-style.json::Glamour style (7)` — `test/glamour-style/glamour-style.json: unknown field '_metadata', expected one of 'block_quote', 'code', 'code_block', 'definition_description', 'definition_lis…`
+  - cases: test/glamour-style/glamour-style.json (rejected)
+- `schemastore/minecraft-tag.json::Minecraft Data Pack Tag (7)` — `test/minecraft-tag/default.json: data did not match any variant of untagged enum MinecraftDataPackTagValuesItem`
+  - cases: test/minecraft-tag/default.json (rejected)
+- `schemastore/mprocs-0.6.4.json::mprocs Configuration Schema (7)` — `test/mprocs-0.6.4/0004.yml: data did not match any variant of untagged enum ProcessConfiguration`
+  - cases: test/mprocs-0.6.4/0004.yml (rejected)
+- `schemastore/proxies.json::JSON schema for Azure Functions Proxies proxies.json files (7)` — `test/proxies/RequestResponseOverrides.json: unknown field 'backend.request.headers.myname', expected one of 'backend.request.headers.<HeaderName>', 'backend.req…`
+  - cases: test/proxies/RequestResponseOverrides.json (rejected), test/proxies/ResponseBodyAsArray.json (rejected)
+- `schemastore/pubspec.json::Pubspec (7)` — `test/pubspec/asset_transformer.yaml: invalid type: string "none", expected struct PubspecPublishTo`
+  - cases: test/pubspec/asset_transformer.yaml (rejected), test/pubspec/pubspec.yaml (rejected), test/pubspec/some_flutter_example.yaml (rejected)
+- `schemastore/quikrun.json::quikrun (7)` — `test/quikrun/quikrun.toml: invalid type: string "@cpp", expected struct CommandValue`
+  - cases: test/quikrun/quikrun.toml (rejected)
+- `schemastore/rust-toolchain.json::Schema for rust-toolchain.toml (7)` — `test/rust-toolchain/components-any-3782.toml: data did not match any variant of untagged enum SchemaForRustToolchainTomlToolchain`
+  - cases: test/rust-toolchain/components-any-3782.toml (rejected), test/rust-toolchain/rust-toolchain.json (rejected)
+- `schemastore/samtrc.json::samtrc (7)` — `test/samtrc/.samtrc.yaml: invalid type: string "recommended", expected struct RootExtends`
+  - cases: test/samtrc/.samtrc.yaml (rejected)
+- `schemastore/scarb.json::TomlManifest (2020-12)` — `test/scarb/Scarb.toml: invalid type: string "2.9.1", expected struct MaybeWorkspace4`
+  - cases: test/scarb/Scarb.toml (rejected)
+- `schemastore/tmlanguage.json::tmlanguage (7)` — `test/tmlanguage/grammar.tmlanguage.yaml: invalid type: string "comment.lang", expected struct Name`
+  - cases: test/tmlanguage/grammar.tmlanguage.yaml (rejected), test/tmlanguage/tmlanguage.json (rejected)
+- `schemastore/uds-bundle.json::uds-bundle (4)` — `test/uds-bundle/uds-bundle-exported-vars.yaml: invalid type: string "${COLOR}", expected a map`
+  - cases: test/uds-bundle/uds-bundle-exported-vars.yaml (rejected), test/uds-bundle/uds-bundle-helm-overrides.yaml (rejected)
+- `schemastore/vespertide-migration.json::MigrationPlan (7)` — `test/vespertide-migration/vespertide-migration.json: data did not match any variant of untagged enum ColumnType`
+  - cases: test/vespertide-migration/vespertide-migration.json (rejected)
+- `schemastore/vsix-publish.json::vsix-publish (7)` — `test/vsix-publish/example.json: invalid type: string "build", expected struct CategoriesItem`
+  - cases: test/vsix-publish/example.json (rejected)
+- `schemastore/zeropress-theme-runtime-0.7.json::ZeroPress Theme Manifest (Runtime v0.7) (2020-12)` — `test/zeropress-theme-runtime-0.7/full-manifest.json: invalid type: string "MIT", expected struct ZeroPressThemeManifestRuntimeV07License`
+  - cases: test/zeropress-theme-runtime-0.7/full-manifest.json (rejected), test/zeropress-theme-runtime-0.7/menu-depth.json (rejected), test/zeropress-theme-runtime-0.7/minimal.json (rejected)
+- `schemastore/zuul.json::Zuul Config Schema (7)` — `test/zuul/jobs.yaml: data did not match any variant of untagged enum ZuulConfigSchemaItem`
+  - cases: test/zuul/jobs.yaml (rejected)
+
+#### 🙈 `false_accept` (27)
+
+27 distinct first-line errors; most common:
+
+- **1×** `accepted 'negative_test/accelerator/accelerator-invalid-engine-strategy.yaml' though valid: false`
+- **1×** `accepted 'negative_test/algovoi-compliance-receipt-v1/empty-jurisdiction-flags.json' though valid: false`
+- **1×** `accepted 'negative_test/allstar-scorecard/invalid-sarif-type.yaml' though valid: false`
+- **1×** `accepted 'negative_test/attw/incompatible-source.json' though valid: false`
+- **1×** `accepted 'negative_test/bosh-deploy-config/exclude-only.yaml' though valid: false`
+
+Per group:
+
+- `schemastore/accelerator.json::accelerator (7)` — `accepted 'negative_test/accelerator/accelerator-invalid-engine-strategy.yaml' though valid: false`
+  - cases: negative_test/accelerator/accelerator-invalid-engine-strategy.yaml (accepted), negative_test/accelerator/accelerator-invalid-engine-transform-type.yaml (accepted), negative_test/accelerator/accelerator-invalid-include-ant-pattern.yaml (accepted)
+- `schemastore/algovoi-compliance-receipt-v1.json::AlgoVoi Compliance Receipt v1 (7)` — `accepted 'negative_test/algovoi-compliance-receipt-v1/empty-jurisdiction-flags.json' though valid: false`
+  - cases: negative_test/algovoi-compliance-receipt-v1/empty-jurisdiction-flags.json (accepted)
+- `schemastore/allstar-scorecard.json::Allstar Scorecard policy configuration (7)` — `accepted 'negative_test/allstar-scorecard/invalid-sarif-type.yaml' though valid: false`
+  - cases: negative_test/allstar-scorecard/invalid-sarif-type.yaml (accepted)
+- `schemastore/attw.json::attw configuration (7)` — `accepted 'negative_test/attw/incompatible-source.json' though valid: false`
+  - cases: negative_test/attw/incompatible-source.json (accepted)
+- `schemastore/bosh-deploy-config.json::bosh-deploy-config (7)` — `accepted 'negative_test/bosh-deploy-config/exclude-only.yaml' though valid: false`
+  - cases: negative_test/bosh-deploy-config/exclude-only.yaml (accepted), negative_test/bosh-deploy-config/include-and-exclude.yaml (accepted), negative_test/bosh-deploy-config/include-only.yaml (accepted), negative_test/bosh-deploy-config/invalid-flag-and-exclude.yaml (accepted), negative_test/bosh-deploy-config/invalid-flag-and-include.yaml (accepted), negative_test/bosh-deploy-config/invalid-flag-only.yaml (accepted), … and 1 more
+- `schemastore/bosh-ops-file.json::BOSH Ops File (7)` — `accepted 'negative_test/bosh-ops-file/replace-missing-value.yaml' though valid: false`
+  - cases: negative_test/bosh-ops-file/replace-missing-value.yaml (accepted)
+- `schemastore/buf.policy.json::buf.policy.yaml (7)` — `accepted 'negative_test/buf.policy/buf.policy.wrong-version.yaml' though valid: false`
+  - cases: negative_test/buf.policy/buf.policy.wrong-version.yaml (accepted)
+- `schemastore/github-cli-config.json::GitHub CLI configuration (7)` — `accepted 'negative_test/github-cli-config/unsupported-version.yml' though valid: false`
+  - cases: negative_test/github-cli-config/unsupported-version.yml (accepted)
+- `schemastore/github-funding.json::GitHub Funding (7)` — `accepted 'negative_test/github-funding/custom-array-bad-format.json' though valid: false`
+  - cases: negative_test/github-funding/custom-array-bad-format.json (accepted), negative_test/github-funding/custom-array-not-unique.json (accepted), negative_test/github-funding/custom-array-too-long.json (accepted), negative_test/github-funding/custom-array-too-short.json (accepted), negative_test/github-funding/custom-string-bad-format.json (accepted), negative_test/github-funding/github-array-empty-array.json (accepted), … and 2 more
+- `schemastore/github-prompt.json::GitHub Models prompt file (7)` — `accepted 'negative_test/github-prompt/empty-messages.json' though valid: false`
+  - cases: negative_test/github-prompt/empty-messages.json (accepted)
+- `schemastore/global.json::JSON schema for the .NET global configuration file (7)` — `accepted 'negative_test/global/rollforward-requires-version.json' though valid: false`
+  - cases: negative_test/global/rollforward-requires-version.json (accepted)
+- `schemastore/hatch.json::Hatch (7)` — `accepted 'negative_test/hatch/both-dev-mode-dirs-and-exact.toml' though valid: false`
+  - cases: negative_test/hatch/both-dev-mode-dirs-and-exact.toml (accepted), negative_test/hatch/both-vcs-and-static.toml (accepted), negative_test/hatch/try-redefining-pypi.toml (accepted)
+- `schemastore/jsontron-0.1.json::Jsontron 0.1 (2020-12)` — `accepted 'negative_test/jsontron-0.1/rules-empty-array.json' though valid: false`
+  - cases: negative_test/jsontron-0.1/rules-empty-array.json (accepted)
+- `schemastore/jsontron-0.2.json::Jsontron 0.2 (2020-12)` — `accepted 'negative_test/jsontron-0.2/rules-empty-array.json' though valid: false`
+  - cases: negative_test/jsontron-0.2/rules-empty-array.json (accepted)
+- `schemastore/kind-cluster.json::kind cluster configuration (7)` — `accepted 'negative_test/kind-cluster/invalid-kind.yaml' though valid: false`
+  - cases: negative_test/kind-cluster/invalid-kind.yaml (accepted)
+- `schemastore/kustomization.json::kustomization (7)` — `accepted 'negative_test/kustomization/3825.yml' though valid: false`
+  - cases: negative_test/kustomization/3825.yml (accepted)
+- `schemastore/litertlm_manifest.json::litertlm deployment manifest (7)` — `accepted 'negative_test/litertlm_manifest/empty-backends.json' though valid: false`
+  - cases: negative_test/litertlm_manifest/empty-backends.json (accepted)
+- `schemastore/madge.json::Madge configuration (7)` — `accepted 'negative_test/madge/dependency-filter-wrong-value.json' though valid: false`
+  - cases: negative_test/madge/dependency-filter-wrong-value.json (accepted), negative_test/madge/detective-options-wrong-type.json (accepted), negative_test/madge/exclude-regexp-invalid.json (accepted), negative_test/madge/exclude-regexp-wrong-type.json (accepted), negative_test/madge/graphviz-options-wrong-type.json (accepted)
+- `schemastore/maestro-flow.json::Maestro Flow (7)` — `accepted 'negative_test/maestro-flow/invalid-multi-key-command.yaml' though valid: false`
+  - cases: negative_test/maestro-flow/invalid-multi-key-command.yaml (accepted)
+- `schemastore/mail-servers-config.json::Mail Servers Configuration (7)` — `accepted 'negative_test/mail-servers-config/empty-object.json' though valid: false`
+  - cases: negative_test/mail-servers-config/empty-object.json (accepted)
+- `schemastore/mikrotik-mcp.json::MikroTik MCP configuration (7)` — `accepted 'negative_test/mikrotik-mcp/invalid-address.json' though valid: false`
+  - cases: negative_test/mikrotik-mcp/invalid-address.json (accepted), negative_test/mikrotik-mcp/invalid-approval-risk.json (accepted), negative_test/mikrotik-mcp/invalid-boolean.json (accepted), negative_test/mikrotik-mcp/invalid-credential-reference.json (accepted), negative_test/mikrotik-mcp/invalid-devices.json (accepted), negative_test/mikrotik-mcp/invalid-digest-hour.json (accepted), … and 6 more
+- `schemastore/okf-0.1.json::OKF Knowledge Graph (7)` — `accepted 'negative_test/okf-0.1/wrong-version.json' though valid: false`
+  - cases: negative_test/okf-0.1/wrong-version.json (accepted)
+- `schemastore/okf-0.2.json::OKF Knowledge Graph (7)` — `accepted 'negative_test/okf-0.2/wrong-version.json' though valid: false`
+  - cases: negative_test/okf-0.2/wrong-version.json (accepted)
+- `schemastore/opensrm.json::OpenSRM (7)` — `accepted 'negative_test/opensrm/invalid-kind.yaml' though valid: false`
+  - cases: negative_test/opensrm/invalid-kind.yaml (accepted), negative_test/opensrm/invalid-target.yaml (accepted)
+- `schemastore/replacement-transformer.json::Kustomize ReplacementTransformer (7)` — `accepted 'negative_test/replacement-transformer/wrong-kind.yaml' though valid: false`
+  - cases: negative_test/replacement-transformer/wrong-kind.yaml (accepted)
+- `schemastore/revola.json::Revola Configuration (7)` — `accepted 'negative_test/revola/preset.json' though valid: false`
+  - cases: negative_test/revola/preset.json (accepted)
+- `schemastore/sergen.json::Serenity Code Generator (sergen) Configuration (7)` — `accepted 'negative_test/sergen/unique-app-setting-files.json' though valid: false`
+  - cases: negative_test/sergen/unique-app-setting-files.json (accepted), negative_test/sergen/unique-include-foreign-fields.json (accepted), negative_test/sergen/unique-remove-foreign-fields.json (accepted)
 

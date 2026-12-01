@@ -9,7 +9,9 @@ publish = false
 anyhow = "1"
 clap = { version = "4", features = ["derive"] }
 hex = "0.4"
+saphyr-parser = "0.4.1"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["float_roundtrip", "arbitrary_precision"] }
 sha2 = "0.11"
 toml = "1.1"
+url = "2"

@@ -1,5 +1,7 @@
 # Build, test, lint, and prove the committed results are current: a rerun of
-# the fastest generator must be all cache hits with nothing to commit.
+# typify-0.10 must be all cache hits with nothing to commit. One generator is
+# enough, since a harness, suite or SchemaStore change that recomputes
+# records recomputes them for every generator.
 name: ci
 
 on:

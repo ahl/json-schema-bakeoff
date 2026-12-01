@@ -8,7 +8,7 @@ TypeBox needs a separate generator; this row uses schema2typebox, the one
 TypeBox's readme points at. Most of what it can't express becomes
 `Type.Unknown()`.
 
-_generated 2026-11-22T02:41:30Z_
+_generated 2026-11-30T20:42:29Z_
 
 **59 of 540 standard groups pass (10.9%)**
 
@@ -554,4 +554,437 @@ Per group:
 - `proposals/propertyDependencies/unevaluatedProperties.json::propertyDependencies with unevaluatedProperties (v1)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"properties":{"foo2":{}},"propertyDependencies":{"foo":{},"foo2":{"bar":{"propert…`
 - `unevaluatedItems.json::unevaluatedItems with $dynamicRef (v1)` — `ResolverError: Error reading "<repo>/generators/typebox/baseSchema": the bakeoff forbids filesystem access`
 - `unevaluatedProperties.json::unevaluatedProperties with $dynamicRef (v1)` — `ResolverError: Error reading "<repo>/generators/typebox/baseSchema": the bakeoff forbids filesystem access`
+
+## SchemaStore
+
+| ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Pass rate |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 271 | 30 | 72 | 4 | 0 | 78 | 197 | 117 | 769 | 35.2% |
+
+### Per-case match rate
+
+| Matched | Reached run | Rate (reached) | Total cases | Rate (all) |
+|---:|---:|---:|---:|---:|
+| 1238 | 1469 | 84.3% | 3954 | 31.3% |
+
+### Chart
+
+| File | ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Per group |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| schemastore/a* | 28 | 3 | 37 | 0 | 0 | 4 | 33 | 19 | 124 | 🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🚧🚧🚧🚧🚧🚧🚧🚧❌🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🦀🤯🦀✅✅❌❌❌✅✅✅❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌🙈🚧🤯✅✅✅✅✅✅🙈✅✅❌🦀✅❌🦀❌❌✅❌🚧🤯🤯🚧✅✅✅✅🙈✅🤯🤯🤯🤯✅🤯✅✅❌❌❌❌❌✅🚧❌❌❌❌✅🚧✅✅✅ |
+| schemastore/b* | 9 | 3 | 5 | 2 | 0 | 4 | 10 | 4 | 37 | 🤯🤯🚧✅🦀🤯❌❌✅❌❌❌❌❌❌❌🚧🦀🦀✅🙈🙈🙈✅✅✅✅🤯✅✅❌🦀🚧🚧🚧🤪🤪 |
+| schemastore/c* | 15 | 7 | 1 | 1 | 0 | 14 | 16 | 3 | 57 | 🙈🤯🦀❌❌✅❌✅🚧🤪❌🦀✅🙈🦀🦀❌❌🦀🦀🦀❌✅✅🦀❌❌🦀🦀🙈✅🙈❌🤯✅🙈🦀❌🦀🦀🦀❌✅❌✅✅❌🤯✅❌🙈✅🙈✅✅✅❌ |
+| schemastore/d* | 29 | 1 | 3 | 0 | 0 | 4 | 5 | 4 | 46 | ❌❌🤯✅✅🚧✅✅❌✅✅✅✅✅✅✅✅✅✅🤯✅✅❌✅✅🤯🚧🦀✅❌✅🤯🙈🦀✅✅✅✅✅✅✅🦀✅✅🚧🦀 |
+| schemastore/e* | 27 | 3 | 3 | 0 | 0 | 8 | 6 | 31 | 78 | 🦀🦀🚧✅🚧✅✅✅✅✅✅✅✅✅✅✅✅🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯✅✅✅🙈🙈🙈✅✅✅🤯🤯🤯✅✅✅🦀✅✅❌❌✅✅✅🚧🤯🦀🦀🦀🦀🦀❌❌❌❌ |
+| schemastore/f* | 1 | 0 | 1 | 0 | 0 | 0 | 7 | 1 | 10 | ❌🚧❌✅🤯❌❌❌❌❌ |
+| schemastore/g* | 16 | 1 | 3 | 0 | 0 | 7 | 10 | 2 | 39 | 🚧🦀✅✅❌❌❌✅✅✅🦀✅✅❌🦀🦀✅🚧✅🙈❌🦀✅✅✅🤯✅🚧❌🦀🦀✅🤯❌❌❌❌✅✅ |
+| schemastore/h* | 13 | 0 | 2 | 0 | 0 | 3 | 4 | 0 | 22 | 🚧✅✅❌🦀✅🦀✅✅❌❌✅✅✅🦀✅✅✅🚧❌✅✅ |
+| schemastore/i* | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 5 | ✅✅✅✅🤯 |
+| schemastore/j* | 6 | 1 | 0 | 0 | 0 | 1 | 9 | 3 | 20 | ✅🤯❌❌❌✅❌❌❌❌✅🦀❌✅✅❌🤯🤯✅🙈 |
+| schemastore/k* | 2 | 0 | 1 | 0 | 0 | 0 | 10 | 0 | 13 | ❌❌❌❌❌❌❌❌✅🚧❌✅❌ |
+| schemastore/l* | 11 | 1 | 2 | 0 | 0 | 2 | 2 | 3 | 21 | ✅🦀🚧❌✅✅✅❌✅✅✅✅🤯🤯🦀🤯🚧✅✅✅🙈 |
+| schemastore/m* | 20 | 1 | 0 | 1 | 0 | 5 | 14 | 5 | 46 | 🦀🤯🤪🤯✅❌❌❌❌❌✅✅🙈✅❌❌✅🦀✅✅✅🤯✅🤯❌✅🤯✅✅✅❌✅✅✅✅🦀❌🦀❌🦀✅❌✅❌❌✅ |
+| schemastore/n* | 7 | 0 | 0 | 0 | 0 | 1 | 5 | 2 | 15 | ✅🤯❌❌❌❌🤯❌✅✅✅✅🦀✅✅ |
+| schemastore/o* | 6 | 1 | 0 | 0 | 0 | 5 | 1 | 2 | 15 | ✅🦀✅🦀🤯🤯✅✅❌🙈🦀🦀🦀✅✅ |
+| schemastore/p* | 16 | 3 | 2 | 0 | 0 | 6 | 16 | 6 | 49 | ❌✅✅❌❌❌❌❌🤯✅🤯✅❌❌❌🦀✅✅✅✅🦀🤯❌✅🚧✅🦀❌✅🦀🙈❌🦀❌🤯❌✅✅🤯✅✅❌🚧✅🙈🙈🤯🦀❌ |
+| schemastore/q* | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 4 | ✅🦀🤯✅ |
+| schemastore/r* | 8 | 0 | 3 | 0 | 0 | 0 | 8 | 1 | 20 | 🚧✅❌✅❌❌✅❌❌✅❌❌🚧🚧🤯✅✅✅❌✅ |
+| schemastore/s* | 19 | 0 | 2 | 0 | 0 | 5 | 11 | 19 | 56 | ✅✅✅🚧✅🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯❌🚧❌❌❌❌🦀❌🦀✅🦀🦀✅✅❌✅❌❌✅✅✅🦀🤯✅🤯🤯🤯✅✅✅✅❌🤯✅❌✅🤯✅ |
+| schemastore/t* | 11 | 1 | 3 | 0 | 0 | 6 | 21 | 3 | 45 | ❌✅🦀❌🚧❌❌❌❌🚧❌✅❌✅🤯✅✅✅✅✅🚧🦀❌✅❌❌❌🦀❌❌🙈❌❌🦀🦀🦀❌✅🤯🤯✅❌❌❌❌ |
+| schemastore/u* | 1 | 0 | 3 | 0 | 0 | 1 | 2 | 2 | 9 | 🦀❌🤯🚧✅🚧🤯❌🚧 |
+| schemastore/v* | 11 | 1 | 0 | 0 | 0 | 0 | 2 | 1 | 15 | ✅✅✅✅✅✅🙈🤯❌❌✅✅✅✅✅ |
+| schemastore/w* | 7 | 3 | 0 | 0 | 0 | 0 | 1 | 1 | 12 | ✅✅🤯❌✅🙈✅✅✅✅🙈🙈 |
+| schemastore/x* | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 🚧 |
+| schemastore/y* | 2 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 4 | ✅❌✅🦀 |
+| schemastore/z* | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 3 | 6 | ❌🤯🤯❌❌🤯 |
+| **Total** | **271** | **30** | **72** | **4** | **0** | **78** | **197** | **117** | **769** |  |
+
+### Failures
+
+#### 🤯 `generation_panic` (117)
+
+2 distinct first-line errors; most common:
+
+- **115×** `TypeError: Converting circular structure to JSON`
+- **2×** `RangeError: Maximum call stack size exceeded`
+
+Per group:
+
+- `schemastore/abc-clinical-demand-forecast-1.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/abc-clinical-demand-forecast-2.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/abc-clinical-demand-forecast-3.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/abc-clinical-demand-forecast-4.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/abc-clinical-demand-forecast-5.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/abc-clinical-demand-forecast-5.1.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/abc-clinical-demand-forecast-5.2.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/abc-clinical-demand-forecast-5.3.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/abc-clinical-demand-forecast-6.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/abc-clinical-demand-forecast-6.1.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/accelerator.json::accelerator (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/allstar-action.json::Allstar Action policy configuration (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/appveyor.json::JSON schema for AppVeyor CI configuration files (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/architectfx.json::ArchitectFX Documents Schema (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/aurora-1.1.json::Aurora Agile Meta Framework (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/aurora-1.2.json::Aurora Agile Meta Framework (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/aurora-1.3.json::Aurora Agile Meta Framework (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/aurora-2.0.json::Aurora Agile Meta Framework (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/avro-avsc.json::Avro Schema Definition (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/babelrc.json::JSON schema for Babel 6+ configuration files (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/bamboo-spec.json::Bamboo CI Specification (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/bigquery-table.json::bigquery-table (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/bukkit-plugin.json::JSON schema for Bukkit Plugin YAML (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/cargo-make.json::Makefile.toml (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/cloudify.json::Blueprint (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/component.json::JSON schema for component.json files (7)` — `RangeError: Maximum call stack size exceeded`
+- `schemastore/databricks-metric-view.json::Databricks Unity Catalog metric view (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/devup.json::DevupJson (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/dofigen.json::Dofigen (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/drupal-config.json::JSON schema for Drupal configuration schema file (7)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/enonic-xp-cms-8.0.0-B4.json::enonic-xp-cms-8.0.0-B4 (2020-12)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/enonic-xp-cms-8.0.0-B5.json::enonic-xp-cms-8.0.0-B5 (2020-12)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/enonic-xp-cms-8.0.0.json::enonic-xp-cms-8.0.0 (2020-12)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/enonic-xp-content-type-8.0.0-B4.json::enonic-xp-content-type-8.0.0-B4 (2020-12)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/enonic-xp-content-type-8.0.0-B5.json::enonic-xp-content-type-8.0.0-B5 (2020-12)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/enonic-xp-content-type-8.0.0.json::enonic-xp-content-type-8.0.0 (2020-12)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/enonic-xp-form-fragment-8.0.0-B4.json::enonic-xp-form-fragment-8.0.0-B4 (2020-12)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/enonic-xp-form-fragment-8.0.0-B5.json::enonic-xp-form-fragment-8.0.0-B5 (2020-12)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/enonic-xp-form-fragment-8.0.0.json::enonic-xp-form-fragment-8.0.0 (2020-12)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/enonic-xp-idprovider-8.0.0-B4.json::enonic-xp-idprovider-8.0.0-B4 (2020-12)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/enonic-xp-idprovider-8.0.0-B5.json::enonic-xp-idprovider-8.0.0-B5 (2020-12)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/enonic-xp-idprovider-8.0.0.json::enonic-xp-idprovider-8.0.0 (2020-12)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/enonic-xp-layout-8.0.0-B4.json::enonic-xp-layout-8.0.0-B4 (2020-12)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/enonic-xp-layout-8.0.0-B5.json::enonic-xp-layout-8.0.0-B5 (2020-12)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/enonic-xp-layout-8.0.0.json::enonic-xp-layout-8.0.0 (2020-12)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/enonic-xp-macro-8.0.0-B4.json::enonic-xp-macro-8.0.0-B4 (2020-12)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/enonic-xp-macro-8.0.0-B5.json::enonic-xp-macro-8.0.0-B5 (2020-12)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/enonic-xp-macro-8.0.0.json::enonic-xp-macro-8.0.0 (2020-12)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/enonic-xp-mixin-8.0.0-B4.json::enonic-xp-mixin-8.0.0-B4 (2020-12)` — `TypeError: Converting circular structure to JSON`
+- `schemastore/enonic-xp-mixin-8.0.0-B5.json::enonic-xp-mixin-8.0.0-B5 (2020-12)` — `TypeError: Converting circular structure to JSON`
+- … and 67 more
+
+#### ❌ `generation_error` (197)
+
+142 distinct first-line errors; most common:
+
+- **12×** `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"properties":{"EmailRecipients":{"maxItems":10,"minItems":0,"type":"array"},"Enab…`
+- **8×** `ResolverError: Error reading "<repo>/generators/typebox/base.json": the bakeoff forbids filesystem access`
+- **4×** `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"pattern":"\\.icon$"}`
+- **4×** `ResolverError: Error downloading https://www.schemastore.org/partial-typo3-imports.json`
+- **4×** `ResolverError: Error reading "<repo>/generators/typebox/grunt-task": the bakeoff forbids filesystem access`
+
+Per group:
+
+- `schemastore/abc-rest-api-replace-supply-plan-contents-response-1.0.0.json::ABC-Plan REST API: replace Supply Plan contents response (7)` — `SyntaxError: '=' expected. (5:27)`
+- `schemastore/agripparc-1.3.json::JSON schema for the Agrippa config file (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"description":"Whether to generate React Native components"}`
+- `schemastore/agripparc-1.4.json::JSON schema for the Agrippa config file (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"description":"Whether to generate React Native components"}`
+- `schemastore/aiconfig-1.0.json::aiconfig-1.0 (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"description":"Data representing the attachment"}`
+- `schemastore/aiproj-1.1.json::aiproj (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"properties":{"EmailRecipients":{"maxItems":10,"minItems":0,"type":"array"},"Enab…`
+- `schemastore/aiproj-1.10.json::aiproj (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"properties":{"EmailRecipients":{"maxItems":10,"minItems":0,"type":"array"},"Enab…`
+- `schemastore/aiproj-1.11.json::aiproj (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"properties":{"EmailRecipients":{"maxItems":10,"minItems":0,"type":"array"},"Enab…`
+- `schemastore/aiproj-1.12.json::aiproj (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"properties":{"EmailRecipients":{"maxItems":10,"minItems":0,"type":"array"},"Enab…`
+- `schemastore/aiproj-1.2.json::aiproj (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"properties":{"EmailRecipients":{"maxItems":10,"minItems":0,"type":"array"},"Enab…`
+- `schemastore/aiproj-1.3.json::aiproj (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"properties":{"EmailRecipients":{"maxItems":10,"minItems":0,"type":"array"},"Enab…`
+- `schemastore/aiproj-1.4.json::aiproj (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"properties":{"EmailRecipients":{"maxItems":10,"minItems":0,"type":"array"},"Enab…`
+- `schemastore/aiproj-1.5.json::aiproj (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"properties":{"EmailRecipients":{"maxItems":10,"minItems":0,"type":"array"},"Enab…`
+- `schemastore/aiproj-1.6.json::aiproj (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"properties":{"EmailRecipients":{"maxItems":10,"minItems":0,"type":"array"},"Enab…`
+- `schemastore/aiproj-1.7.json::aiproj (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"properties":{"EmailRecipients":{"maxItems":10,"minItems":0,"type":"array"},"Enab…`
+- `schemastore/aiproj-1.8.json::aiproj (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"properties":{"EmailRecipients":{"maxItems":10,"minItems":0,"type":"array"},"Enab…`
+- `schemastore/aiproj-1.9.json::aiproj (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"properties":{"EmailRecipients":{"maxItems":10,"minItems":0,"type":"array"},"Enab…`
+- `schemastore/airlock-microgateway-3.0.json::airlock-microgateway-3.0 (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"description":"The regular expression that must match the value of the specified …`
+- `schemastore/airlock-microgateway-3.1.json::airlock-microgateway-3.1 (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"description":"The regular expression that must match the value of the specified …`
+- `schemastore/airlock-microgateway-3.2.json::airlock-microgateway-3.2 (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"description":"The regular expression that must match the value of the specified …`
+- `schemastore/amplify.json::AWS Amplify build specification (amplify.yml) (7)` — `SyntaxError: '=' expected. (5:42)`
+- `schemastore/anywork-ac-1.0.json::AnyWork Automation config (7)` — `ResolverError: Error reading "<repo>/generators/typebox/base.json": the bakeoff forbids filesystem access`
+- `schemastore/apibuilder.json::API Builder Schema (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"description":"The default value for this header. If specified, generated clients…`
+- `schemastore/app-config.json::Application Configuration Schema (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"description":"The interval at which the catalog should process its entities."}`
+- `schemastore/appsettings.json::JSON schema ASP.NET Core's appsettings.json file (7)` — `SyntaxError: '=' expected. (5:33)`
+- `schemastore/azure-deviceupdate-import-manifest-4.0.json::JSON Schema for Azure Device Update for IoT Hub 'Import Manifest' version 4.0 (7)` — `ResolverError: Error reading "<repo>/generators/typebox/azure-deviceupdate-manifest-definitions-4.0.json": the bakeoff forbids filesystem access`
+- `schemastore/azure-deviceupdate-import-manifest-5.0.json::JSON Schema for Azure Device Update for IoT Hub 'Import Manifest' version 5.0 (7)` — `ResolverError: Error reading "<repo>/generators/typebox/azure-deviceupdate-manifest-definitions-5.0.json": the bakeoff forbids filesystem access`
+- `schemastore/azure-deviceupdate-update-manifest-4.json::JSON Schema for Azure Device Update for IoT Hub 'Update Manifest' version 4.0 (7)` — `ResolverError: Error reading "<repo>/generators/typebox/azure-deviceupdate-manifest-definitions-4.0.json": the bakeoff forbids filesystem access`
+- `schemastore/azure-deviceupdate-update-manifest-5.json::JSON Schema for Azure Device Update for IoT Hub 'Update Manifest' version 4.0 (7)` — `ResolverError: Error reading "<repo>/generators/typebox/azure-deviceupdate-manifest-definitions-5.0.json": the bakeoff forbids filesystem access`
+- `schemastore/azure-devops-extension-manifest-1.0.json::azure-devops-extension-manifest-1.0 (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"description":"Properties that are fed to the contribution filter class"}`
+- `schemastore/azure-iot-edge-deployment-template-1.0.json::JSON schema for Azure IoT Edge Deployment Template version 1.0 (7)` — `ResolverError: Error reading "<repo>/generators/typebox/azure-iot-edge-deployment-1.0.json": the bakeoff forbids filesystem access`
+- `schemastore/azure-iot-edge-deployment-template-2.0.json::JSON schema for Azure IoT Edge Deployment Template version 2.0 (7)` — `ResolverError: Error reading "<repo>/generators/typebox/azure-iot-edge-deployment-2.0.json": the bakeoff forbids filesystem access`
+- `schemastore/azure-iot-edge-deployment-template-3.0.json::JSON schema for Azure IoT Edge Deployment Template version 3.0 (Edge Agent schema v1.1 + Edge Hub schema v1.1 ) (7)` — `ResolverError: Error reading "<repo>/generators/typebox/azure-iot-edgeagent-deployment-1.1.json": the bakeoff forbids filesystem access`
+- `schemastore/azure-iot-edge-deployment-template-4.0.json::JSON schema for Azure IoT Edge Deployment Template version 4.0 (Edge Agent schema v1.1 + Edge Hub schema v1.2 ) (7)` — `ResolverError: Error reading "<repo>/generators/typebox/azure-iot-edgeagent-deployment-1.1.json": the bakeoff forbids filesystem access`
+- `schemastore/bitrise-step.json::bitrise-step (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"$id":"https://json.schemastore.org/bitrise-step.json","$schema":"http://json-sch…`
+- `schemastore/bitrise.json::bitrise (7)` — `ResolverError: Error reading "<repo>/generators/typebox/bitrise-step.json": the bakeoff forbids filesystem access`
+- `schemastore/bootstraprc.json::JSON schema for Webpack's bootstrap-loader configuration file (7)` — `SyntaxError: '=' expected. (5:33)`
+- `schemastore/bosh-bpm-config.json::bosh-bpm-config (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"$comment":"Schema built from [BPM docs](https://github.com/cloudfoundry/bpm-rele…`
+- `schemastore/bosh-cpi-config.json::bosh-cpi-config (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"$comment":"This schema was built from information on https://bosh.io/docs/cpi-co…`
+- `schemastore/bosh-deploy-config.json::bosh-deploy-config (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"$comment":"This schema was built from information on https://bosh.io/docs/deploy…`
+- `schemastore/bosh-job-spec.json::BOSH Job Spec (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"$comment":"Schema built from https://bosh.io/docs/jobs/.","$id":"https://json.sc…`
+- `schemastore/bosh-ops-file.json::BOSH Ops File (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"$comment":"Schema built from https://bosh.io/docs/cli-ops-files/.","$id":"https:…`
+- `schemastore/bosh-package-spec.json::BOSH Package Spec (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"$id":"https://www.schemastore.org/bosh-package-spec.json","$schema":"http://json…`
+- `schemastore/bunfig.json::Bun configuration (7)` — `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"pattern":"\\*"}`
+- `schemastore/cargo.json::Cargo.toml (7)` — `ResolverError: Error downloading https://www.schemastore.org/cargo-lints-cargo.json`
+- `schemastore/case_schema.json::case (7)` — `SyntaxError: 'case' is not allowed as a variable declaration name. (6:14)`
+- `schemastore/cdk.json::Schema for AWS CDK context files (cdk.json) (7)` — `SyntaxError: '=' expected. (5:41)`
+- `schemastore/cheatsheets.json::A cheatsheet config schema (7)` — `ResolverError: Error reading "<repo>/generators/typebox/base.json": the bakeoff forbids filesystem access`
+- `schemastore/cibuildwheel.json::cibuildwheel (7)` — `ResolverError: Error reading "<repo>/generators/typebox/partial-cibuildwheel.json": the bakeoff forbids filesystem access`
+- `schemastore/cinnamon-spice.info.json::Cinnamon Spice info.json schema (7)` — `ResolverError: Error reading "<repo>/generators/typebox/base.json": the bakeoff forbids filesystem access`
+- `schemastore/clangd.json::clangd (7)` — `ResolverError: Error reading "<repo>/generators/typebox/base.json": the bakeoff forbids filesystem access`
+- … and 147 more
+
+#### 🦀 `compile_fail` (78)
+
+78 distinct first-line errors; most common:
+
+- **1×** `g_014210b5950528f5.ts(180,44): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- **1×** `g_070d85aabfc0d5db.ts(1763,36): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- **1×** `g_0c0b1b4ea5d40a2d.ts(130,36): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- **1×** `g_0cd0ac049befb220.ts(71,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- **1×** `g_0e4d3d1784adc935.ts(68,33): error TS2345: Argument of type 'TString' is not assignable to parameter of type 'TSchema[]'.`
+
+Per group:
+
+- `schemastore/abtop.json::abtop configuration (7)` — `g_0cd0ac049befb220.ts(71,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/act3.json::act3 configuration (7)` — `g_a9f5c825662b7124.ts(45,38): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/amx-muse.json::amx-muse (7)` — `g_c60d7cc27162b9f7.ts(55,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/anywork-ac-1.1.json::AnyWork Automation Configuration schema (7)` — `g_bbefe4330f2a015a.ts(26,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/bigconfig.json::Bigconfig (7)` — `g_38b2be13bd971884.ts(1291,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/bowerrc.json::JSON schema for .bowerrc files (7)` — `g_7534ba0b97419a8c.ts(169,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/boyka-config.json::boyka-config (7)` — `g_b1a5d4a680c67610.ts(1132,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/bungee-plugin.json::JSON schema for BungeeCord Plugin YAML (7)` — `g_69b6ec20abb17ee2.ts(40,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/cargo-mutants-config.json::cargo-mutants config (7)` — `g_6e1a8ba99ca8902d.ts(179,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/chezmoi.json::chezmoi configuration (7)` — `g_1bf0ea4e28548ba2.ts(69,36): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/chrome-manifest.json::JSON schema for Google Chrome extension manifest files (7)` — `g_de4ebc092689b90b.ts(755,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/chutzpah.json::JSON schema for Chutzpah test runner settings files (7)` — `g_65d4c0c256553ee4.ts(447,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/clang-format-18.x.json::.clang-format config (7)` — `g_803a0d18fddcfad8.ts(1315,11): error TS2739: Type '{ enum: string[]; type: string; }' is missing the following properties from type 'TSchema': params, static, …`
+- `schemastore/clang-format-21.x.json::.clang-format config (7)` — `g_5165e76f11eaf9ae.ts(1562,11): error TS2739: Type '{ const: string; }' is missing the following properties from type 'TSchema': params, static, [Kind]`
+- `schemastore/clang-tidy.json::clang-tidy (7)` — `g_453b02e103063594.ts(157,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/claude-code-launch.json::launch configuration (7)` — `g_3b5d3acf6f5b0517.ts(86,36): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/claude-code-settings.json::Claude Code Settings (7)` — `g_860402ed3e24f6c4.ts(13625,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/clib.json::clib (7)` — `g_2838aaa420d51b8b.ts(78,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/codex-hooks.json::Codex hooks configuration (7)` — `g_2e3778c7c5e6a9e3.ts(59,50): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/codex-skill-metadata.json::Codex skill metadata (7)` — `g_4ef36db3d2acd7ea.ts(59,44): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/coffeelint.json::JSON schema for coffeelint.json files (7)` — `g_e532957473675c62.ts(701,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/commit-check.json::commit-check (7)` — `g_910c6d801b604665.ts(101,36): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/dotnet-tools.json::dotnet-tools (7)` — `g_d9f4b25b5497a74f.ts(24,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/drupal-layouts.json::JSON schema for Drupal layouts file (7)` — `g_b040feaa04620bb8.ts(32,40): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/drupal-recipe.json::New recipe (7)` — `g_53ecc2bf1ef9c04d.ts(55,21): error TS2345: Argument of type 'TObject<{ property_name: TString; value: TUnion<[TString, TNumber, TBoolean, TArray<TUnknown>]>; }…`
+- `schemastore/dust.json::Dust configuration (7)` — `g_105815a2f95b494f.ts(179,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/easyvcr-net.json::EasyVCR .NET cassette (7)` — `g_d5a80f0c29e3e654.ts(84,32): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/elgato-stream-deck-plugin.json::Elgato Stream Deck Manifest (7)` — `g_2bda93d71e175e9d.ts(369,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/epr-manifest.json::JSON schema for Entry Point Regulation manifest files (7)` — `g_2f1dca1f0c9056f8.ts(71,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/expo-40.0.0.json::JSON schema for Expo SDK 40 app manifest (7)` — `g_60a368215df27b49.ts(528,58): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/expo-42.0.0.json::JSON schema for Expo SDK 42 app manifest (7)` — `g_8489d085414c530d.ts(21,71): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/expo-46.0.0.json::JSON schema for Expo SDK 46 app manifest (7)` — `g_d9c5c96150b1c66c.ts(21,71): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/expo-52.0.0.json::expo-52.0.0 (7)` — `g_65c11cfb63da5eff.ts(49,73): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/expo-53.0.0.json::JSON schema for Expo SDK 53 app manifest (7)` — `g_70247f3901f35c83.ts(51,73): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/gama.json::GAMA configuration (7)` — `g_37d9e69f9ff7e7c5.ts(24,36): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/git-cliff.json::git-cliff configuration (7)` — `g_c42ba4bac019929c.ts(100,36): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/github-cli-config.json::GitHub CLI configuration (7)` — `g_1f770ee8be07822c.ts(126,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/github-cli-hosts.json::GitHub CLI hosts configuration (7)` — `g_9fb5744c1cb07b78.ts(116,36): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/github-prompt.json::GitHub Models prompt file (7)` — `g_bcb3cffd92259170.ts(30,44): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/global.json::JSON schema for the .NET global configuration file (7)` — `g_d0695eb1e7cb7220.ts(104,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/gollama.json::gollama configuration (7)` — `g_8b93a5f18bdf6624.ts(53,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/haijun-code-settings.json::haijun-code-settings (7)` — `g_ce99995cd6a3299b.ts(3643,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/haijun-tracks-discovery.json::Haijun Tracks Discovery Index (7)` — `g_c984a4cec8eefa29.ts(67,36): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/host-meta.json::JSON schema for host-meta files (7)` — `g_94b09c66d67cc73b.ts(42,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/jscpd.json::jscpd (7)` — `g_070d85aabfc0d5db.ts(1763,36): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/language-configuration.json::Language configuration (7)` — `g_6319a27d4662e1b1.ts(23,33): error TS2345: Argument of type 'TString' is not assignable to parameter of type 'TSchema[]'.`
+- `schemastore/litertlm_manifest.json::litertlm deployment manifest (7)` — `g_8221ee9d77328b6e.ts(177,34): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/madge.json::Madge configuration (7)` — `g_487b4c0dd4d186cb.ts(105,46): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/minecraft-custom-main-menu-mod.json::Minecraft Custom Main Menu Mod Schema (7)` — `g_956bd36f0cef2b0a.ts(21,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/mocharc.json::Mocha JS Configuration File Schema (7)` — `g_8aa2088a8234d9f9.ts(117,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- … and 28 more
+
+#### 🤪 `mixed` (4)
+
+- `schemastore/bxci.schema-2.x.json::bxci.schema-2.x (7)` — `test/bxci.schema-2.x/bxci-cache.yml: Unknown format 'uri' at /config/cache/repository/address`
+  - cases: test/bxci.schema-2.x/bxci-cache.yml (rejected), test/bxci.schema-2.x/bxci-vulnerability-scan.yml (rejected), test/bxci.schema-2.x/bxci.yml (rejected), negative_test/bxci.schema-2.x/bxci-output-docker-wrong-args.yml (accepted), negative_test/bxci.schema-2.x/bxci-stages-parallel-stage-no-stages.yml (accepted), negative_test/bxci.schema-2.x/bxci-stages-singe-stage-no-steps.yml (accepted), … and 1 more
+- `schemastore/bxci.schema-3.x.json::bxci.schema-3.x (7)` — `test/bxci.schema-3.x/bxci.yml: Unknown format 'uri' at /output/docker/publish/0/registry`
+  - cases: test/bxci.schema-3.x/bxci.yml (rejected), negative_test/bxci.schema-3.x/bxci-output-docker-image-missing-properties.yml (accepted), negative_test/bxci.schema-3.x/bxci-stages-parallel-stage-no-stages.yml (accepted), negative_test/bxci.schema-3.x/bxci-stages-singe-stage-no-steps.yml (accepted), negative_test/bxci.schema-3.x/bxci-stages-wrong-fail-fast.yml (accepted)
+- `schemastore/chart.json::Helm Chart.yaml (7)` — `test/chart/full.json: Expected union value at /dependencies/0/repository`
+  - cases: test/chart/full.json (rejected), negative_test/chart/v2-with-depends-on.json (accepted), negative_test/chart/v2-with-depends-on.yaml (accepted)
+- `schemastore/mail-servers-config.json::Mail Servers Configuration (7)` — `test/mail-servers-config/valid-complete.json: Unknown format 'hostname' at /gmail.com/imap/host`
+  - cases: test/mail-servers-config/valid-complete.json (rejected), test/mail-servers-config/valid-default-ports.json (rejected), test/mail-servers-config/valid-minimal-imap-smtp.json (rejected), test/mail-servers-config/valid-multiple-protocols.json (rejected), test/mail-servers-config/valid-pop-only.json (rejected), negative_test/mail-servers-config/empty-object.json (accepted)
+
+#### 🚧 `false_reject` (72)
+
+72 distinct first-line errors; most common:
+
+- **1×** `test/abc-inventory-module-data-1.0.0/abc-inventory-module-data.json: Expected kind 'ExtendedOneOf' at /ABCTransactions/0`
+- **1×** `test/abc-inventory-module-data-2.0.0/abc-inventory-module-data.json: Expected kind 'ExtendedOneOf' at /ABCTransactions/0`
+- **1×** `test/abc-inventory-module-data-3.0.0/abc-inventory-module-data.json: Expected kind 'ExtendedOneOf' at /ABCTransactions/0`
+- **1×** `test/abc-inventory-module-data-4.0.0/abc-inventory-module-data.json: Expected kind 'ExtendedOneOf' at /ABCTransactions/0`
+- **1×** `test/abc-inventory-module-data-5.1.0/abc-inventory-module-data.json: Expected kind 'ExtendedOneOf' at /ABCTransactions/0`
+
+Per group:
+
+- `schemastore/abc-inventory-module-data-1.0.0.json::ABCInventoryModuleData JSON Schema (7)` — `test/abc-inventory-module-data-1.0.0/abc-inventory-module-data.json: Expected kind 'ExtendedOneOf' at /ABCTransactions/0`
+  - cases: test/abc-inventory-module-data-1.0.0/abc-inventory-module-data.json (rejected)
+- `schemastore/abc-inventory-module-data-2.0.0.json::ABCInventoryModuleData JSON Schema (7)` — `test/abc-inventory-module-data-2.0.0/abc-inventory-module-data.json: Expected kind 'ExtendedOneOf' at /ABCTransactions/0`
+  - cases: test/abc-inventory-module-data-2.0.0/abc-inventory-module-data.json (rejected)
+- `schemastore/abc-inventory-module-data-3.0.0.json::ABCInventoryModuleData JSON Schema (7)` — `test/abc-inventory-module-data-3.0.0/abc-inventory-module-data.json: Expected kind 'ExtendedOneOf' at /ABCTransactions/0`
+  - cases: test/abc-inventory-module-data-3.0.0/abc-inventory-module-data.json (rejected)
+- `schemastore/abc-inventory-module-data-4.0.0.json::ABCInventoryModuleData JSON Schema (7)` — `test/abc-inventory-module-data-4.0.0/abc-inventory-module-data.json: Expected kind 'ExtendedOneOf' at /ABCTransactions/0`
+  - cases: test/abc-inventory-module-data-4.0.0/abc-inventory-module-data.json (rejected)
+- `schemastore/abc-inventory-module-data-5.1.0.json::ABCInventoryModuleData JSON Schema (7)` — `test/abc-inventory-module-data-5.1.0/abc-inventory-module-data.json: Expected kind 'ExtendedOneOf' at /ABCTransactions/0`
+  - cases: test/abc-inventory-module-data-5.1.0/abc-inventory-module-data.json (rejected)
+- `schemastore/abc-inventory-module-data-5.2.0.json::ABCInventoryModuleData JSON Schema (7)` — `test/abc-inventory-module-data-5.2.0/abc-inventory-module-data.json: Expected kind 'ExtendedOneOf' at /ABCTransactions/0`
+  - cases: test/abc-inventory-module-data-5.2.0/abc-inventory-module-data.json (rejected)
+- `schemastore/abc-inventory-module-data-5.3.0.json::ABCInventoryModuleData JSON Schema (7)` — `test/abc-inventory-module-data-5.3.0/abc-inventory-module-data.json: Expected kind 'ExtendedOneOf' at /ABCTransactions/0`
+  - cases: test/abc-inventory-module-data-5.3.0/abc-inventory-module-data.json (rejected)
+- `schemastore/abc-inventory-module-data-5.4.0.json::ABCInventoryModuleData JSON Schema (7)` — `test/abc-inventory-module-data-5.4.0/abc-inventory-module-data.json: Expected kind 'ExtendedOneOf' at /ABCTransactions/0`
+  - cases: test/abc-inventory-module-data-5.4.0/abc-inventory-module-data.json (rejected)
+- `schemastore/abc-supply-plan-1.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-1.0.0/abc-supply-plan.json: Unknown format 'date' at /planDate`
+  - cases: test/abc-supply-plan-1.0.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-10.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-10.0.0/abc-supply-plan.json: Unknown format 'date' at /planDate`
+  - cases: test/abc-supply-plan-10.0.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-10.1.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-10.1.0/abc-supply-plan.json: Unknown format 'date' at /planDate`
+  - cases: test/abc-supply-plan-10.1.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-11.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-11.0.0/abc-supply-plan.json: Unknown format 'date' at /planDate`
+  - cases: test/abc-supply-plan-11.0.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-11.1.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-11.1.0/abc-supply-plan.json: Unknown format 'date' at /planDate`
+  - cases: test/abc-supply-plan-11.1.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-11.2.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-11.2.0/abc-supply-plan.json: Unknown format 'date' at /planDate`
+  - cases: test/abc-supply-plan-11.2.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-11.3.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-11.3.0/abc-supply-plan.json: Unknown format 'date' at /planDate`
+  - cases: test/abc-supply-plan-11.3.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-11.4.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-11.4.0/abc-supply-plan.json: Unknown format 'date' at /planDate`
+  - cases: test/abc-supply-plan-11.4.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-12.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-12.0.0/abc-supply-plan.json: Unknown format 'date' at /planDate`
+  - cases: test/abc-supply-plan-12.0.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-13.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-13.0.0/abc-supply-plan.json: Unknown format 'date' at /planDate`
+  - cases: test/abc-supply-plan-13.0.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-14.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-14.0.0/abc-supply-plan.json: Unknown format 'date' at /planDate`
+  - cases: test/abc-supply-plan-14.0.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-14.1.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-14.1.0/abc-supply-plan.json: Unknown format 'date' at /planDate`
+  - cases: test/abc-supply-plan-14.1.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-14.2.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-14.2.0/abc-supply-plan.json: Unknown format 'date' at /planDate`
+  - cases: test/abc-supply-plan-14.2.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-14.3.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-14.3.0/abc-supply-plan.json: Unknown format 'date' at /planDate`
+  - cases: test/abc-supply-plan-14.3.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-14.4.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-14.4.0/abc-supply-plan.json: Unknown format 'date' at /planDate`
+  - cases: test/abc-supply-plan-14.4.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-14.5.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-14.5.0/abc-supply-plan.json: Unknown format 'date' at /planDate`
+  - cases: test/abc-supply-plan-14.5.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-2.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-2.0.0/abc-supply-plan.json: Unknown format 'date' at /planDate`
+  - cases: test/abc-supply-plan-2.0.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-3.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-3.0.0/abc-supply-plan.json: Unknown format 'date' at /planDate`
+  - cases: test/abc-supply-plan-3.0.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-4.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-4.0.0/abc-supply-plan.json: Unknown format 'date' at /planDate`
+  - cases: test/abc-supply-plan-4.0.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-5.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-5.0.0/abc-supply-plan.json: Unknown format 'date' at /planDate`
+  - cases: test/abc-supply-plan-5.0.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-6.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-6.0.0/abc-supply-plan.json: Unknown format 'date' at /planDate`
+  - cases: test/abc-supply-plan-6.0.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-7.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-7.0.0/abc-supply-plan.json: Unknown format 'date' at /planDate`
+  - cases: test/abc-supply-plan-7.0.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-8.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-8.0.0/abc-supply-plan.json: Unknown format 'date' at /planDate`
+  - cases: test/abc-supply-plan-8.0.0/abc-supply-plan.json (rejected)
+- `schemastore/abc-supply-plan-9.0.0.json::ABCSupplyPlan JSON Schema (7)` — `test/abc-supply-plan-9.0.0/abc-supply-plan.json: Unknown format 'date' at /planDate`
+  - cases: test/abc-supply-plan-9.0.0/abc-supply-plan.json (rejected)
+- `schemastore/all-contributors.json::All Contributors configuration file (7)` — `test/all-contributors/commit-type.json: Unknown format 'uri' at /contributors/0/avatar_url`
+  - cases: test/all-contributors/commit-type.json (rejected), test/all-contributors/complete.json (rejected), test/all-contributors/custom-contribution-type.json (rejected)
+- `schemastore/appsscript.json::JSON schema for Google Apps Script manifest files (7)` — `test/appsscript/appsscript.json: Unknown format 'uri' at /addOns/common/logoUrl`
+  - cases: test/appsscript/appsscript.json (rejected)
+- `schemastore/artifacthub-repo.json::An Artifact Hub config file (7)` — `test/artifacthub-repo/full.json: Unknown format 'email' at /owners/0/email`
+  - cases: test/artifacthub-repo/full.json (rejected), test/artifacthub-repo/owners.json (rejected), test/artifacthub-repo/repositoryID.json (rejected)
+- `schemastore/azure-iot-edge-deployment-2.0.json::JSON schema for Azure IoT Edge Deployment version 2.0 (7)` — `test/azure-iot-edge-deployment-2.0/deployment.json: Unexpected property at /modulesContent/$edgeAgent/properties.desired/systemModules/edgeAgent/settings/create…`
+  - cases: test/azure-iot-edge-deployment-2.0/deployment.json (rejected)
+- `schemastore/azure-iot-edgeagent-deployment-1.1.json::JSON schema for Azure IoT EdgeAgent Deployment version 1.1 (7)` — `test/azure-iot-edgeagent-deployment-1.1/deployment.json: Unexpected property at /$edgeAgent/properties.desired/systemModules/edgeAgent/settings/createOptions`
+  - cases: test/azure-iot-edgeagent-deployment-1.1/deployment.json (rejected)
+- `schemastore/band-manifest.json::JSON schema for Microsoft Band manifests (7)` — `test/band-manifest/getting-started.json: Unknown format 'email' at /contactEmail`
+  - cases: test/band-manifest/getting-started.json (rejected), test/band-manifest/stockticker.json (rejected)
+- `schemastore/bower.json::JSON schema for Bower configuration files (7)` — `test/bower/bower-test.json: Unknown format 'uri' at /homepage`
+  - cases: test/bower/bower-test.json (rejected), test/bower/bower-test3.json (rejected)
+- `schemastore/bxci.schema-1.0.1.json::bxci.schema-1.0.1 (7)` — `test/bxci.schema-1.0.1/bxci-no-config.yml: Unknown format 'uri' at /output/docker/publish/registry`
+  - cases: test/bxci.schema-1.0.1/bxci-no-config.yml (rejected), test/bxci.schema-1.0.1/bxci-no-jenkins.yml (rejected)
+- `schemastore/bxci.schema-1.0.json::bxci.schema-1.0 (7)` — `test/bxci.schema-1.0/bxci.yml: Unknown format 'uri' at /output/docker/publish/registry`
+  - cases: test/bxci.schema-1.0/bxci.yml (rejected)
+- `schemastore/bxci.schema-2.0.0.json::bxci.schema-2.0.0 (7)` — `test/bxci.schema-2.0.0/bxci.yml: Unknown format 'uri' at /output/docker/publish/0/registry`
+  - cases: test/bxci.schema-2.0.0/bxci.yml (rejected)
+- `schemastore/chart-lock.json::Helm Chart.lock (7)` — `test/chart-lock/chart.lock.json: Unknown format 'uri' at /dependencies/0/repository`
+  - cases: test/chart-lock/chart.lock.json (rejected)
+- `schemastore/debugsettings.json::JSON schema for the ASP.NET DebugSettings.json files. (7)` — `test/debugsettings/commandName.json: Unknown format 'uri' at /profiles/0/launchUrl`
+  - cases: test/debugsettings/commandName.json (rejected), test/debugsettings/executablePath.json (rejected), test/debugsettings/none.json (rejected)
+- `schemastore/dotnet-releases-index.json::JSON schema for .NET product collection manifests (7)` — `test/dotnet-releases-index/latest.json: Unknown format 'uri' at /releases-index/0/releases.json`
+  - cases: test/dotnet-releases-index/latest.json (rejected)
+- `schemastore/dtool-dataset-metadata-1.0.json::DToolDataset (7)` — `test/dtool-dataset-metadata-1.0/dtool-dataset-metadata-1.0.json: Unknown format 'uuid' at /uuid`
+  - cases: test/dtool-dataset-metadata-1.0/dtool-dataset-metadata-1.0.json (rejected)
+- `schemastore/elm.json::elm (7)` — `test/elm/elm.json: Expected union value at <root>`
+  - cases: test/elm/elm.json (rejected)
+- `schemastore/emmet.json::Emmet Snippets (7)` — `test/emmet/emmet.json: Unexpected property at /css`
+  - cases: test/emmet/emmet.json (rejected)
+- `schemastore/evidence-bundle.json::EvidenceBundle (2020-12)` — `test/evidence-bundle/sample-bundle.json: Unknown format 'date-time' at /control_evaluations/0/evaluated_at`
+  - cases: test/evidence-bundle/sample-bundle.json (rejected)
+- `schemastore/feed-1.json::JSON schema for the JSON Feed format (7)` — `test/feed-1/microblog.json: Unknown format 'uri' at /author/avatar`
+  - cases: test/feed-1/microblog.json (rejected), test/feed-1/podcast.json (rejected), test/feed-1/simple.json (rejected)
+- … and 22 more
+
+#### 🙈 `false_accept` (30)
+
+30 distinct first-line errors; most common:
+
+- **1×** `accepted 'negative_test/algovoi-compliance-receipt-v1/float-timestamp.json' though valid: false`
+- **1×** `accepted 'negative_test/allstar-scorecard/invalid-sarif-type.yaml' though valid: false`
+- **1×** `accepted 'negative_test/attw/incompatible-source.json' though valid: false`
+- **1×** `accepted 'negative_test/browser.i18n/key_cannot_start_with_two_at.json' though valid: false`
+- **1×** `accepted 'negative_test/buf.gen/buf.gen.v1.unknown-top-level-key.yaml' though valid: false`
+
+Per group:
+
+- `schemastore/algovoi-compliance-receipt-v1.json::AlgoVoi Compliance Receipt v1 (7)` — `accepted 'negative_test/algovoi-compliance-receipt-v1/float-timestamp.json' though valid: false`
+  - cases: negative_test/algovoi-compliance-receipt-v1/float-timestamp.json (accepted)
+- `schemastore/allstar-scorecard.json::Allstar Scorecard policy configuration (7)` — `accepted 'negative_test/allstar-scorecard/invalid-sarif-type.yaml' though valid: false`
+  - cases: negative_test/allstar-scorecard/invalid-sarif-type.yaml (accepted)
+- `schemastore/attw.json::attw configuration (7)` — `accepted 'negative_test/attw/incompatible-source.json' though valid: false`
+  - cases: negative_test/attw/incompatible-source.json (accepted)
+- `schemastore/browser.i18n.json::browser.i18n messages.json translation file (7)` — `accepted 'negative_test/browser.i18n/key_cannot_start_with_two_at.json' though valid: false`
+  - cases: negative_test/browser.i18n/key_cannot_start_with_two_at.json (accepted)
+- `schemastore/buf.gen.json::buf.gen.yaml (7)` — `accepted 'negative_test/buf.gen/buf.gen.v1.unknown-top-level-key.yaml' though valid: false`
+  - cases: negative_test/buf.gen/buf.gen.v1.unknown-top-level-key.yaml (accepted), negative_test/buf.gen/buf.gen.v2.unknown-top-level-key.yaml (accepted)
+- `schemastore/buf.json::buf.yaml (7)` — `accepted 'negative_test/buf/buf.unknown-top-level-key.yaml' though valid: false`
+  - cases: negative_test/buf/buf.unknown-top-level-key.yaml (accepted), negative_test/buf/buf.v2.unknown-top-level-key.yaml (accepted)
+- `schemastore/cargo-config.json::cargo configuration (7)` — `accepted 'negative_test/cargo-config/conflicting-source.toml' though valid: false`
+  - cases: negative_test/cargo-config/conflicting-source.toml (accepted), negative_test/cargo-config/jobs-type.toml (accepted)
+- `schemastore/chrome-extension-locales-messages.json::chrome-extension-locales-messages (7)` — `accepted 'negative_test/chrome-extension-locales-messages/invalid-message-key.json' though valid: false`
+  - cases: negative_test/chrome-extension-locales-messages/invalid-message-key.json (accepted)
+- `schemastore/cloud-run-v1.json::Cloud Run Admin API (7)` — `accepted 'negative_test/cloud-run-v1/incorrect-name.yaml' though valid: false`
+  - cases: negative_test/cloud-run-v1/incorrect-name.yaml (accepted), negative_test/cloud-run-v1/incorrect-port.yaml (accepted)
+- `schemastore/cloudbuild.json::Google Cloud Build build config file (7)` — `accepted 'negative_test/cloudbuild/go-modules-missing-project-id.yaml' though valid: false`
+  - cases: negative_test/cloudbuild/go-modules-missing-project-id.yaml (accepted)
+- `schemastore/codecov.json::JSON schema for Codecov configuration files (7)` — `accepted 'negative_test/codecov/missing-default.json' though valid: false`
+  - cases: negative_test/codecov/missing-default.json (accepted)
+- `schemastore/contextive-glossary.json::contextive-glossary (7)` — `accepted 'negative_test/contextive-glossary/empty-imports.yml' though valid: false`
+  - cases: negative_test/contextive-glossary/empty-imports.yml (accepted), negative_test/contextive-glossary/missing-context-and-imports.yml (accepted), negative_test/contextive-glossary/missing-context-terms.yml (accepted), negative_test/contextive-glossary/missing-term-name.yml (accepted)
+- `schemastore/crucible-code-schema.json::crucible configuration (7)` — `accepted 'negative_test/crucible-code-schema/an-agent-with-no-executable.json' though valid: false`
+  - cases: negative_test/crucible-code-schema/an-agent-with-no-executable.json (accepted), negative_test/crucible-code-schema/an-mcp-server-with-no-command.json (accepted), negative_test/crucible-code-schema/not-a-catalog-key.json (accepted), negative_test/crucible-code-schema/not-a-cloud-project.json (accepted), negative_test/crucible-code-schema/not-a-rung.json (accepted), negative_test/crucible-code-schema/not-a-scroll-speed.json (accepted), … and 10 more
+- `schemastore/drupal-info.json::JSON schema for Drupal extension info file (7)` — `accepted 'negative_test/drupal-info/theme-info-wrong-library-name.yml' though valid: false`
+  - cases: negative_test/drupal-info/theme-info-wrong-library-name.yml (accepted)
+- `schemastore/enonic-xp-site-8.0.0-B4.json::enonic-xp-site-8.0.0-B4 (2020-12)` — `accepted 'negative_test/enonic-xp-site-8.0.0-B4/invalid-site-descriptor.yaml' though valid: false`
+  - cases: negative_test/enonic-xp-site-8.0.0-B4/invalid-site-descriptor.yaml (accepted)
+- `schemastore/enonic-xp-site-8.0.0-B5.json::enonic-xp-site-8.0.0-B5 (2020-12)` — `accepted 'negative_test/enonic-xp-site-8.0.0-B5/invalid-site-descriptor.yaml' though valid: false`
+  - cases: negative_test/enonic-xp-site-8.0.0-B5/invalid-site-descriptor.yaml (accepted)
+- `schemastore/enonic-xp-site-8.0.0.json::enonic-xp-site-8.0.0 (2020-12)` — `accepted 'negative_test/enonic-xp-site-8.0.0/invalid-site-descriptor.yaml' though valid: false`
+  - cases: negative_test/enonic-xp-site-8.0.0/invalid-site-descriptor.yaml (accepted)
+- `schemastore/github-issue-forms.json::GitHub issue forms config file schema (7)` — `accepted 'negative_test/github-issue-forms/check_additionalProperties_at_attribute.json' though valid: false`
+  - cases: negative_test/github-issue-forms/check_additionalProperties_at_attribute.json (accepted), negative_test/github-issue-forms/check_additionalProperties_at_body.json (accepted), negative_test/github-issue-forms/wrong_render_name.yml (accepted)
+- `schemastore/jsontron-0.2.json::Jsontron 0.2 (2020-12)` — `accepted 'negative_test/jsontron-0.2/let-invalid-identifier.json' though valid: false`
+  - cases: negative_test/jsontron-0.2/let-invalid-identifier.json (accepted), negative_test/jsontron-0.2/let-reserved-root.json (accepted), negative_test/jsontron-0.2/rule-missing-asserts.json (accepted)
+- `schemastore/luaurc.json::luaurc (7)` — `accepted 'negative_test/luaurc/invalid-alias.json' though valid: false`
+  - cases: negative_test/luaurc/invalid-alias.json (accepted), negative_test/luaurc/invalid-alias1.json (accepted), negative_test/luaurc/invalid-alias2.json (accepted)
+- `schemastore/mikrotik-mcp.json::MikroTik MCP configuration (7)` — `accepted 'negative_test/mikrotik-mcp/invalid-address.json' though valid: false`
+  - cases: negative_test/mikrotik-mcp/invalid-address.json (accepted), negative_test/mikrotik-mcp/invalid-approval-risk.json (accepted), negative_test/mikrotik-mcp/invalid-boolean.json (accepted), negative_test/mikrotik-mcp/invalid-credential-reference.json (accepted), negative_test/mikrotik-mcp/invalid-devices.json (accepted), negative_test/mikrotik-mcp/invalid-digest-hour.json (accepted), … and 6 more
+- `schemastore/openhab-5.1.json::openHAB 5.1 (2020-12)` — `accepted 'negative_test/openhab-5.1/002_dimension_invalid_item.yml' though valid: false`
+  - cases: negative_test/openhab-5.1/002_dimension_invalid_item.yml (accepted), negative_test/openhab-5.1/003_dimension_invalid_group.yml (accepted), negative_test/openhab-5.1/004_thing_channel_dimension.yml (accepted), negative_test/openhab-5.1/005_thing_channel_type_invalid1.yml (accepted), negative_test/openhab-5.1/006_thing_channel_type_invalid2.yml (accepted), negative_test/openhab-5.1/007_thing_channel_type_invalid3.yml (accepted)
+- `schemastore/prettierrc.json::Schema for .prettierrc (7)` — `accepted 'negative_test/prettierrc/.prettierrc.yaml' though valid: false`
+  - cases: negative_test/prettierrc/.prettierrc.yaml (accepted)
+- `schemastore/pull-request-labeler-5.json::Pull Request Labeler (7)` — `accepted 'negative_test/pull-request-labeler-5/bad-changed-files.yml' though valid: false`
+  - cases: negative_test/pull-request-labeler-5/bad-changed-files.yml (accepted), negative_test/pull-request-labeler-5/bad-toplevel.yml (accepted), negative_test/pull-request-labeler-5/bad-type.yml (accepted)
+- `schemastore/pull-request-labeler.json::Pull Request Labeler (7)` — `accepted 'negative_test/pull-request-labeler/unknown-title-rule.yml' though valid: false`
+  - cases: negative_test/pull-request-labeler/unknown-title-rule.yml (accepted)
+- `schemastore/ttheme-marketplace.json::ttheme marketplace (7)` — `accepted 'negative_test/ttheme-marketplace/built-in-without-fallback.toml' though valid: false`
+  - cases: negative_test/ttheme-marketplace/built-in-without-fallback.toml (accepted), negative_test/ttheme-marketplace/no-owner.toml (accepted), negative_test/ttheme-marketplace/rename-from-a-non-slug.toml (accepted)
+- `schemastore/vhwdebugger-binding-schema.json::Vector CANoe Hardware Debugger Binding Configuration Schema (7)` — `accepted 'negative_test/vhwdebugger-binding-schema/empty.vhwdebugger-binding.yaml' though valid: false`
+  - cases: negative_test/vhwdebugger-binding-schema/empty.vhwdebugger-binding.yaml (accepted), negative_test/vhwdebugger-binding-schema/float_version.vhwdebugger-binding.yaml (accepted), negative_test/vhwdebugger-binding-schema/gdb_empty_client_path.vhwdebugger-binding.yaml (accepted), negative_test/vhwdebugger-binding-schema/gdb_empty_symbol_path.vhwdebugger-binding.yaml (accepted), negative_test/vhwdebugger-binding-schema/gdb_feature_unavailable.vhwdebugger-binding.yaml (accepted), negative_test/vhwdebugger-binding-schema/gdb_invalid_run.vhwdebugger-binding.yaml (accepted), … and 31 more
+- `schemastore/webjob-publish-settings.json::JSON schema for Azure Webjobs configuration files (7)` — `accepted 'negative_test/webjob-publish-settings/scheduled-missing-fields.json' though valid: false`
+  - cases: negative_test/webjob-publish-settings/scheduled-missing-fields.json (accepted)
+- `schemastore/winutil-applications.json::applications (7)` — `accepted 'negative_test/winutil-applications/invalid-properties.json' though valid: false`
+  - cases: negative_test/winutil-applications/invalid-properties.json (accepted)
+- `schemastore/winutil-presets.json::presets (7)` — `accepted 'negative_test/winutil-presets/invalid-items.json' though valid: false`
+  - cases: negative_test/winutil-presets/invalid-items.json (accepted)
 

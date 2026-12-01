@@ -835,6 +835,7 @@ name = "typify-0-10"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "libc",
  "prettyplease",
  "schemars",
  "serde",

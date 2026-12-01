@@ -8,7 +8,7 @@ the case's own `externalSchemas`, the dialect from the harness, and `format`
 stays at the library default (asserted through draft 7, annotation-only
 after), because 2020-12's required tests say so.
 
-_generated 2026-11-22T01:59:39Z_
+_generated 2026-11-30T20:22:25Z_
 
 **540 of 540 standard groups pass (100.0%)**
 
@@ -331,4 +331,90 @@ Per group:
 - `proposals/propertyDependencies/unevaluatedProperties.json::propertyDependencies with unevaluatedProperties (v1)` — `unsupported dialect "v1": no jsonschema::Draft for it`
 - `unevaluatedItems.json::unevaluatedItems with $dynamicRef (v1)` — `unsupported dialect "v1": no jsonschema::Draft for it`
 - `unevaluatedProperties.json::unevaluatedProperties with $dynamicRef (v1)` — `unsupported dialect "v1": no jsonschema::Draft for it`
+
+## SchemaStore
+
+| ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Pass rate |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 757 | 2 | 10 | 0 | 0 | 0 | 0 | 0 | 769 | 98.4% |
+
+### Per-case match rate
+
+| Matched | Reached run | Rate (reached) | Total cases | Rate (all) |
+|---:|---:|---:|---:|---:|
+| 3915 | 3954 | 99.0% | 3954 | 99.0% |
+
+### Chart
+
+| File | ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Per group |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| schemastore/a* | 121 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 124 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅🚧🚧✅🚧✅✅✅✅✅ |
+| schemastore/b* | 36 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 37 | ✅✅✅✅✅✅✅🚧✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/c* | 57 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 57 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/d* | 46 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 46 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/e* | 78 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 78 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/f* | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | ✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/g* | 38 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 39 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅🙈✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/h* | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/i* | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | ✅✅✅✅✅ |
+| schemastore/j* | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/k* | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | ✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/l* | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 21 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/m* | 46 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 46 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/n* | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/o* | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/p* | 48 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 49 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅🙈✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/q* | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | ✅✅✅✅ |
+| schemastore/r* | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/s* | 52 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 56 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅🚧🚧🚧🚧✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/t* | 45 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 45 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/u* | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 9 | ✅✅✅✅✅✅✅✅✅ |
+| schemastore/v* | 13 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 15 | ✅✅🚧✅✅✅✅✅🚧✅✅✅✅✅✅ |
+| schemastore/w* | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | ✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/x* | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | ✅ |
+| schemastore/y* | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | ✅✅✅✅ |
+| schemastore/z* | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | ✅✅✅✅✅✅ |
+| **Total** | **757** | **2** | **10** | **0** | **0** | **0** | **0** | **0** | **769** |  |
+
+### Failures
+
+#### 🚧 `false_reject` (10)
+
+10 distinct first-line errors; most common:
+
+- **1×** `test/azure-iot-edge-deployment-template-1.0/deployment.template.json: "" is not compliant with "application/json" media type`
+- **1×** `test/azure-iot-edge-deployment-template-2.0/connectivity_deployment.template.json: "" is not compliant with "application/json" media type`
+- **1×** `test/azure-iot-edge-deployment-template-4.0/nestededge_bottomLayerBaseDeployment_connectivity_mqtt.template.json: "" is not compliant with "application/json" me…`
+- **1×** `test/bitrise/bitrise-test.json: schema failed to compile: Resource 'bitrise-step.json' is not present in a registry and retrieving it failed: No base URI is ava…`
+- **1×** `test/schema-org-action/example-action.json: schema failed to compile: Resource 'schema-org-thing.json' is not present in a registry and retrieving it failed: No…`
+
+Per group:
+
+- `schemastore/azure-iot-edge-deployment-template-1.0.json::JSON schema for Azure IoT Edge Deployment Template version 1.0 (7)` — `test/azure-iot-edge-deployment-template-1.0/deployment.template.json: "" is not compliant with "application/json" media type`
+  - cases: test/azure-iot-edge-deployment-template-1.0/deployment.template.json (rejected)
+- `schemastore/azure-iot-edge-deployment-template-2.0.json::JSON schema for Azure IoT Edge Deployment Template version 2.0 (7)` — `test/azure-iot-edge-deployment-template-2.0/connectivity_deployment.template.json: "" is not compliant with "application/json" media type`
+  - cases: test/azure-iot-edge-deployment-template-2.0/connectivity_deployment.template.json (rejected), test/azure-iot-edge-deployment-template-2.0/deployment.template.json (rejected), test/azure-iot-edge-deployment-template-2.0/dm_module_to_module_deployment.json (rejected), test/azure-iot-edge-deployment-template-2.0/edgehub_restart_deployment.template.json (rejected), test/azure-iot-edge-deployment-template-2.0/module_to_functions_deployment.template.json (rejected), test/azure-iot-edge-deployment-template-2.0/module_to_module_deployment.template.json (rejected), … and 3 more
+- `schemastore/azure-iot-edge-deployment-template-4.0.json::JSON schema for Azure IoT Edge Deployment Template version 4.0 (Edge Agent schema v1.1 + Edge Hub schema v1.2 ) (7)` — `test/azure-iot-edge-deployment-template-4.0/nestededge_bottomLayerBaseDeployment_connectivity_mqtt.template.json: "" is not compliant with "application/json" me…`
+  - cases: test/azure-iot-edge-deployment-template-4.0/nestededge_bottomLayerBaseDeployment_connectivity_mqtt.template.json (rejected), test/azure-iot-edge-deployment-template-4.0/nestededge_middleLayerBaseDeployment_amqp.json (rejected)
+- `schemastore/bitrise.json::bitrise (7)` — `test/bitrise/bitrise-test.json: schema failed to compile: Resource 'bitrise-step.json' is not present in a registry and retrieving it failed: No base URI is ava…`
+  - cases: test/bitrise/bitrise-test.json (rejected), test/bitrise/bitrise-test2.json (rejected)
+- `schemastore/schema-org-action.json::JSON schema for schema.org / Action (7)` — `test/schema-org-action/example-action.json: schema failed to compile: Resource 'schema-org-thing.json' is not present in a registry and retrieving it failed: No…`
+  - cases: test/schema-org-action/example-action.json (rejected), test/schema-org-action/example1.json (rejected), test/schema-org-action/example2.json (rejected)
+- `schemastore/schema-org-contact-point.json::JSON schema for schema.org / ContactPoint (7)` — `test/schema-org-contact-point/billing.json: schema failed to compile: Resource 'schema-org-thing.json' is not present in a registry and retrieving it failed: No…`
+  - cases: test/schema-org-contact-point/billing.json (rejected), test/schema-org-contact-point/customer-service.json (rejected), test/schema-org-contact-point/techsupport.json (rejected), test/schema-org-contact-point/tollfree.json (rejected)
+- `schemastore/schema-org-place.json::JSON schema for schema.org / Place (7)` — `test/schema-org-place/example-place.json: schema failed to compile: Resource 'schema-org-thing.json' is not present in a registry and retrieving it failed: No b…`
+  - cases: test/schema-org-place/example-place.json (rejected), test/schema-org-place/example1.json (rejected), test/schema-org-place/example2.json (rejected), test/schema-org-place/example3.json (rejected), test/schema-org-place/example4.json (rejected)
+- `schemastore/schema-org-thing.json::JSON schema for schema.org / Thing (7)` — `test/schema-org-thing/example-thing.json: schema failed to compile: Resource 'jsonld.json' is not present in a registry and retrieving it failed: No base URI is…`
+  - cases: test/schema-org-thing/example-thing.json (rejected), test/schema-org-thing/thing1.json (rejected), test/schema-org-thing/thing2.json (rejected)
+- `schemastore/vector.json::vector (2019-09)` — `test/vector/vector.json: schema failed to compile: Invalid URI reference '#/definitions/vector_common::id::Inputs<alloc::string::String>': unexpected character …`
+  - cases: test/vector/vector.json (rejected), test/vector/vector.toml (rejected), test/vector/vector.yaml (rejected)
+- `schemastore/vs-2017.3.host.json::JSON schema for IDE template host files (7)` — `test/vs-2017.3.host/example.json: schema failed to compile: Resource 'ide.host.json' is not present in a registry and retrieving it failed: No base URI is avail…`
+  - cases: test/vs-2017.3.host/example.json (rejected)
+
+#### 🙈 `false_accept` (2)
+
+- `schemastore/github-workflow.json::github-workflow (7)` — `accepted 'negative_test/github-workflow/image-version-unknown-key.yaml' though valid: false`
+  - cases: negative_test/github-workflow/image-version-unknown-key.yaml (accepted), negative_test/github-workflow/issue-comment-invalid-type.yaml (accepted), negative_test/github-workflow/workflow_dispatch-inputs-bool-default-.yaml (accepted), negative_test/github-workflow/workflow_dispatch-inputs-choice-without-options.yaml (accepted), negative_test/github-workflow/workflow_dispatch-inputs-string-default-bool.yaml (accepted)
+- `schemastore/pre-commit-config.json::JSON schema for .pre-commit-config.yaml (7)` — `accepted 'negative_test/pre-commit-config/local-missing-entry.json' though valid: false`
+  - cases: negative_test/pre-commit-config/local-missing-entry.json (accepted)
 

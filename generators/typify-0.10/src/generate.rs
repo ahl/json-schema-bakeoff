@@ -2,7 +2,6 @@
 
 use schemars::schema::{RootSchema, Schema};
 use std::sync::Mutex;
-use std::time::Duration;
 use typify::{TypeSpace, TypeSpaceSettings};
 
 /// Identity string: `typify <pinned crate version>` (from build.rs).
@@ -18,25 +17,22 @@ pub enum GenOutcome {
     Panic(String),
 }
 
+/// The generation thread's stack size. typify recurses on deep schemas.
+pub const STACK_SIZE: usize = 256 * 1024 * 1024;
+
 /// Run typify on a schema with a fixed root name of `Root`.
 ///
-/// Runs on a dedicated thread with a large stack (typify recurses on deep
-/// schemas) and catches panics. A generation that exceeds `timeout` is
-/// abandoned (the thread is leaked) and recorded as a panic.
-pub fn generate(schema: &serde_json::Value, timeout: Duration) -> GenOutcome {
+/// Runs on a dedicated thread with a large stack and catches panics. A stack
+/// overflow, a hang, or runaway memory is left to the supervisor in `main.rs`.
+pub fn generate(schema: &serde_json::Value) -> GenOutcome {
     let schema_value = schema.clone();
-    let (tx, rx) = std::sync::mpsc::channel();
     std::thread::Builder::new()
         .name("generate".to_string())
-        .stack_size(256 * 1024 * 1024)
-        .spawn(move || {
-            let _ = tx.send(generate_inner(schema_value));
-        })
-        .expect("spawn generation thread");
-    match rx.recv_timeout(timeout) {
-        Ok(outcome) => outcome,
-        Err(_) => GenOutcome::Panic(format!("generation did not finish within {timeout:?}")),
-    }
+        .stack_size(STACK_SIZE)
+        .spawn(move || generate_inner(schema_value))
+        .expect("spawn generation thread")
+        .join()
+        .unwrap_or_else(|_| GenOutcome::Panic("generation thread panicked outside catch_unwind".to_string()))
 }
 
 fn generate_inner(schema_value: serde_json::Value) -> GenOutcome {
@@ -125,11 +121,11 @@ mod tests {
 
     #[test]
     fn primitive_root_and_named_root() {
-        match generate(&serde_json::json!({"type": "integer"}), Duration::from_secs(10)) {
+        match generate(&serde_json::json!({"type": "integer"})) {
             GenOutcome::Code { root, .. } => assert_eq!(root, "i64"),
             other => panic!("{other:?}"),
         }
-        match generate(&serde_json::json!({"properties": {"a": {"type": "string"}}}), Duration::from_secs(10)) {
+        match generate(&serde_json::json!({"properties": {"a": {"type": "string"}}})) {
             GenOutcome::Code { root, code } => {
                 assert_eq!(root, "Root");
                 assert!(code.contains("pub struct Root"));
@@ -137,7 +133,7 @@ mod tests {
             other => panic!("{other:?}"),
         }
         assert!(matches!(
-            generate(&serde_json::json!({"not": {"type": "integer"}}), Duration::from_secs(10)),
+            generate(&serde_json::json!({"not": {"type": "integer"}})),
             GenOutcome::Panic(_)
         ));
     }

@@ -7,7 +7,7 @@ get out of the way. It models structure only, so validation keywords vanish
 and anything that isn't a plain object graph panics. The last release
 (0.6.0) is from October 2021.
 
-_generated 2026-11-22T02:41:27Z_
+_generated 2026-12-01T04:53:56Z_
 
 **126 of 540 standard groups pass (23.3%)**
 
@@ -108,13 +108,13 @@ _generated 2026-11-22T02:41:27Z_
 
 #### 🤯 `generation_panic` (107)
 
-68 distinct first-line errors; most common:
+64 distinct first-line errors; most common:
 
 - **6×** `Expected definition: '#/$defs/bar' $defs at <registry>/schemafy_lib-0.6.0/src/lib.rs:410`
 - **5×** `Expected definition: 'list' list at <registry>/schemafy_lib-0.6.0/src/lib.rs:410`
+- **5×** `stack overflow: schemafy overflowed its 256 MiB stack (exit status: 134)`
 - **4×** `Expected definition: '#/$defs/myobject' $defs at <registry>/schemafy_lib-0.6.0/src/lib.rs:410`
 - **3×** `Expected definition: 'extendible-dynamic-ref.json' extendible-dynamic-ref.json at <registry>/schemafy_lib-0.6.0/src/lib.rs:410`
-- **3×** `Expected definition: 'http://localhost:1234/different-id-ref-string.json' http: at <registry>/schemafy_lib-0.6.0/src/lib.rs:410`
 
 Per group:
 
@@ -758,4 +758,400 @@ Per group:
   - cases: disallows bar if foo != foo1 (accepted), disallows bar if foo is absent (accepted)
 - `proposals/propertyDependencies/unevaluatedProperties.json::propertyDependencies with unevaluatedProperties (v1)` — `accepted 'unevaluatedProperties doesn't consider propertyDependencies' though valid: false`
   - cases: unevaluatedProperties doesn't consider propertyDependencies (accepted), unevaluatedProperties doesn't see buz when foo2 is absent (accepted)
+
+## SchemaStore
+
+| ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Pass rate |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 348 | 107 | 11 | 3 | 0 | 151 | 81 | 68 | 769 | 45.3% |
+
+### Per-case match rate
+
+| Matched | Reached run | Rate (reached) | Total cases | Rate (all) |
+|---:|---:|---:|---:|---:|
+| 1415 | 1858 | 76.2% | 3954 | 35.8% |
+
+### Chart
+
+| File | ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Per group |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| schemastore/a* | 55 | 12 | 0 | 0 | 0 | 13 | 37 | 7 | 124 | ❌❌❌❌❌❌❌❌❌❌✅✅✅✅✅✅❌❌✅❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌✅🙈🙈🙈✅✅✅✅✅✅✅✅✅✅🙈✅✅✅✅✅✅✅✅✅✅✅🙈🙈✅✅✅✅✅🦀✅🙈✅✅✅✅🤯🤯🤯✅🦀🦀🙈✅🤯✅✅🤯✅🤯🦀🙈🙈✅✅✅🙈🙈🦀❌✅🦀🦀🦀🦀🤯✅✅🦀🦀🦀🦀✅✅✅✅✅ |
+| schemastore/b* | 19 | 8 | 1 | 0 | 0 | 4 | 2 | 3 | 37 | 🚧🦀✅✅🙈🤯✅❌🦀✅✅✅🙈✅🙈✅🤯✅✅✅🙈🙈🙈✅✅🦀🙈🤯✅✅🦀✅✅✅✅🙈❌ |
+| schemastore/c* | 28 | 12 | 0 | 0 | 0 | 9 | 4 | 4 | 57 | 🤯✅✅❌✅✅✅✅✅🙈🦀🙈✅🙈🙈✅🦀🦀🦀🦀✅🦀✅🦀✅✅🙈❌✅🙈✅🦀✅🤯✅🙈🙈❌✅✅🙈✅❌🦀✅🙈✅✅✅✅🙈✅🙈✅✅🤯🤯 |
+| schemastore/d* | 24 | 4 | 1 | 0 | 0 | 9 | 2 | 6 | 46 | ✅✅❌🤯✅✅🤯🙈🤯✅🤯✅🦀✅✅✅✅✅✅🤯🚧🙈✅✅✅❌✅✅✅🦀🦀✅🤯🦀✅🦀🦀🦀🦀✅✅🦀✅🙈✅🙈 |
+| schemastore/e* | 16 | 3 | 6 | 0 | 0 | 53 | 0 | 0 | 78 | ✅✅✅✅✅🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🦀🙈🙈🙈🦀🦀🦀🦀🦀🦀✅✅✅🦀✅✅✅✅🦀✅✅✅✅🚧🚧🚧🚧🚧🚧 |
+| schemastore/f* | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 10 | ✅✅🤯✅🤯✅🤯🤯🤯✅ |
+| schemastore/g* | 19 | 6 | 0 | 0 | 0 | 5 | 3 | 6 | 39 | 🦀✅🤯🤯🤯🦀🦀✅✅🦀✅✅🤯❌🙈🙈✅🙈✅🤯❌🙈✅🙈✅❌✅✅✅🙈✅✅🦀✅✅✅✅✅🤯 |
+| schemastore/h* | 16 | 1 | 0 | 0 | 0 | 3 | 1 | 1 | 22 | ✅✅✅✅🦀✅✅✅✅🦀❌✅🤯✅✅✅✅✅✅🦀✅🙈 |
+| schemastore/i* | 2 | 1 | 0 | 0 | 0 | 2 | 0 | 0 | 5 | ✅🦀✅🙈🦀 |
+| schemastore/j* | 11 | 1 | 0 | 0 | 0 | 3 | 2 | 3 | 20 | ✅✅🤯🦀❌✅✅✅✅✅🤯❌✅✅✅✅🦀🤯🙈🦀 |
+| schemastore/k* | 2 | 2 | 0 | 0 | 0 | 4 | 5 | 0 | 13 | 🦀🦀🦀❌❌❌❌❌🙈✅✅🦀🙈 |
+| schemastore/l* | 10 | 7 | 0 | 0 | 0 | 3 | 0 | 1 | 21 | ✅✅✅✅🙈🦀✅🤯✅✅✅🙈✅🙈🙈🦀✅🙈🙈🙈🦀 |
+| schemastore/m* | 23 | 5 | 1 | 0 | 0 | 6 | 4 | 7 | 46 | 🙈🦀🦀✅✅🤯✅✅🦀✅✅✅❌✅🦀❌✅🤯✅✅🤯✅✅✅🦀✅🤯🤯✅✅🦀✅✅✅🙈🚧❌🙈✅❌🙈🙈✅🤯🤯✅ |
+| schemastore/n* | 13 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 15 | ✅🦀✅✅✅✅✅🙈✅✅✅✅✅✅✅ |
+| schemastore/o* | 10 | 4 | 0 | 0 | 0 | 1 | 0 | 0 | 15 | ✅✅✅✅🙈🙈🦀✅✅🙈🙈✅✅✅✅ |
+| schemastore/p* | 20 | 9 | 0 | 0 | 0 | 11 | 4 | 5 | 49 | 🦀❌✅🙈🦀🙈✅✅🤯✅🤯✅🙈🦀✅🦀✅✅✅🦀🤯🦀🙈✅✅✅🙈🦀✅❌✅🦀✅🤯🙈🤯✅✅✅✅✅🦀🙈🦀🙈🙈🦀❌❌ |
+| schemastore/q* | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | ✅🙈✅✅ |
+| schemastore/r* | 9 | 2 | 0 | 1 | 0 | 6 | 2 | 0 | 20 | ❌✅🦀✅🦀🦀🦀🦀✅🙈✅✅🤪✅🦀✅✅🙈✅❌ |
+| schemastore/s* | 28 | 9 | 0 | 0 | 0 | 1 | 10 | 8 | 56 | 🙈✅✅🙈✅✅✅✅✅❌❌❌❌❌❌❌❌❌🤯✅🤯🤯🤯🤯🤯🙈✅✅✅❌🦀🙈✅✅🙈🙈✅✅✅✅✅🙈✅✅🤯✅✅✅✅✅✅🙈🤯🙈✅✅ |
+| schemastore/t* | 15 | 10 | 1 | 2 | 0 | 9 | 4 | 4 | 45 | ✅✅🦀🙈✅✅🙈🙈❌🙈🚧✅🦀✅❌✅✅🦀✅🦀🦀🙈❌✅🤯🤯✅✅✅🤯🙈🦀🤪❌✅✅🦀🙈🙈🙈🙈🦀🤪🦀🤯 |
+| schemastore/u* | 5 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 9 | ✅✅🙈✅✅🙈🤯🤯✅ |
+| schemastore/v* | 8 | 0 | 0 | 0 | 0 | 4 | 1 | 2 | 15 | ✅✅❌🦀🦀🦀🤯✅🤯🦀✅✅✅✅✅ |
+| schemastore/w* | 5 | 5 | 1 | 0 | 0 | 1 | 0 | 0 | 12 | 🙈✅🦀🚧🙈🙈✅✅✅✅🙈🙈 |
+| schemastore/x* | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 🤯 |
+| schemastore/y* | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 2 | 4 | 🦀🤯✅🤯 |
+| schemastore/z* | 1 | 2 | 0 | 0 | 0 | 2 | 0 | 1 | 6 | ✅🦀🙈🤯🦀🙈 |
+| **Total** | **348** | **107** | **11** | **3** | **0** | **151** | **81** | **68** | **769** |  |
+
+### Failures
+
+#### 🤯 `generation_panic` (68)
+
+29 distinct first-line errors; most common:
+
+- **17×** `generation did not finish within 60s`
+- **11×** `stack overflow: schemafy overflowed its 256 MiB stack (exit status: 134)`
+- **9×** `index out of bounds: the len is 0 but the index is 0 at <registry>/schemafy_lib-0.6.0/src/lib.rs:440`
+- **3×** `Expected definition: 'schema-org-thing.json' schema-org-thing.json at <registry>/schemafy_lib-0.6.0/src/lib.rs:410`
+- **2×** `Expected string for enum got '0' at <registry>/schemafy_lib-0.6.0/src/lib.rs:696`
+
+Per group:
+
+- `schemastore/any.json::any (7)` — `index out of bounds: the len is 0 but the index is 0 at <registry>/schemafy_lib-0.6.0/src/lib.rs:440`
+- `schemastore/anywork-ac-1.0.json::AnyWork Automation config (7)` — `stack overflow: schemafy overflowed its 256 MiB stack (exit status: 134)`
+- `schemastore/anywork-ac-1.1.json::AnyWork Automation Configuration schema (7)` — `stack overflow: schemafy overflowed its 256 MiB stack (exit status: 134)`
+- `schemastore/appveyor.json::JSON schema for AppVeyor CI configuration files (7)` — `Expected string for enum got 'false' at <registry>/schemafy_lib-0.6.0/src/lib.rs:696`
+- `schemastore/asconfig-schema.json::JSON schema for asconfig.json (7)` — `Expected definition: '#/definitions/compilerOptions/properties/bindings/definitions/bindings' properties at <registry>/schemafy_lib-0.6.0/src/lib.rs:410`
+- `schemastore/aspire-8.0.json::aspire-8.0 (7)` — `called 'Result::unwrap()' on an 'Err' value: Error("invalid type: boolean 'false', expected struct Schema", line: 0, column: 0) at <registry>/schemafy_lib-0.6.0…`
+- `schemastore/azure-devops-extension-manifest-1.0.json::azure-devops-extension-manifest-1.0 (7)` — `Expected string for enum got '0' at <registry>/schemafy_lib-0.6.0/src/lib.rs:696`
+- `schemastore/bigquery-table.json::bigquery-table (7)` — `stack overflow: schemafy overflowed its 256 MiB stack (exit status: 134)`
+- `schemastore/bower.json::JSON schema for Bower configuration files (7)` — `index out of bounds: the len is 0 but the index is 0 at <registry>/schemafy_lib-0.6.0/src/lib.rs:440`
+- `schemastore/bukkit-plugin.json::JSON schema for Bukkit Plugin YAML (7)` — `index out of bounds: the len is 0 but the index is 0 at <registry>/schemafy_lib-0.6.0/src/lib.rs:440`
+- `schemastore/cargo-config.json::cargo configuration (7)` — `generation did not finish within 60s`
+- `schemastore/cloudify.json::Blueprint (7)` — `stack overflow: schemafy overflowed its 256 MiB stack (exit status: 134)`
+- `schemastore/csslintrc.json::JSON schema for CSS Lint configuration files (7)` — `Expected string for enum got '2' at <registry>/schemafy_lib-0.6.0/src/lib.rs:696`
+- `schemastore/ctfd.json::ctfd (2020-12)` — `Expected definition: '#/$defs/Config' $defs at <registry>/schemafy_lib-0.6.0/src/lib.rs:410`
+- `schemastore/datalogic-scan2deploy-android.json::Android-Scan2Deploy Schema (7)` — `index out of bounds: the len is 0 but the index is 0 at <registry>/schemafy_lib-0.6.0/src/lib.rs:440`
+- `schemastore/dein.json::dein.vim (7)` — `Expected string for enum got '0' at <registry>/schemafy_lib-0.6.0/src/lib.rs:696`
+- `schemastore/dependabot-2.0.json::GitHub Dependabot v2 config (7)` — `generation did not finish within 60s`
+- `schemastore/deployed.json::deployed cli (7)` — `index out of bounds: the len is 0 but the index is 0 at <registry>/schemafy_lib-0.6.0/src/lib.rs:440`
+- `schemastore/devup.json::DevupJson (7)` — `Expected definition: '#/$defs/Theme' $defs at <registry>/schemafy_lib-0.6.0/src/lib.rs:410`
+- `schemastore/drupal-info.json::JSON schema for Drupal extension info file (7)` — `stack overflow: schemafy overflowed its 256 MiB stack (exit status: 134)`
+- `schemastore/feed.json::JSON schema for the JSON Feed format (7)` — `Expected definition: 'feed-1#/definitions/uri' uri at <registry>/schemafy_lib-0.6.0/src/lib.rs:410`
+- `schemastore/flatpak-manifest.json::flatpak-builder manifest (7)` — `generation did not finish within 60s`
+- `schemastore/foundryvtt-module-manifest.json::JSON schema for Foundry VTT module manifest files - module.json (7)` — `stack overflow: schemafy overflowed its 256 MiB stack (exit status: 134)`
+- `schemastore/foundryvtt-system-manifest.json::JSON schema for Foundry VTT system files - system.json. (7)` — `stack overflow: schemafy overflowed its 256 MiB stack (exit status: 134)`
+- `schemastore/foundryvtt-world-manifest.json::JSON schema for Foundry VTT world manifest files - world.json. (7)` — `stack overflow: schemafy overflowed its 256 MiB stack (exit status: 134)`
+- `schemastore/gaspar-1.0.json::Gaspar Config (7)` — `generation did not finish within 60s`
+- `schemastore/gaspar-3.0.json::Gaspar Config (7)` — `generation did not finish within 60s`
+- `schemastore/gcp-blueprint-metadata.json::gcp-blueprint-metadata (7)` — `Expected definition: '#/$defs/BlueprintMetadata' $defs at <registry>/schemafy_lib-0.6.0/src/lib.rs:410`
+- `schemastore/gitea-issue-forms.json::GitHub issue forms config file schema (7)` — `stack overflow: schemafy overflowed its 256 MiB stack (exit status: 134)`
+- `schemastore/github-issue-forms.json::GitHub issue forms config file schema (7)` — `stack overflow: schemafy overflowed its 256 MiB stack (exit status: 134)`
+- `schemastore/grunt-watch-task.json::JSON schema for the Grunt Watch task (7)` — `stack overflow: schemafy overflowed its 256 MiB stack (exit status: 134)`
+- `schemastore/hemtt-0.6.2.json::The Root Schema (7)` — `generation did not finish within 60s`
+- `schemastore/jekyll.json::jekyll config schema (7)` — `index out of bounds: the len is 0 but the index is 0 at <registry>/schemafy_lib-0.6.0/src/lib.rs:440`
+- `schemastore/jsconfig.json::JSON schema for a JavaScript project using TypeScript tooling (7)` — `Ident is not allowed to be empty; use Option<Ident> at <registry>/schemafy_lib-0.6.0/src/lib.rs:595`
+- `schemastore/jsonld.json::Schema for JSON-LD (7)` — `index out of bounds: the len is 0 but the index is 0 at <registry>/schemafy_lib-0.6.0/src/lib.rs:440`
+- `schemastore/libman.json::JSON schema for client-side library config files (7)` — `generation did not finish within 60s`
+- `schemastore/maru-tasks.json::maru-tasks (2020-12)` — `Expected definition: '#/$defs/TasksFile' $defs at <registry>/schemafy_lib-0.6.0/src/lib.rs:410`
+- `schemastore/minecraft-custom-main-menu-mod.json::Minecraft Custom Main Menu Mod Schema (7)` — `generation did not finish within 60s`
+- `schemastore/minecraft-dimension.json::Minecraft Data Pack Dimension (7)` — `generation did not finish within 60s`
+- `schemastore/minecraft-predicate.json::Minecraft Data Pack Predicate (7)` — `generation did not finish within 60s`
+- `schemastore/minecraft-recipe.json::minecraft data pack recipe (7)` — `generation did not finish within 60s`
+- `schemastore/mta.json::com.sap.mta.mta-schema_3.3 (7)` — `Expected definition: 'mtad.json#/properties/parameters' parameters at <registry>/schemafy_lib-0.6.0/src/lib.rs:410`
+- `schemastore/mtaext.json::.mtaext v3.3 (7)` — `Expected definition: 'mtad.json#/properties/parameters' properties at <registry>/schemafy_lib-0.6.0/src/lib.rs:410`
+- `schemastore/paper-plugin.json::Paper paper-plugin.yml (7)` — `Expected string for enum got 'true' at <registry>/schemafy_lib-0.6.0/src/lib.rs:696`
+- `schemastore/partial-pixi.json::'[tool.pixi]' for 'pyproject.toml' (7)` — `Expected definition: '#/$defs/InheritableMatchspecTable' $defs at <registry>/schemafy_lib-0.6.0/src/lib.rs:410`
+- `schemastore/pnpm-workspace.json::pnpm Workspace Specification (7)` — `Expected string for enum got 'false' at <registry>/schemafy_lib-0.6.0/src/lib.rs:696`
+- `schemastore/project.json::JSON schema for .NET Core project.json files (7)` — `Expected definition: '#/definitions/buildOptions/properties/compile' properties at <registry>/schemafy_lib-0.6.0/src/lib.rs:410`
+- `schemastore/prometheus.json::Prometheus (7)` — `generation did not finish within 60s`
+- `schemastore/scarb.json::TomlManifest (2020-12)` — `Expected definition: '#/$defs/TomlCairo' $defs at <registry>/schemafy_lib-0.6.0/src/lib.rs:410`
+- `schemastore/schema-org-action.json::JSON schema for schema.org / Action (7)` — `Expected definition: 'schema-org-thing.json' schema-org-thing.json at <registry>/schemafy_lib-0.6.0/src/lib.rs:410`
+- … and 18 more
+
+#### ❌ `generation_error` (81)
+
+5 distinct first-line errors; most common:
+
+- **46×** `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- **26×** `schema did not parse as schemafy_lib::Schema: invalid type: boolean 'true', expected struct Schema`
+- **7×** `schema did not parse as schemafy_lib::Schema: invalid type: boolean 'false', expected struct Schema`
+- **1×** `schema did not parse as schemafy_lib::Schema: invalid type: floating point '90.0', expected a boolean`
+- **1×** `schema did not parse as schemafy_lib::Schema: invalid type: integer '1', expected a boolean`
+
+Per group:
+
+- `schemastore/abc-clinical-demand-forecast-1.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-clinical-demand-forecast-2.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-clinical-demand-forecast-3.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-clinical-demand-forecast-4.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-clinical-demand-forecast-5.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-clinical-demand-forecast-5.1.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-clinical-demand-forecast-5.2.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-clinical-demand-forecast-5.3.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-clinical-demand-forecast-6.0.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-clinical-demand-forecast-6.1.0.json::ABCClinicalDemandForecast JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-inventory-module-data-5.3.0.json::ABCInventoryModuleData JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-inventory-module-data-5.4.0.json::ABCInventoryModuleData JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-supply-plan-1.0.0.json::ABCSupplyPlan JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-supply-plan-10.0.0.json::ABCSupplyPlan JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-supply-plan-10.1.0.json::ABCSupplyPlan JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-supply-plan-11.0.0.json::ABCSupplyPlan JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-supply-plan-11.1.0.json::ABCSupplyPlan JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-supply-plan-11.2.0.json::ABCSupplyPlan JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-supply-plan-11.3.0.json::ABCSupplyPlan JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-supply-plan-11.4.0.json::ABCSupplyPlan JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-supply-plan-12.0.0.json::ABCSupplyPlan JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-supply-plan-13.0.0.json::ABCSupplyPlan JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-supply-plan-14.0.0.json::ABCSupplyPlan JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-supply-plan-14.1.0.json::ABCSupplyPlan JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-supply-plan-14.2.0.json::ABCSupplyPlan JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-supply-plan-14.3.0.json::ABCSupplyPlan JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-supply-plan-14.4.0.json::ABCSupplyPlan JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-supply-plan-14.5.0.json::ABCSupplyPlan JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-supply-plan-2.0.0.json::ABCSupplyPlan JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-supply-plan-3.0.0.json::ABCSupplyPlan JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-supply-plan-4.0.0.json::ABCSupplyPlan JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-supply-plan-5.0.0.json::ABCSupplyPlan JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-supply-plan-6.0.0.json::ABCSupplyPlan JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-supply-plan-7.0.0.json::ABCSupplyPlan JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-supply-plan-8.0.0.json::ABCSupplyPlan JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/abc-supply-plan-9.0.0.json::ABCSupplyPlan JSON Schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/aws-cdk-appconfig-featureflags-1.0.0.json::aws-cdk-appconfig-featureflags-1.0.0 (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: boolean 'true', expected struct Schema`
+- `schemastore/bitrise.json::bitrise (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: boolean 'true', expected struct Schema`
+- `schemastore/bxci.schema-3.x.json::bxci.schema-3.x (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: boolean 'false', expected struct Schema`
+- `schemastore/cargo.json::Cargo.toml (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: boolean 'true', expected struct Schema`
+- `schemastore/claude-code-settings.json::Claude Code Settings (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: integer '0', expected a boolean`
+- `schemastore/codex-plugin-manifest.json::Codex plugin manifest (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: boolean 'true', expected struct Schema`
+- `schemastore/compile-commands.json::LLVM compilation database (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: boolean 'true', expected struct Schema`
+- `schemastore/databricks-metric-view.json::Databricks Unity Catalog metric view (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: boolean 'true', expected struct Schema`
+- `schemastore/dofigen.json::Dofigen (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: boolean 'true', expected struct Schema`
+- `schemastore/github-action.json::github-action (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: boolean 'true', expected struct Schema`
+- `schemastore/github-pages-jekyll.json::GitHub Pages Jekyll config schema (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: boolean 'false', expected struct Schema`
+- `schemastore/github-workflow.json::github-workflow (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: boolean 'true', expected struct Schema`
+- `schemastore/hatch.json::Hatch (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: boolean 'false', expected struct Schema`
+- `schemastore/jfrog-pipelines.json::jfrog-pipelines (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: boolean 'true', expected struct Schema`
+- … and 31 more
+
+#### 🦀 `compile_fail` (151)
+
+73 distinct first-line errors; most common:
+
+- **45×** `error[E0425]: cannot find type 'GenericValueDef' in this scope`
+- **9×** `error[E0428]: the name 'Root' is defined multiple times`
+- **6×** `error[E0425]: cannot find type 'LocalizedTextDef' in this scope`
+- **5×** `error[E0425]: cannot find type 'Path' in this scope`
+- **4×** `error: expected identifier, found reserved identifier '_'`
+
+Per group:
+
+- `schemastore/allstar-config.json::allstar.yaml (7)` — `error[E0428]: the name 'EtcGMT0' is defined multiple times`
+- `schemastore/app-config.json::Application Configuration Schema (7)` — `error[E0124]: field 'authorization' is already declared`
+- `schemastore/apple-app-site-association.json::Apple Universal Links Config (7)` — `error[E0425]: cannot find type 'AppIds' in this scope`
+- `schemastore/assetlinks.json::Google Digital Assetlinks (7)` — `error[E0425]: cannot find type 'AndroidApp' in this scope`
+- `schemastore/avro-avsc.json::Avro Schema Definition (7)` — `error[E0072]: recursive types 'AvroArray' and 'TypesType' have infinite size`
+- `schemastore/azure-deviceupdate-import-manifest-4.0.json::JSON Schema for Azure Device Update for IoT Hub 'Import Manifest' version 4.0 (7)` — `error[E0425]: cannot find type 'Filename' in this scope`
+- `schemastore/azure-deviceupdate-import-manifest-5.0.json::JSON Schema for Azure Device Update for IoT Hub 'Import Manifest' version 5.0 (7)` — `error[E0425]: cannot find type 'Filename' in this scope`
+- `schemastore/azure-deviceupdate-update-manifest-4.json::JSON Schema for Azure Device Update for IoT Hub 'Update Manifest' version 4.0 (7)` — `error[E0425]: cannot find type 'Compatibility' in this scope`
+- `schemastore/azure-deviceupdate-update-manifest-5.json::JSON Schema for Azure Device Update for IoT Hub 'Update Manifest' version 4.0 (7)` — `error[E0425]: cannot find type 'Compatibility' in this scope`
+- `schemastore/azure-iot-edge-deployment-template-1.0.json::JSON schema for Azure IoT Edge Deployment Template version 1.0 (7)` — `error[E0425]: cannot find type 'Env' in this scope`
+- `schemastore/azure-iot-edge-deployment-template-2.0.json::JSON schema for Azure IoT Edge Deployment Template version 2.0 (7)` — `error[E0425]: cannot find type 'ModuleType' in this scope`
+- `schemastore/azure-iot-edge-deployment-template-3.0.json::JSON schema for Azure IoT Edge Deployment Template version 3.0 (Edge Agent schema v1.1 + Edge Hub schema v1.1 ) (7)` — `error[E0425]: cannot find type 'Image' in this scope`
+- `schemastore/azure-iot-edge-deployment-template-4.0.json::JSON schema for Azure IoT Edge Deployment Template version 4.0 (Edge Agent schema v1.1 + Edge Hub schema v1.2 ) (7)` — `error[E0425]: cannot find type 'Image' in this scope`
+- `schemastore/bamboo-spec.json::Bamboo CI Specification (7)` — `error[E0428]: the name 'Permission' is defined multiple times`
+- `schemastore/bmml.json::BMML Business Model v2 (7)` — `error[E0425]: cannot find type 'Channel' in this scope`
+- `schemastore/buf.policy.json::buf.policy.yaml (7)` — `error[E0425]: cannot find type 'BreakingRule' in this scope`
+- `schemastore/bunfig.json::Bun configuration (7)` — `error[E0425]: cannot find type 'Registry' in this scope`
+- `schemastore/cheatsheets.json::A cheatsheet config schema (7)` — `error[E0425]: cannot find type 'Path' in this scope`
+- `schemastore/cibuildwheel.json::cibuildwheel (7)` — `error[E0425]: cannot find type 'PartialCibuildwheelJson' in this scope`
+- `schemastore/cinnamon-spice.info.json::Cinnamon Spice info.json schema (7)` — `error[E0425]: cannot find type 'License' in this scope`
+- `schemastore/clang-format-18.x.json::.clang-format config (7)` — `error[E0425]: cannot find type 'BasedOnStyle' in this scope`
+- `schemastore/clang-format-21.x.json::.clang-format config (7)` — `error[E0425]: cannot find type 'BasedOnStyle' in this scope`
+- `schemastore/clangd.json::clangd (7)` — `error[E0425]: cannot find type 'Path' in this scope`
+- `schemastore/claude-code-keybindings.json::Claude Code Keybindings (7)` — `error[E0425]: cannot find type 'KeybindingBlock' in this scope`
+- `schemastore/cloudbuild.json::Google Cloud Build build config file (7)` — `error[E0124]: field 'repository_project_id' is already declared`
+- `schemastore/compilerconfig.json::compilerconfig (7)` — `error[E0425]: cannot find type 'JavascriptMinify' in this scope`
+- `schemastore/detekt-1.22.0.json::detekt-1.22.0 (7)` — `error[E0425]: cannot find type 'RuleProperties' in this scope`
+- `schemastore/drone.json::Drone CI configuration file (7)` — `error[E0425]: cannot find type 'IoK8SApiCoreV1PodDNSConfig' in this scope`
+- `schemastore/drupal-breakpoints.json::JSON schema for Drupal breakpoints file (7)` — `error[E0428]: the name 'Root' is defined multiple times`
+- `schemastore/drupal-layouts.json::JSON schema for Drupal layouts file (7)` — `error[E0428]: the name 'Root' is defined multiple times`
+- `schemastore/drupal-links-action.json::JSON schema for Drupal action links file (7)` — `error[E0428]: the name 'Root' is defined multiple times`
+- `schemastore/drupal-links-contextual.json::JSON schema for Drupal contextual links file (7)` — `error[E0428]: the name 'Root' is defined multiple times`
+- `schemastore/drupal-links-menu.json::JSON schema for Drupal menu links file (7)` — `error[E0428]: the name 'Root' is defined multiple times`
+- `schemastore/drupal-links-task.json::JSON schema for Drupal task links file (7)` — `error[E0428]: the name 'Root' is defined multiple times`
+- `schemastore/drupal-recipe.json::New recipe (7)` — `error[E0425]: cannot find type 'CloneAs' in this scope`
+- `schemastore/enonic-xp-admin-extension-8.0.0-B4.json::enonic-xp-admin-extension-8.0.0-B4 (2020-12)` — `error[E0425]: cannot find type 'GenericValueDef' in this scope`
+- `schemastore/enonic-xp-admin-extension-8.0.0-B5.json::enonic-xp-admin-extension-8.0.0-B5 (2020-12)` — `error[E0425]: cannot find type 'GenericValueDef' in this scope`
+- `schemastore/enonic-xp-admin-extension-8.0.0.json::enonic-xp-admin-extension-8.0.0 (2020-12)` — `error[E0425]: cannot find type 'GenericValueDef' in this scope`
+- `schemastore/enonic-xp-admin-tool-8.0.0-B4.json::enonic-xp-admin-tool-8.0.0-B4 (2020-12)` — `error[E0425]: cannot find type 'GenericValueDef' in this scope`
+- `schemastore/enonic-xp-admin-tool-8.0.0-B5.json::enonic-xp-admin-tool-8.0.0-B5 (2020-12)` — `error[E0425]: cannot find type 'GenericValueDef' in this scope`
+- `schemastore/enonic-xp-admin-tool-8.0.0.json::enonic-xp-admin-tool-8.0.0 (2020-12)` — `error[E0425]: cannot find type 'GenericValueDef' in this scope`
+- `schemastore/enonic-xp-api-8.0.0-B4.json::enonic-xp-api-8.0.0-B4 (2020-12)` — `error[E0425]: cannot find type 'GenericValueDef' in this scope`
+- `schemastore/enonic-xp-api-8.0.0-B5.json::enonic-xp-api-8.0.0-B5 (2020-12)` — `error[E0425]: cannot find type 'GenericValueDef' in this scope`
+- `schemastore/enonic-xp-api-8.0.0.json::enonic-xp-api-8.0.0 (2020-12)` — `error[E0425]: cannot find type 'GenericValueDef' in this scope`
+- `schemastore/enonic-xp-application-8.0.0-B4.json::enonic-xp-application-8.0.0-B4 (2020-12)` — `error[E0425]: cannot find type 'GenericValueDef' in this scope`
+- `schemastore/enonic-xp-application-8.0.0-B5.json::enonic-xp-application-8.0.0-B5 (2020-12)` — `error[E0425]: cannot find type 'GenericValueDef' in this scope`
+- `schemastore/enonic-xp-application-8.0.0.json::enonic-xp-application-8.0.0 (2020-12)` — `error[E0425]: cannot find type 'GenericValueDef' in this scope`
+- `schemastore/enonic-xp-cms-8.0.0-B4.json::enonic-xp-cms-8.0.0-B4 (2020-12)` — `error[E0425]: cannot find type 'GenericValueDef' in this scope`
+- `schemastore/enonic-xp-cms-8.0.0-B5.json::enonic-xp-cms-8.0.0-B5 (2020-12)` — `error[E0425]: cannot find type 'GenericValueDef' in this scope`
+- `schemastore/enonic-xp-cms-8.0.0.json::enonic-xp-cms-8.0.0 (2020-12)` — `error[E0425]: cannot find type 'GenericValueDef' in this scope`
+- … and 101 more
+
+#### 🤪 `mixed` (3)
+
+- `schemastore/revola.json::Revola Configuration (7)` — `test/revola/revola.json: invalid type: string "echo init", expected a sequence`
+  - cases: test/revola/revola.json (rejected), negative_test/revola/preset.json (accepted)
+- `schemastore/ttheme-work.json::ttheme work (7)` — `test/ttheme-work/evangelion.toml: invalid type: string "soryu_asuka_langley", expected a sequence`
+  - cases: test/ttheme-work/evangelion.toml (rejected), test/ttheme-work/jubeat.toml (rejected), negative_test/ttheme-work/also-twice.toml (accepted), negative_test/ttheme-work/danbooru-with-a-space.toml (accepted), negative_test/ttheme-work/lead-uppercase.toml (accepted)
+- `schemastore/typo3-set-settings-definitions.json::TYPO3 site set settings definitions (7)` — `test/typo3-set-settings-definitions/settings.definitions.yaml: invalid type: null, expected struct Category`
+  - cases: test/typo3-set-settings-definitions/settings.definitions.yaml (rejected), negative_test/typo3-set-settings-definitions/setting-missing-default.yaml (accepted)
+
+#### 🚧 `false_reject` (11)
+
+11 distinct first-line errors; most common:
+
+- **1×** `test/babelrc/babel-7-13-options.json: invalid type: map, expected a string`
+- **1×** `test/docfx/aspnetcore.json: invalid type: map, expected a string`
+- **1×** `test/expo-52.0.0/with-new-arch-app.json: invalid type: map, expected a string`
+- **1×** `test/expo-53.0.0/hotdog-app.json: invalid type: string "expo-video", expected a sequence`
+- **1×** `test/expo-54.0.0/app.json: invalid type: string "expo-router", expected a sequence`
+
+Per group:
+
+- `schemastore/babelrc.json::JSON schema for Babel 6+ configuration files (7)` — `test/babelrc/babel-7-13-options.json: invalid type: map, expected a string`
+  - cases: test/babelrc/babel-7-13-options.json (rejected), test/babelrc/exampe-4.json (rejected)
+- `schemastore/docfx.json::DocFx configuration file (7)` — `test/docfx/aspnetcore.json: invalid type: map, expected a string`
+  - cases: test/docfx/aspnetcore.json (rejected), test/docfx/docfx-seed.json (rejected), test/docfx/dotnet-docs.json (rejected)
+- `schemastore/expo-52.0.0.json::expo-52.0.0 (7)` — `test/expo-52.0.0/with-new-arch-app.json: invalid type: map, expected a string`
+  - cases: test/expo-52.0.0/with-new-arch-app.json (rejected), test/expo-52.0.0/with-router-tv-app-.json (rejected)
+- `schemastore/expo-53.0.0.json::JSON schema for Expo SDK 53 app manifest (7)` — `test/expo-53.0.0/hotdog-app.json: invalid type: string "expo-video", expected a sequence`
+  - cases: test/expo-53.0.0/hotdog-app.json (rejected)
+- `schemastore/expo-54.0.0.json::JSON schema for Expo SDK 54 app manifest (7)` — `test/expo-54.0.0/app.json: invalid type: string "expo-router", expected a sequence`
+  - cases: test/expo-54.0.0/app.json (rejected)
+- `schemastore/expo-55.0.0.json::JSON schema for Expo SDK 55 app manifest (7)` — `test/expo-55.0.0/app.json: invalid type: string "expo-router", expected a sequence`
+  - cases: test/expo-55.0.0/app.json (rejected)
+- `schemastore/expo-56.0.0.json::JSON schema for Expo SDK 56 app manifest (7)` — `test/expo-56.0.0/app.json: invalid type: string "expo-router", expected a sequence`
+  - cases: test/expo-56.0.0/app.json (rejected)
+- `schemastore/expo-57.0.0.json::JSON schema for Expo SDK 57 app manifest (7)` — `test/expo-57.0.0/app.json: invalid type: string "expo-router", expected a sequence`
+  - cases: test/expo-57.0.0/app.json (rejected)
+- `schemastore/mocharc.json::Mocha JS Configuration File Schema (7)` — `test/mocharc/mocharc.test.json: invalid type: string "test/**/*.spec.js", expected a sequence`
+  - cases: test/mocharc/mocharc.test.json (rejected)
+- `schemastore/thunderbird-extension.json::Thunderbird MailExtension manifest (7)` — `test/thunderbird-extension/sample-mv2.json: invalid type: string "compose.png", expected struct Icon`
+  - cases: test/thunderbird-extension/sample-mv2.json (rejected)
+- `schemastore/webextension.json::JSON schema for WebExtensions manifest files (7)` — `test/webextension/mdn-example-annotate-page.json: invalid type: string "icons/star.png", expected struct Icon`
+  - cases: test/webextension/mdn-example-annotate-page.json (rejected), test/webextension/mdn-example-apply-css.json (rejected), test/webextension/mdn-example-chill-out.json (rejected), test/webextension/mdn-exmaple-history-deleter.json (rejected), test/webextension/mdn-exmaple-menu-demo.json (rejected)
+
+#### 🙈 `false_accept` (107)
+
+107 distinct first-line errors; most common:
+
+- **1×** `accepted 'negative_test/accelerator/accelerator-invalid-engine-strategy.yaml' though valid: false`
+- **1×** `accepted 'negative_test/act3/invalid-workflow.yml' though valid: false`
+- **1×** `accepted 'negative_test/actionlint/invalid-ignore-shape.yaml' though valid: false`
+- **1×** `accepted 'negative_test/aiproj-1.12/javascript-dependencies-path.json' though valid: false`
+- **1×** `accepted 'negative_test/algovoi-compliance-receipt-v1/empty-jurisdiction-flags.json' though valid: false`
+
+Per group:
+
+- `schemastore/accelerator.json::accelerator (7)` — `accepted 'negative_test/accelerator/accelerator-invalid-engine-strategy.yaml' though valid: false`
+  - cases: negative_test/accelerator/accelerator-invalid-engine-strategy.yaml (accepted), negative_test/accelerator/accelerator-invalid-engine-transform-type.yaml (accepted), negative_test/accelerator/accelerator-invalid-include-ant-pattern.yaml (accepted), negative_test/accelerator/accelerator-invalid-options-datatype.yaml (accepted), negative_test/accelerator/accelerator-invalid-options-name.yaml (accepted)
+- `schemastore/act3.json::act3 configuration (7)` — `accepted 'negative_test/act3/invalid-workflow.yml' though valid: false`
+  - cases: negative_test/act3/invalid-workflow.yml (accepted)
+- `schemastore/actionlint.json::actionlint configuration (7)` — `accepted 'negative_test/actionlint/invalid-ignore-shape.yaml' though valid: false`
+  - cases: negative_test/actionlint/invalid-ignore-shape.yaml (accepted), negative_test/actionlint/unknown-path-key.yaml (accepted), negative_test/actionlint/unknown-root-key.yaml (accepted)
+- `schemastore/aiproj-1.12.json::aiproj (7)` — `accepted 'negative_test/aiproj-1.12/javascript-dependencies-path.json' though valid: false`
+  - cases: negative_test/aiproj-1.12/javascript-dependencies-path.json (accepted)
+- `schemastore/algovoi-compliance-receipt-v1.json::AlgoVoi Compliance Receipt v1 (7)` — `accepted 'negative_test/algovoi-compliance-receipt-v1/empty-jurisdiction-flags.json' though valid: false`
+  - cases: negative_test/algovoi-compliance-receipt-v1/empty-jurisdiction-flags.json (accepted), negative_test/algovoi-compliance-receipt-v1/extra-field-score.json (accepted), negative_test/algovoi-compliance-receipt-v1/invalid-did-format.json (accepted), negative_test/algovoi-compliance-receipt-v1/invalid-screen-result.json (accepted), negative_test/algovoi-compliance-receipt-v1/unknown-canon-version.json (accepted)
+- `schemastore/all-contributors.json::All Contributors configuration file (7)` — `accepted 'negative_test/all-contributors/additional-property.json' though valid: false`
+  - cases: negative_test/all-contributors/additional-property.json (accepted), negative_test/all-contributors/contributor-additional-property.json (accepted), negative_test/all-contributors/empty-contributions.json (accepted), negative_test/all-contributors/non-uri-avatar.json (accepted), negative_test/all-contributors/non-uri-profile.json (accepted)
+- `schemastore/allstar-scorecard.json::Allstar Scorecard policy configuration (7)` — `accepted 'negative_test/allstar-scorecard/invalid-sarif-type.yaml' though valid: false`
+  - cases: negative_test/allstar-scorecard/invalid-sarif-type.yaml (accepted)
+- `schemastore/appsettings.json::JSON schema ASP.NET Core's appsettings.json file (7)` — `accepted 'negative_test/appsettings/serilog-1.json' though valid: false`
+  - cases: negative_test/appsettings/serilog-1.json (accepted), negative_test/appsettings/serilog-2.json (accepted)
+- `schemastore/attw.json::attw configuration (7)` — `accepted 'negative_test/attw/incompatible-source.json' though valid: false`
+  - cases: negative_test/attw/incompatible-source.json (accepted), negative_test/attw/invalid-ignore-resolution.json (accepted), negative_test/attw/invalid-profile.json (accepted)
+- `schemastore/aurora-1.0.json::Aurora Agile Meta Framework (7)` — `accepted 'negative_test/aurora-1.0/invalid-http-method.aurora.yaml' though valid: false`
+  - cases: negative_test/aurora-1.0/invalid-http-method.aurora.yaml (accepted), negative_test/aurora-1.0/invalid-index-type.aurora.yaml (accepted), negative_test/aurora-1.0/invalid-property-type.aurora.yaml (accepted), negative_test/aurora-1.0/invalid-relationship-type.aurora.yaml (accepted), negative_test/aurora-1.0/invalid-resolve-type.aurora.yaml (accepted)
+- `schemastore/aurora-2.0.json::Aurora Agile Meta Framework (7)` — `accepted 'negative_test/aurora-2.0/invalid-additional-api-excluded-layers-duplicate.aurora.yaml' though valid: false`
+  - cases: negative_test/aurora-2.0/invalid-additional-api-excluded-layers-duplicate.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-additional-api-excluded-layers-empty.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-additional-api-excluded-layers-unknown-layer.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-additional-property.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-array-element-type.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-encrypted-type.aurora.yaml (accepted), … and 19 more
+- `schemastore/ava.json::AVA Config Schema (7)` — `accepted 'negative_test/ava/additional_properties_fails.json' though valid: false`
+  - cases: negative_test/ava/additional_properties_fails.json (accepted), negative_test/ava/concurrency-negative.json (accepted), negative_test/ava/invalid_timeout_fails.json (accepted), negative_test/ava/require-empty-argument-array.json (accepted)
+- `schemastore/bigconfig.json::Bigconfig (7)` — `accepted 'negative_test/bigconfig/invalid-row-creation-time.yaml' though valid: false`
+  - cases: negative_test/bigconfig/invalid-row-creation-time.yaml (accepted), negative_test/bigconfig/invalid-saved-metric-def.yaml (accepted), negative_test/bigconfig/invalid-type-bigconfig.yaml (accepted)
+- `schemastore/bosh-deploy-config.json::bosh-deploy-config (7)` — `accepted 'negative_test/bosh-deploy-config/exclude-only.yaml' though valid: false`
+  - cases: negative_test/bosh-deploy-config/exclude-only.yaml (accepted), negative_test/bosh-deploy-config/include-and-exclude.yaml (accepted), negative_test/bosh-deploy-config/include-only.yaml (accepted), negative_test/bosh-deploy-config/invalid-flag-and-exclude.yaml (accepted), negative_test/bosh-deploy-config/invalid-flag-and-include.yaml (accepted), negative_test/bosh-deploy-config/invalid-flag-only.yaml (accepted), … and 1 more
+- `schemastore/bosh-ops-file.json::BOSH Ops File (7)` — `accepted 'negative_test/bosh-ops-file/missing-type.yaml' though valid: false`
+  - cases: negative_test/bosh-ops-file/missing-type.yaml (accepted), negative_test/bosh-ops-file/remove-missing-path.yaml (accepted), negative_test/bosh-ops-file/replace-missing-path.yaml (accepted), negative_test/bosh-ops-file/replace-missing-value.yaml (accepted)
+- `schemastore/browser.i18n.json::browser.i18n messages.json translation file (7)` — `accepted 'negative_test/browser.i18n/key_cannot_start_with_two_at.json' though valid: false`
+  - cases: negative_test/browser.i18n/key_cannot_start_with_two_at.json (accepted)
+- `schemastore/buf.gen.json::buf.gen.yaml (7)` — `accepted 'negative_test/buf.gen/buf.gen.v1.unknown-top-level-key.yaml' though valid: false`
+  - cases: negative_test/buf.gen/buf.gen.v1.unknown-top-level-key.yaml (accepted), negative_test/buf.gen/buf.gen.v2.unknown-top-level-key.yaml (accepted)
+- `schemastore/buf.json::buf.yaml (7)` — `accepted 'negative_test/buf/buf.unknown-top-level-key.yaml' though valid: false`
+  - cases: negative_test/buf/buf.unknown-top-level-key.yaml (accepted), negative_test/buf/buf.v2.unknown-top-level-key.yaml (accepted)
+- `schemastore/buf.work.json::buf.work.yaml (7)` — `accepted 'negative_test/buf.work/buf.work.unknown-top-level-key.yaml' though valid: false`
+  - cases: negative_test/buf.work/buf.work.unknown-top-level-key.yaml (accepted)
+- `schemastore/bxci.schema-2.x.json::bxci.schema-2.x (7)` — `accepted 'negative_test/bxci.schema-2.x/bxci-cache-with-unknown-types.yml' though valid: false`
+  - cases: negative_test/bxci.schema-2.x/bxci-cache-with-unknown-types.yml (accepted), negative_test/bxci.schema-2.x/bxci-output-docker-wrong-args.yml (accepted), negative_test/bxci.schema-2.x/bxci-output-with-additional-properties.yml (accepted), negative_test/bxci.schema-2.x/bxci-output-with-invalid-vulnerability-scan.yml (accepted), negative_test/bxci.schema-2.x/bxci-stages-parallel-stage-no-stages.yml (accepted), negative_test/bxci.schema-2.x/bxci-stages-singe-stage-no-steps.yml (accepted), … and 3 more
+- `schemastore/chart.json::Helm Chart.yaml (7)` — `accepted 'negative_test/chart/v2-with-depends-on.json' though valid: false`
+  - cases: negative_test/chart/v2-with-depends-on.json (accepted), negative_test/chart/v2-with-depends-on.yaml (accepted)
+- `schemastore/chezmoi.json::chezmoi configuration (7)` — `accepted 'negative_test/chezmoi/env-and-script-env.toml' though valid: false`
+  - cases: negative_test/chezmoi/env-and-script-env.toml (accepted), negative_test/chezmoi/git-template-conflict.toml (accepted), negative_test/chezmoi/hook-command-and-script.toml (accepted), negative_test/chezmoi/invalid-add-secrets.toml (accepted), negative_test/chezmoi/invalid-encryption.toml (accepted), negative_test/chezmoi/invalid-entry-type.toml (accepted), … and 6 more
+- `schemastore/chrome-extension-locales-messages.json::chrome-extension-locales-messages (7)` — `accepted 'negative_test/chrome-extension-locales-messages/invalid-message-key.json' though valid: false`
+  - cases: negative_test/chrome-extension-locales-messages/invalid-message-key.json (accepted)
+- `schemastore/chrome-manifest.json::JSON schema for Google Chrome extension manifest files (7)` — `accepted 'negative_test/chrome-manifest/v3_browser_action_is_no_longer_in_the_root_issue_1986.json' though valid: false`
+  - cases: negative_test/chrome-manifest/v3_browser_action_is_no_longer_in_the_root_issue_1986.json (accepted), negative_test/chrome-manifest/v3_global_command_key_must_end_in_number.json (accepted), negative_test/chrome-manifest/v3_global_command_key_must_include_shift.json (accepted), negative_test/chrome-manifest/v3_page_action_is_no_longer_in_the_root_issue_1986.json (accepted), negative_test/chrome-manifest/v3_unknown_media_key.json (accepted)
+- `schemastore/claude-code-plugin-manifest.json::Claude Code Plugin Manifest (7)` — `accepted 'negative_test/claude-code-plugin-manifest/user-config-options-empty-value.json' though valid: false`
+  - cases: negative_test/claude-code-plugin-manifest/user-config-options-empty-value.json (accepted)
+- `schemastore/cloud-run-v1.json::Cloud Run Admin API (7)` — `accepted 'negative_test/cloud-run-v1/incorrect-name.yaml' though valid: false`
+  - cases: negative_test/cloud-run-v1/incorrect-name.yaml (accepted), negative_test/cloud-run-v1/incorrect-port.yaml (accepted)
+- `schemastore/codecov.json::JSON schema for Codecov configuration files (7)` — `accepted 'negative_test/codecov/missing-default.json' though valid: false`
+  - cases: negative_test/codecov/missing-default.json (accepted), negative_test/codecov/threshold-boolean.yml (accepted), negative_test/codecov/wrong-patch.json (accepted)
+- `schemastore/codex-hooks.json::Codex hooks configuration (7)` — `accepted 'negative_test/codex-hooks/fractional-timeout.json' though valid: false`
+  - cases: negative_test/codex-hooks/fractional-timeout.json (accepted), negative_test/codex-hooks/missing-command.json (accepted), negative_test/codex-hooks/unknown-root-metadata.json (accepted)
+- `schemastore/commit-check.json::commit-check (7)` — `accepted 'negative_test/commit-check/enum-violation.toml' though valid: false`
+  - cases: negative_test/commit-check/enum-violation.toml (accepted), negative_test/commit-check/minimum-violation.toml (accepted)
+- `schemastore/complexipy.json::complexipy (7)` — `accepted 'negative_test/complexipy/invalid-diagnostic-range.toml' though valid: false`
+  - cases: negative_test/complexipy/invalid-diagnostic-range.toml (accepted), negative_test/complexipy/invalid-enum.toml (accepted), negative_test/complexipy/invalid-hover.toml (accepted), negative_test/complexipy/unknown-key.toml (accepted)
+- `schemastore/contextive-glossary.json::contextive-glossary (7)` — `accepted 'negative_test/contextive-glossary/empty-imports.yml' though valid: false`
+  - cases: negative_test/contextive-glossary/empty-imports.yml (accepted), negative_test/contextive-glossary/missing-context-and-imports.yml (accepted), negative_test/contextive-glossary/missing-context-terms.yml (accepted), negative_test/contextive-glossary/missing-term-name.yml (accepted)
+- `schemastore/crucible-code-schema.json::crucible configuration (7)` — `accepted 'negative_test/crucible-code-schema/an-agent-with-no-executable.json' though valid: false`
+  - cases: negative_test/crucible-code-schema/an-agent-with-no-executable.json (accepted), negative_test/crucible-code-schema/an-mcp-server-with-no-command.json (accepted), negative_test/crucible-code-schema/duplicate-sandbox-path.json (accepted), negative_test/crucible-code-schema/excessive-sandbox-concurrency.json (accepted), negative_test/crucible-code-schema/excessive-sandbox-output.json (accepted), negative_test/crucible-code-schema/not-a-catalog-key.json (accepted), … and 34 more
+- `schemastore/dep-sync.json::dep_sync workspace manifest (7)` — `accepted 'negative_test/dep-sync/absolute-clone-root.yaml' though valid: false`
+  - cases: negative_test/dep-sync/absolute-clone-root.yaml (accepted), negative_test/dep-sync/escaping-clone-root.yaml (accepted), negative_test/dep-sync/legacy-projects.yaml (accepted), negative_test/dep-sync/null-boolean.yaml (accepted), negative_test/dep-sync/package-glob.yaml (accepted), negative_test/dep-sync/unknown-workspace-key.yaml (accepted)
+- `schemastore/docker-bake.json::Docker Bake JSON Schema (7)` — `accepted 'negative_test/docker-bake/target-network-unknown-mode.json' though valid: false`
+  - cases: negative_test/docker-bake/target-network-unknown-mode.json (accepted), negative_test/docker-bake/target-resources-unknown-key.json (accepted)
+- `schemastore/drupal-services.json::JSON schema for Drupal services file (7)` — `accepted 'negative_test/drupal-services/drupal-services-alias.yml' though valid: false`
+  - cases: negative_test/drupal-services/drupal-services-alias.yml (accepted)
+- `schemastore/dust.json::Dust configuration (7)` — `accepted 'negative_test/dust/negative-integer.toml' though valid: false`
+  - cases: negative_test/dust/negative-integer.toml (accepted)
+- `schemastore/enonic-xp-style-8.0.0-B4.json::enonic-xp-style-8.0.0-B4 (2020-12)` — `accepted 'negative_test/enonic-xp-style-8.0.0-B4/invalid-style-descriptor.yaml' though valid: false`
+  - cases: negative_test/enonic-xp-style-8.0.0-B4/invalid-style-descriptor.yaml (accepted)
+- `schemastore/enonic-xp-style-8.0.0-B5.json::enonic-xp-style-8.0.0-B5 (2020-12)` — `accepted 'negative_test/enonic-xp-style-8.0.0-B5/invalid-style-descriptor.yaml' though valid: false`
+  - cases: negative_test/enonic-xp-style-8.0.0-B5/invalid-style-descriptor.yaml (accepted)
+- `schemastore/enonic-xp-style-8.0.0.json::enonic-xp-style-8.0.0 (2020-12)` — `accepted 'negative_test/enonic-xp-style-8.0.0/invalid-style-descriptor.yaml' though valid: false`
+  - cases: negative_test/enonic-xp-style-8.0.0/invalid-style-descriptor.yaml (accepted)
+- `schemastore/github-cli-config.json::GitHub CLI configuration (7)` — `accepted 'negative_test/github-cli-config/invalid-alias.yml' though valid: false`
+  - cases: negative_test/github-cli-config/invalid-alias.yml (accepted), negative_test/github-cli-config/invalid-git-protocol.yml (accepted), negative_test/github-cli-config/invalid-telemetry.yml (accepted), negative_test/github-cli-config/unsupported-version.yml (accepted)
+- `schemastore/github-cli-hosts.json::GitHub CLI hosts configuration (7)` — `accepted 'negative_test/github-cli-hosts/invalid-git-protocol.yml' though valid: false`
+  - cases: negative_test/github-cli-hosts/invalid-git-protocol.yml (accepted), negative_test/github-cli-hosts/invalid-host-spinner.yml (accepted), negative_test/github-cli-hosts/invalid-user-prompt.yml (accepted), negative_test/github-cli-hosts/invalid-user.yml (accepted)
+- `schemastore/github-funding.json::GitHub Funding (7)` — `accepted 'negative_test/github-funding/buy_me_a_coffee-empty-string.json' though valid: false`
+  - cases: negative_test/github-funding/buy_me_a_coffee-empty-string.json (accepted), negative_test/github-funding/community_bridge-empty-string.json (accepted), negative_test/github-funding/custom-array-bad-format.json (accepted), negative_test/github-funding/custom-array-bad-type.json (accepted), negative_test/github-funding/custom-array-not-unique.json (accepted), negative_test/github-funding/custom-array-too-long.json (accepted), … and 18 more
+- `schemastore/github-prompt.json::GitHub Models prompt file (7)` — `accepted 'negative_test/github-prompt/bad-role.json' though valid: false`
+  - cases: negative_test/github-prompt/bad-role.json (accepted), negative_test/github-prompt/empty-messages.json (accepted)
+- `schemastore/github-secret-scanning.json::GitHub secret_scanning.yml (7)` — `accepted 'negative_test/github-secret-scanning/unknown-key.yml' though valid: false`
+  - cases: negative_test/github-secret-scanning/unknown-key.yml (accepted)
+- `schemastore/global.json::JSON schema for the .NET global configuration file (7)` — `accepted 'negative_test/global/must-have-full-semver-version.json' though valid: false`
+  - cases: negative_test/global/must-have-full-semver-version.json (accepted), negative_test/global/must-use-valid-rollforward-value.json (accepted), negative_test/global/rollforward-requires-version.json (accepted)
+- `schemastore/hws-config.json::Hardware Sentry configuration file (7)` — `accepted 'negative_test/hws-config/hws-config.yaml' though valid: false`
+  - cases: negative_test/hws-config/hws-config.yaml (accepted)
+- `schemastore/importmap.json::JSON schema for Import Maps files (7)` — `accepted 'negative_test/importmap/unknown_property.json' though valid: false`
+  - cases: negative_test/importmap/unknown_property.json (accepted)
+- `schemastore/jsontron-0.1.json::Jsontron 0.1 (2020-12)` — `accepted 'negative_test/jsontron-0.1/assert-empty-string.json' though valid: false`
+  - cases: negative_test/jsontron-0.1/assert-empty-string.json (accepted), negative_test/jsontron-0.1/context-empty-string.json (accepted), negative_test/jsontron-0.1/rules-empty-array.json (accepted)
+- `schemastore/kind-cluster.json::kind cluster configuration (7)` — `accepted 'negative_test/kind-cluster/invalid-kind.yaml' though valid: false`
+  - cases: negative_test/kind-cluster/invalid-kind.yaml (accepted), negative_test/kind-cluster/invalid-role.yaml (accepted)
+- `schemastore/kustomization.json::kustomization (7)` — `accepted 'negative_test/kustomization/3825.yml' though valid: false`
+  - cases: negative_test/kustomization/3825.yml (accepted)
+- … and 57 more
 
