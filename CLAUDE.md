@@ -78,7 +78,8 @@ checklist; keep doing that.
   `writing-like-ahl` skill); manifest metadata doesn't feed the record hash.
 - Results are keyed by the exact tool version; bumping a pin starts a new
   directory and old results stay. A results directory may outlive its
-  generator.
+  generator. Pin a released version over a git sha; once a tool pinned by
+  sha cuts a release, move to the release and delete the sha rows.
 - `.github/`: Dependabot bumps generator pins (and the `suite` submodule
   weekly, `schemastore` quarterly); `results.yml` plans which generators a
   PR changed, reruns each as its own matrix job, and one final job renders
