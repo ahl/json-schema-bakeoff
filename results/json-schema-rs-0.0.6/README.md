@@ -5,7 +5,7 @@ must be an object with `properties` or it refuses outright. Constraints come
 out as attributes for its own validator, which serde ignores, so it's
 measured on the little it does model.
 
-_generated 2026-12-03T17:27:29Z_
+_generated 2026-12-03T18:04:22Z_
 
 **5 of 540 standard groups pass (0.9%)**
 

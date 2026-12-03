@@ -130,14 +130,11 @@ fn generate_inner(schema_value: serde_json::Value, spec: SpecVersion) -> GenOutc
         .build();
 
     // Capture the panic message without letting the default hook spew to
-    // stderr. The hook is process-global and installed once, writing into a
-    // global slot that we clear before each attempt: installing and removing
-    // it per generation would need a lock held across the whole generation,
-    // and json-schema-rs loops forever on a self-recursive `$ref`, so one
-    // abandoned thread would wedge every group after it. `IN_GENERATION`
-    // keeps the installed hook from swallowing a panic in this program's own
-    // code, which would otherwise leave the harness with a dead generator
-    // and no message at all.
+    // stderr. The hook is process-global, so we install it once; it writes into
+    // a global slot that we clear before each attempt. `IN_GENERATION` keeps
+    // the installed hook from swallowing a panic in this program's own code,
+    // which would otherwise leave the harness with a dead generator and no
+    // message at all.
     install_hook();
     *CAPTURED.lock().unwrap_or_else(|e| e.into_inner()) = None;
     IN_GENERATION.fetch_add(1, Ordering::SeqCst);
@@ -173,10 +170,7 @@ fn generate_inner(schema_value: serde_json::Value, spec: SpecVersion) -> GenOutc
 static CAPTURED: Mutex<Option<String>> = Mutex::new(None);
 
 /// Nonzero while a generation is in flight, so the hook only intercepts
-/// panics that could plausibly be the tool's. A generation that times out
-/// never decrements it (its thread never returns), which is the one case
-/// where a later panic of our own stays quiet — after a hang we already
-/// know something is wrong.
+/// panics that could plausibly be the tool's.
 static IN_GENERATION: AtomicUsize = AtomicUsize::new(0);
 
 /// Replace the default panic hook, once, with one that records a
