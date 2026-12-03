@@ -57,11 +57,15 @@ section has a paragraph on each tool's design center.
 - `schemafy-0.6`: [schemafy_lib](https://crates.io/crates/schemafy_lib), Rust.
   Generation runs in a supervised worker because the tool overflows the stack
   on some schemas.
+- `json-schema-rs-0.0`: [json-schema-rs](https://crates.io/crates/json-schema-rs)
+  0.0.6, Rust, the last release before the type-graph rewrite; it refuses any
+  root that isn't an object with `properties`. Kept to show progress.
+  Generation runs in a supervised worker because the tool hangs or runs out
+  of memory on recursive schemas.
 - `json-schema-rs-0.1`: [json-schema-rs](https://github.com/goddtriffin/json-schema-rs),
-  Rust. Before 0.1 this directory pinned unreleased main by commit. The
-  published 0.0.6 refused any root that wasn't an object; its results, and
-  those of earlier pins, are in the archive. Needs Rust 1.100
-  (`cargo +1.100.0`).
+  Rust. Before 0.1 this directory pinned unreleased main by commit; results
+  of those pins, against the per-draft suite, are in the archive. Needs Rust
+  1.100 (`cargo +1.100.0`).
 - `json-schema-to-zod`: [json-schema-to-zod](https://www.npmjs.com/package/json-schema-to-zod)
   with zod 4, TypeScript. Node runs the emitted code directly; the build step
   is a load probe.

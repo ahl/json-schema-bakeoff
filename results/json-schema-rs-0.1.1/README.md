@@ -10,8 +10,8 @@ a schema with no `type` is `serde_json::Value`, with no validator at all, so
 (the validating path is `TryFrom<Value>`). Written by Claude Code: the repo
 runs from a CLAUDE.md, though the session tags its commits once carried are
 gone from the history. 0.1.1 matches the last unreleased pin, 8032443, on
-every group; the published 0.0.6 (results in `archive/suite-1.041/`) refused
-any root that wasn't an object.
+every group; the published 0.0.6, a row of its own, refused any root that
+wasn't an object.
 
 _generated 2026-12-03T08:06:14Z_
 

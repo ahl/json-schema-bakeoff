@@ -157,6 +157,7 @@ jobs:
             generators/typify-0.8 -> target
             generators/jsonschema-0.58 -> target
             generators/schemafy-0.6 -> target
+            generators/json-schema-rs-0.0 -> target
             generators/json-schema-rs-0.1 -> target
           cache-targets: false
       - uses: actions/setup-node@v7
