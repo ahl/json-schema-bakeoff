@@ -151,6 +151,10 @@ deviations), it's the harness or a documented policy.
 - `generators/<name>/README.md`: version, invocation, options and why,
   root naming, what was stripped, batch deps, quirks found.
 - Append the tool to the Generators section of the root README.md.
+- A Rust generator goes in the cargo `directories` list in
+  `.github/dependabot.yml`, unless it pins an old release on purpose (as
+  typify-0.8 and json-schema-rs-0.0 do). Every generator with a Rust crate
+  gets a `workspaces` line in `.github/workflows/results.yml`.
 - Commit `generators/<name>/`, `results/<id>/`, `RESULTS.md`, README.md.
   Never commit `node_modules/` or anything under `target/`.
 - If the tool exposed a harness limitation, fix the harness in its own

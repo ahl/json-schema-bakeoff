@@ -7,9 +7,15 @@ updates:
   # Rust generators: typify, jsonschema, schemafy, json-schema-rs. Only the
   # tool itself: a generator's other dependencies (schemars, serde) are
   # pinned to what the tool needs and must not be bumped independently.
+  # typify-0.8 and json-schema-rs-0.0 are left out: each keeps an old release
+  # on purpose, and a bump would move it onto a line another directory
+  # measures. A new Rust generator needs an entry here.
   - package-ecosystem: cargo
     directories:
-      - "/generators/*"
+      - "/generators/json-schema-rs-0.1"
+      - "/generators/jsonschema-0.58"
+      - "/generators/schemafy-0.6"
+      - "/generators/typify-0.10"
     schedule:
       interval: weekly
     # One PR per bump so each becomes its own results directory.
