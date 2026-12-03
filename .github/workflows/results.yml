@@ -143,7 +143,7 @@ jobs:
           submodules: true
 
       - uses: dtolnay/rust-toolchain@stable
-      # generators/json-schema-rs-0.0 pins `cargo +1.100.0` (the branch's
+      # generators/json-schema-rs-0.1 pins `cargo +1.100.0` (the crate's
       # rust-version); install it so rustup needn't fetch it mid-run.
       - uses: dtolnay/rust-toolchain@master
         with:
@@ -157,7 +157,7 @@ jobs:
             generators/typify-0.8 -> target
             generators/jsonschema-0.58 -> target
             generators/schemafy-0.6 -> target
-            generators/json-schema-rs-0.0 -> target
+            generators/json-schema-rs-0.1 -> target
           cache-targets: false
       - uses: actions/setup-node@v7
         with:

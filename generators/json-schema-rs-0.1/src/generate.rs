@@ -9,10 +9,9 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Duration;
 
-/// Identity string: `json-schema-rs <workspace version>+<short sha>`, both
-/// read out of Cargo.lock by build.rs.
-pub const VERSION: &str =
-    concat!("json-schema-rs ", env!("JSR_CRATE_VERSION"), "+", env!("JSR_GIT_SHORT"));
+/// Identity string: `json-schema-rs <version>`, read out of Cargo.lock by
+/// build.rs.
+pub const VERSION: &str = concat!("json-schema-rs ", env!("JSR_CRATE_VERSION"));
 
 /// Lines appended to the batch crate's `[dependencies]` table so the
 /// generated code resolves.
@@ -22,20 +21,18 @@ pub const VERSION: &str =
 /// `json_schema_rs_macro::Deserialize`, and the output calls the library's
 /// `constrained_newtype!` / `self_validating!` / `deserialize_union!`
 /// macros and names `json_schema_rs::TypeValidators`, so both crates are
-/// needed. Both are pinned
-/// to the same commit this integration's `json-schema-rs` comes from (the
-/// macro crate depends on the library by workspace path, so cargo resolves
-/// one copy of each).
+/// needed. Both are pinned to the version this integration's
+/// `json-schema-rs` resolved to; the two crates are released together.
 ///
 /// The 0.0.6 integration needed a `syn` build-dependency to switch on syn's
 /// `full` feature for the macro crate; at this commit the macro crate asks
 /// for `full` itself, so nothing else is needed.
 pub const BATCH_DEPS: &str = concat!(
-    "json-schema-rs = { git = \"https://github.com/goddtriffin/json-schema-rs.git\", rev = \"",
-    env!("JSR_GIT_SHA"),
-    "\" }\njson-schema-rs-macro = { git = \"https://github.com/goddtriffin/json-schema-rs.git\", rev = \"",
-    env!("JSR_GIT_SHA"),
-    "\" }\n"
+    "json-schema-rs = \"=",
+    env!("JSR_CRATE_VERSION"),
+    "\"\njson-schema-rs-macro = \"=",
+    env!("JSR_CRATE_VERSION"),
+    "\"\n"
 );
 
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
@@ -379,9 +376,9 @@ mod tests {
     }
 
     #[test]
-    fn batch_deps_name_the_pinned_commit() {
-        let sha = env!("JSR_GIT_SHA");
-        assert_eq!(BATCH_DEPS.matches(&format!("rev = \"{sha}\"")).count(), 2, "{BATCH_DEPS}");
-        assert!(VERSION.ends_with(&format!("+{}", &sha[..7])), "{VERSION}");
+    fn batch_deps_name_the_pinned_version() {
+        let version = env!("JSR_CRATE_VERSION");
+        assert_eq!(BATCH_DEPS.matches(&format!("= \"={version}\"")).count(), 2, "{BATCH_DEPS}");
+        assert!(VERSION.ends_with(&format!(" {version}")), "{VERSION}");
     }
 }

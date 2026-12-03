@@ -39,8 +39,9 @@ checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
 
 [[package]]
 name = "json-schema-rs"
-version = "0.0.6"
-source = "git+https://github.com/goddtriffin/json-schema-rs.git?rev=8032443b0cd62c8f99ee1b4776e715fe553f8111#8032443b0cd62c8f99ee1b4776e715fe553f8111"
+version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9971af1a7bc545612577b856aadcf677f2921e249121bf2282306d31cd420462"
 dependencies = [
  "fluent-uri",
  "heck",
@@ -53,7 +54,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "json-schema-rs-0-0"
+name = "json-schema-rs-0-1"
 version = "0.1.0"
 dependencies = [
  "anyhow",

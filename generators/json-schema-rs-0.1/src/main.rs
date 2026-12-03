@@ -1,7 +1,7 @@
-//! json-schema-rs (unreleased type-graph branch, pinned by git sha) generator
+//! json-schema-rs generator
 //! for the bakeoff harness.
 //!
-//!   version                → "json-schema-rs <crate version>+<short sha>"
+//!   version                → "json-schema-rs <crate version>"
 //!   generate <out_dir>     → stdin: JSON array of
 //!                             {key, draft, schema, externalSchemas?}; writes
 //!                             <out_dir>/<key>.rs (module + __conformance_check)

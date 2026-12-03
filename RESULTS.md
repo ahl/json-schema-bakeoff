@@ -8,6 +8,7 @@ Standard is the suite outside `optional/`, less the format cases tagged `format-
 
 | | Standard | Optional | Compound | SchemaStore | Generated |
 |---|:---:|:---:|:---:|:---:|---|
+| [json-schema-rs 0.1.1](results/json-schema-rs-0.1.1/README.md) | 56.3% | 46.9% | 80.0% | 89.5% | 2026-12-03T08:06:14Z |
 | [json-schema-rs 0.0.6+8032443](results/json-schema-rs-0.0.6-8032443/README.md) | 56.3% | 46.9% | 80.0% | 89.5% | 2026-12-01T04:31:58Z |
 | [jsonschema 0.60.2](results/jsonschema-0.60.2/README.md) [𝓥](#notes) | 100.0% | 65.3% | 100.0% | 98.4% | 2026-11-30T20:22:25Z |
 | [quicktype 26.0.0](results/quicktype-26.0.0-rust/README.md) | 40.0% | 14.3% | 0.0% | 69.2% | 2026-12-01T03:00:20Z |
@@ -34,6 +35,7 @@ Cases the suite marks for features of the unreleased JSON Schema v1, run under d
 
 | | Pass | Per group |
 |---|:---:|---|
+| [json-schema-rs 0.1.1](results/json-schema-rs-0.1.1/README.md) | 0.0% | ❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌ |
 | [json-schema-rs 0.0.6+8032443](results/json-schema-rs-0.0.6-8032443/README.md) | 0.0% | ❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌ |
 | [jsonschema 0.60.2](results/jsonschema-0.60.2/README.md) [𝓥](#notes) | 0.0% | ❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌ |
 | [quicktype 26.0.0](results/quicktype-26.0.0-rust/README.md) | 12.0% | 🙈🙈🙈✅🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈❌🙈🙈🙈✅✅🙈🙈🙈🙈🙈 |
@@ -67,6 +69,20 @@ struct, and `required`, `enum`, lengths, patterns and bounds are enforced in
 the unmarshaller rather than left to the type system. The flip side is that a
 root with no `type` keyword produces no root type at all, and the combinators
 collapse into a merged type or `interface{}`.
+
+**json-schema-rs 0.1.1** — [GitHub](https://github.com/goddtriffin/json-schema-rs)  
+A young Rust generator aimed at hand-written config schemas: a type-graph IR
+and self-validating types on by default. Constrained scalars are newtypes
+checked by the crate's own validator, embedded in the output, and `oneOf`
+picks its variant by validation, unless no branch has anything to check. But
+a schema with no `type` is `serde_json::Value`, with no validator at all, so
+`not`, `if`/`then`/`else`, `contains`, `propertyNames` and most of
+`unevaluated*` accept anything; and a struct's `Deserialize` is shape-only
+(the validating path is `TryFrom<Value>`). Written by Claude Code: the repo
+runs from a CLAUDE.md, though the session tags its commits once carried are
+gone from the history. 0.1.1 matches the last unreleased pin, 8032443, on
+every group; the published 0.0.6 (results in `archive/suite-1.041/`) refused
+any root that wasn't an object.
 
 **json-schema-rs 0.0.6+8032443** — [GitHub](https://github.com/goddtriffin/json-schema-rs)  
 A young Rust generator aimed at hand-written config schemas, pinned to an

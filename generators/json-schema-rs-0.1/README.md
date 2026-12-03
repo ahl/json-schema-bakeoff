@@ -1,16 +1,25 @@
-# json-schema-rs (git)
+# json-schema-rs
 
-[json-schema-rs](https://github.com/goddtriffin/json-schema-rs) built from
-unreleased main, pinned in `Cargo.toml` to
-`rev = "8032443b0cd62c8f99ee1b4776e715fe553f8111"` (2026-11-16). The workspace
-version is still 0.0.6, so `build.rs` reads both the version and the sha out of
-`Cargo.lock`, `version` prints `json-schema-rs 0.0.6+8032443`, and results
-land in `results/json-schema-rs-0.0.6-8032443/`. Bumping the `rev` starts a
-new results directory.
+[json-schema-rs](https://github.com/goddtriffin/json-schema-rs), pinned in
+`Cargo.toml` to `=0.1.1` (2026-12-02). `build.rs` reads the version out of
+`Cargo.lock`, `version` prints `json-schema-rs 0.1.1`, and results land in
+`results/json-schema-rs-0.1.1/`. Bumping the pin starts a new results
+directory.
 
-At 8032443, 304 of 540 Standard groups pass (56.3%), 46 of 98 Optional, 4 of
-5 Compound, and none of the 25 Upcoming: the glue has no `SpecVersion` for
-`v1`, so each of those is a `generation_error` naming the dialect.
+At 0.1.1, 304 of 540 Standard groups pass (56.3%), 46 of 98 Optional, 4 of
+5 Compound, 688 of 769 SchemaStore (89.5%), and none of the 25 Upcoming: the
+crate has no `SpecVersion` for `v1`, so each of those is a
+`generation_error` naming the dialect.
+
+## 8032443 to 0.1.1
+
+Until 0.1.0 this directory was `json-schema-rs-0.0` and pinned unreleased
+main by commit. The last pin, 8032443 (2026-11-16), is 315 commits behind
+0.1.1, and the two agree on every one of the 1,437 groups (`cargo run --
+diff`). The glue needed no change beyond the pin: the version comes from
+the registry rather than a git sha, and the batch crate depends on
+`json-schema-rs` and `json-schema-rs-macro` at `=0.1.1`. Everything below
+about 8032443 still describes 0.1.1.
 
 ## What changed since 0.0.6 (archived, against suite 1.041)
 
@@ -84,8 +93,8 @@ earlier suite commit and weren't rerun.
   deliberate divergence; `FollowDialect` is the spec-exact setting and isn't
   the default.
 
-The glue differs from the 0.0.6 glue: the dialect setting moved, the root
-comes from the output, and the batch crate's dependencies are git pins.
+The glue differs from the 0.0.6 glue: the dialect setting moved and the root
+comes from the output.
 
 ## Two regressions at 8032443
 
@@ -358,11 +367,11 @@ with no validator at all.
 `generate` writes `<out_dir>/batch-deps.toml`:
 
 ```toml
-json-schema-rs = { git = "https://github.com/goddtriffin/json-schema-rs.git", rev = "<sha>" }
-json-schema-rs-macro = { git = "https://github.com/goddtriffin/json-schema-rs.git", rev = "<sha>" }
+json-schema-rs = "=<version>"
+json-schema-rs-macro = "=<version>"
 ```
 
-The sha comes from the same `Cargo.lock` entry that names the results
+The version comes from the same `Cargo.lock` entry that names the results
 directory. The library is needed for the `self_validating!`, `constrained_newtype!`
 and `deserialize_union!` macros, `json_equal` and the derive's `impl
 ::json_schema_rs::ToJsonSchema`; the macro crate for
