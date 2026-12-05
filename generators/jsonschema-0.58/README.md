@@ -158,7 +158,7 @@ with a slightly different value come out equal too, so they are 🙈.
 | file | what |
 |---|---|
 | `generator.toml` | the three contract commands; `build` delegates to `rust-batch` |
-| `Cargo.toml` | the pin (`=0.60.2`, `default-features = false` plus `idna`) |
+| `Cargo.toml` | the pin (`=0.64.1`, `default-features = false` plus `idna`) |
 | `build.rs` | lifts the pinned version out of `Cargo.lock` into `JSONSCHEMA_CRATE_VERSION` |
 | `src/main.rs` | `version` and `generate`; also writes `batch-deps.toml` so the batch crate depends on the same pinned `jsonschema` |
 | `src/generate.rs` | the dialect mapping, the module template, the raw-string sizing, and tests that check the pinned crate still behaves the way the template assumes |

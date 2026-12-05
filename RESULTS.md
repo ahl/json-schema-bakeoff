@@ -10,6 +10,7 @@ Standard is the suite outside `optional/`, less the format cases tagged `format-
 |---|:---:|:---:|:---:|:---:|---|
 | [json-schema-rs 0.1.1](results/json-schema-rs-0.1.1/README.md) | 56.3% | 46.9% | 80.0% | 89.5% | 2026-12-03T08:06:14Z |
 | [json-schema-rs 0.0.6](results/json-schema-rs-0.0.6/README.md) | 0.9% | 0.0% | 0.0% | 11.8% | 2026-12-03T18:04:22Z |
+| [jsonschema 0.64.1](results/jsonschema-0.64.1/README.md) [𝓥](#notes) | 99.6% | 63.3% | 100.0% | 98.4% | 2026-12-05T16:42:01Z |
 | [jsonschema 0.60.2](results/jsonschema-0.60.2/README.md) [𝓥](#notes) | 100.0% | 65.3% | 100.0% | 98.4% | 2026-11-30T20:22:25Z |
 | [quicktype 26.0.0](results/quicktype-26.0.0-rust/README.md) | 40.0% | 14.3% | 0.0% | 69.2% | 2026-12-01T03:00:20Z |
 | [schemafy 0.6.0](results/schemafy-0.6.0/README.md) | 23.3% | 10.2% | 0.0% | 45.3% | 2026-12-01T04:53:56Z |
@@ -24,6 +25,7 @@ Standard is the suite outside `optional/`, less the format cases tagged `format-
 | [ajv 8.20.0 (js)](results/ajv-8.20.0/README.md) [𝓥](#notes) | 92.2% | 48.0% | 100.0% | 97.4% | 2026-11-30T20:22:39Z |
 | [go-jsonschema v0.24.1 (go)](results/go-jsonschema-v0.24.1/README.md) | 2.6% | 10.2% | 0.0% | 45.6% | 2026-11-30T22:25:12Z |
 | [json-schema-to-zod 2.8.1 + zod 4.6.7 (ts)](results/json-schema-to-zod-2.8.1-zod-4.6.7/README.md) | 32.0% | 22.4% | 80.0% | 70.6% | 2026-11-30T20:38:04Z |
+| [ogen v1.27.0 (go)](results/ogen-v1.27.0/README.md) | 22.0% | 25.5% | 80.0% | 36.3% | 2026-12-05T16:43:44Z |
 | [ogen v1.24.0 (go)](results/ogen-v1.24.0/README.md) | 19.1% | 25.5% | 80.0% | 34.2% | 2026-11-30T20:59:15Z |
 | [quicktype 26.0.0 (ts)](results/quicktype-26.0.0-typescript/README.md) | 43.0% | 14.3% | 40.0% | 66.3% | 2026-11-30T21:03:28Z |
 | [quicktype 26.0.0 (go)](results/quicktype-26.0.0-go/README.md) | 23.0% | 9.2% | 0.0% | 59.7% | 2026-11-30T21:02:45Z |
@@ -37,6 +39,7 @@ Cases the suite marks for features of the unreleased JSON Schema v1, run under d
 |---|:---:|---|
 | [json-schema-rs 0.1.1](results/json-schema-rs-0.1.1/README.md) | 0.0% | ❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌ |
 | [json-schema-rs 0.0.6](results/json-schema-rs-0.0.6/README.md) | 0.0% | ❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌ |
+| [jsonschema 0.64.1](results/jsonschema-0.64.1/README.md) [𝓥](#notes) | 0.0% | ❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌ |
 | [jsonschema 0.60.2](results/jsonschema-0.60.2/README.md) [𝓥](#notes) | 0.0% | ❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌ |
 | [quicktype 26.0.0](results/quicktype-26.0.0-rust/README.md) | 12.0% | 🙈🙈🙈✅🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈❌🙈🙈🙈✅✅🙈🙈🙈🙈🙈 |
 | [schemafy 0.6.0](results/schemafy-0.6.0/README.md) | 8.0% | 🙈🤯🤯🤯🙈🤯🤯🤯🤯🤯🦀🤯🙈🙈🦀🙈🙈🙈✅✅🙈🙈🙈🤯🤯 |
@@ -46,6 +49,7 @@ Cases the suite marks for features of the unreleased JSON Schema v1, run under d
 | [ajv 8.20.0 (js)](results/ajv-8.20.0/README.md) [𝓥](#notes) | 0.0% | ❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌ |
 | [go-jsonschema v0.24.1 (go)](results/go-jsonschema-v0.24.1/README.md) | 0.0% | 🙈🦀❌🦀❌🦀🦀🦀🦀🦀❌🦀🦀🦀❌🦀❌❌❌❌❌🦀🦀🦀🦀 |
 | [json-schema-to-zod 2.8.1 + zod 4.6.7 (ts)](results/json-schema-to-zod-2.8.1-zod-4.6.7/README.md) | 12.0% | 🙈🙈🙈✅🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈✅✅🙈🙈🙈🙈🙈 |
+| [ogen v1.27.0 (go)](results/ogen-v1.27.0/README.md) | 8.0% | 🙈❌❌❌🙈❌❌❌❌🦀❌❌🙈🙈❌🙈🙈🙈✅✅🙈🙈🙈❌❌ |
 | [ogen v1.24.0 (go)](results/ogen-v1.24.0/README.md) | 8.0% | 🙈❌❌❌🙈❌❌❌❌🦀❌❌🦀🦀❌🙈🙈🙈✅✅🙈🙈🙈❌❌ |
 | [quicktype 26.0.0 (ts)](results/quicktype-26.0.0-typescript/README.md) | 16.0% | 🙈🙈🙈✅🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈❌✅🙈🙈✅✅🙈🚧🚧🙈🚧 |
 | [quicktype 26.0.0 (go)](results/quicktype-26.0.0-go/README.md) | 4.0% | 🙈🙈🙈✅🦀🙈🙈🙈🙈🦀🙈🦀🦀🦀❌🙈🦀🦀🦀🦀🦀🙈🙈🙈🙈 |
@@ -98,7 +102,7 @@ on `type`: a typed schema picks up bounds, lengths, patterns, enums and
 says. It has no `$ref` resolver. Unmaintained since March 2026; 2.8.1 is the
 last release, and it runs on zod 4 here.
 
-**jsonschema 0.60.2** — [crates.io](https://crates.io/crates/jsonschema)  
+**jsonschema 0.64.1** — [crates.io](https://crates.io/crates/jsonschema)  
 A Rust validator, not a generator: it interprets the schema at run time, so
 it can enforce every keyword, which a type generator structurally can't. It's
 the reference row: the ceiling the suite allows, a check on the harness, and
@@ -107,7 +111,7 @@ the case's own `externalSchemas`, the dialect from the harness, and `format`
 stays at the library default (asserted through draft 7, annotation-only
 after), because 2020-12's required tests say so.
 
-**ogen v1.24.0** — [ogen.dev](https://ogen.dev)  
+**ogen v1.27.0** — [ogen.dev](https://ogen.dev)  
 An OpenAPI v3 generator for Go: its design center is an API document, and
 it emits a type per schema with a code-generated JSON codec and validator on
 top of `go-faster/jx`. Each group here is wrapped as an OpenAPI 3.1 document
