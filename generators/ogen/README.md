@@ -5,10 +5,10 @@ is an OpenAPI v3 generator for Go. It writes a whole package — client, server,
 and the part this row measures: a Go type per schema whose JSON encoder,
 decoder and validator are all emitted as code, against
 [`go-faster/jx`](https://github.com/go-faster/jx) rather than `encoding/json`
-and reflection. Pinned by `require github.com/ogen-go/ogen v1.24.0` in
+and reflection. Pinned by `require github.com/ogen-go/ogen v1.27.0` in
 `go.mod`, which is the only place the version appears — `version` reports it
 from this binary's build info, so bumping the pin moves
-`results/ogen-v1.24.0/` by itself.
+`results/ogen-v1.27.0/` by itself.
 
 ```sh
 cargo run -- run --generator ogen
@@ -384,4 +384,4 @@ function, the file's base name and the line, and rewrites machine words as
 text on any machine and across runs. Nothing panics today, so a version bump
 that does will produce a diff worth reading.
 
-[archive]: ../../archive/suite-1.041/results/ogen-v1.24.0/README.md
+[archive]: ../../archive/suite-1.041/results/ogen-v1.27.0/README.md

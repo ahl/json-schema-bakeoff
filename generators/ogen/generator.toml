@@ -17,7 +17,7 @@ so nothing is translated), and the check calls both `Decode` and
 # Run with cwd = this directory. {out_dir}/{gen_dir}/{batch_dir} are absolute.
 # GOWORK=off so a stray go.work can't pull this module into a workspace;
 # -mod=readonly so building the glue can never rewrite the pin in go.mod;
-# GOTOOLCHAIN=local so a machine whose Go is older than ogen's `go 1.25.0`
+# GOTOOLCHAIN=local so a machine whose Go is older than ogen's `go 1.26.0`
 # fails loudly instead of downloading a toolchain mid-measurement — these
 # commands must never touch the network.
 version  = "GOWORK=off GOFLAGS=-mod=readonly GOTOOLCHAIN=local go run . version"
