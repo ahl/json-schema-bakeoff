@@ -80,11 +80,13 @@ checklist; keep doing that.
   directory and old results stay. A results directory may outlive its
   generator. Pin a released version over a git sha; once a tool pinned by
   sha cuts a release, move to the release and delete the sha rows.
-- `.github/`: Dependabot bumps generator pins (and the `suite` submodule
-  weekly, `schemastore` quarterly); `results.yml` plans which generators a
-  PR changed, reruns each as its own matrix job, and one final job renders
-  and commits the results; `ci.yml` checks that stored results are
-  current. Needs a `RESULTS_TOKEN` secret on GitHub.
+- Generator pins are bumped by hand, when Adam asks, with the
+  `check-new-versions` skill; Dependabot doesn't watch the tools under test.
+- `.github/`: Dependabot bumps the `suite` submodule weekly, `schemastore`
+  quarterly, and the harness's own dependencies; `results.yml` plans which
+  generators a PR changed, reruns each as its own matrix job, and one final
+  job renders and commits the results; `ci.yml` checks that stored results
+  are current. Needs a `RESULTS_TOKEN` secret on GitHub.
 
 ## Working style
 

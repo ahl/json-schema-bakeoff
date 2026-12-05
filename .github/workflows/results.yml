@@ -1,9 +1,8 @@
 # Rerun the bakeoff for whatever a pull request changed and commit the
 # results onto the PR branch.
 #
-# - A change under generators/<name>/ reruns that generator (a Dependabot
-#   version bump lands in a new results/<version>/ directory; old results
-#   stay).
+# - A change under generators/<name>/ reruns that generator (a version bump
+#   lands in a new results/<version>/ directory; old results stay).
 # - A change to suite/ (the test-suite submodule) reruns every generator;
 #   the record cache recomputes only groups whose dialect, tier, schema,
 #   external schemas or cases changed.
