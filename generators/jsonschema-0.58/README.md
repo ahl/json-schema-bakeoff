@@ -54,24 +54,24 @@ its `draft` field. It maps one-to-one onto a `jsonschema::Draft`:
 | `draft2019-09` | `Draft201909` |
 | `draft2020-12` | `Draft202012` |
 
-and each module calls `.with_draft(...)` with it. Any other name is a
-`generation_error` naming the dialect, rather than a module that won't
-compile. That includes `v1`, the dialect of the Upcoming tier: the pinned
-crate has no `Draft` for it, so every Upcoming case is an error reading
-`unsupported dialect "v1"`.
+and each module calls `.with_draft(...)` with it, unless the schema names
+its own `$schema`. Any other name is a `generation_error` naming the
+dialect, rather than a module that won't compile. That includes `v1`, the
+dialect of the Upcoming tier: the pinned crate has no `Draft` for it, so
+every Upcoming case is an error reading `unsupported dialect "v1"`.
 
-**The harness's dialect wins over the schema's own `$schema`.** In this
-crate `with_draft` is an override, not a default: a schema that declares
-`$schema: draft-07` still compiles as 2020-12 under
-`with_draft(Draft202012)`, and vice versa (there is a test pinning both
-directions). That is the behavior we want: the dialect is the harness's
-claim about which rules the case is run under, and it is never absent,
-whereas the suite's schemas carry no `$schema` at all except six that name
-a custom meta-schema. Those six still work: the custom meta-schema comes
-from the case's external schemas (below) and its `$vocabulary` is honored.
-`$schema` inside *referenced resources* is untouched by `with_draft`, so
-the cross-draft and `vocabulary.json` cases still get their own dialects
-and still pass.
+**A schema's own `$schema` wins over the harness's dialect.** In this crate
+`with_draft` is an override, not a default: a schema that declares
+`$schema: draft-07` compiles as 2020-12 under `with_draft(Draft202012)`, and
+vice versa (a test pins both directions). Since 0.61.0 the crate also
+doesn't retrieve the schema's `$schema` under `with_draft`, so a custom
+meta-schema's `$vocabulary` goes unread. The suite's schemas carry no
+`$schema` except six that name a custom meta-schema, and those six get no
+`with_draft`: the crate retrieves the meta-schema from the case's external
+schemas (below) and honors its vocabularies. For every other group the
+harness's dialect applies. Through 0.60.2 the modules called `with_draft`
+unconditionally, and the crate still read a custom meta-schema's
+vocabularies; that is how `results/jsonschema-0.60.2/` was measured.
 
 This is the whole ballgame for this row. Most groups run as 2020-12, but 131
 of the 540 Standard groups run under an older dialect (48 draft 7, 33 draft

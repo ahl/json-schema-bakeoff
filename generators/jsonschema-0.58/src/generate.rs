@@ -26,9 +26,8 @@ const RETRIEVE: &str = include_str!("retrieve.inc.rs");
 
 /// The `jsonschema::Draft` variant for a harness dialect name.
 ///
-/// The harness hands every group the dialect it runs under, and that is
-/// taken as the authority on the schema's dialect -- see `module()` for why
-/// it outranks the schema's own `$schema`. `v1` has no variant in the
+/// The harness hands every group the dialect it runs under; `module()`
+/// applies it to a schema without `$schema`. `v1` has no variant in the
 /// pinned crate.
 pub fn draft_variant(dialect: &str) -> Option<&'static str> {
     Some(match dialect {
@@ -107,9 +106,9 @@ fn module(schema_json: &str, external_json: &str, draft: &str) -> String {
     format!(
         r##"// {version}: validate against the group's schema.
 //
-// The schema is embedded verbatim. The draft is the dialect the harness
-// runs the group under, passed to `with_draft` below; in this crate that
-// outranks the schema's own `$schema`. See the generator's README.
+// The schema is embedded verbatim. A schema without `$schema` is given the
+// dialect the harness runs the group under, through `with_draft` below. See
+// the generator's README.
 
 static SCHEMA_JSON: &::std::primitive::str = r{h}"{schema}"{h};
 
@@ -128,10 +127,16 @@ fn build() -> ::std::result::Result<::jsonschema::Validator, ::std::string::Stri
     let schema: ::serde_json::Value =
         ::serde_json::from_str(SCHEMA_JSON).map_err(|e| e.to_string())?;
     let external = ExternalSchemas::parse(EXTERNAL_SCHEMAS_JSON)?;
+    let mut options = ::jsonschema::options();
+    // An explicit draft outranks the schema's own `$schema`, and the crate
+    // then doesn't retrieve it, so a custom metaschema's vocabularies would
+    // go unread. A schema that names its dialect keeps it.
+    if schema.get("$schema").is_none() {{
+        options = options.with_draft(::jsonschema::Draft::{draft});
+    }}
     // Formats are left at the crate's default, which is the spec's: an
     // assertion in draft 4/6/7, an annotation from 2019-09 on.
-    ::jsonschema::options()
-        .with_draft(::jsonschema::Draft::{draft})
+    options
         // Formats stay at the library default (asserted through draft 7,
         // annotation-only after). Asserting them everywhere would pass the
         // optional format files for 2019-09 and 2020-12 but fail 19 required
@@ -228,6 +233,19 @@ mod retrieve {
 
     /// A validator built the way a generated module builds one.
     pub fn build(draft: jsonschema::Draft, schema: serde_json::Value) -> Result<jsonschema::Validator, String> {
+        let mut options = jsonschema::options();
+        if schema.get("$schema").is_none() {
+            options = options.with_draft(draft);
+        }
+        options
+            .with_retriever(external())
+            .build(&schema)
+            .map_err(|e| e.to_string())
+    }
+
+    /// A validator built with `with_draft` whether or not the schema names
+    /// `$schema`.
+    pub fn build_with_draft(draft: jsonschema::Draft, schema: serde_json::Value) -> Result<jsonschema::Validator, String> {
         jsonschema::options()
             .with_draft(draft)
             .with_retriever(external())
@@ -399,10 +417,9 @@ mod tests {
         assert_eq!(v.draft(), jsonschema::Draft::Draft7, "$schema should pick the draft");
         assert!(!v.is_valid(&serde_json::json!("nope")), "draft 7 formats are assertions");
 
-        // `with_draft` is what the modules use, and in this crate it is an
-        // override rather than a default: it wins over the schema's own
-        // `$schema`, in both directions. The generated modules rely on that,
-        // so that the harness's dialect decides.
+        // `with_draft` is an override rather than a default: it wins over the
+        // schema's own `$schema`, in both directions. The generated modules
+        // call it only for a schema without `$schema`.
         let v = jsonschema::options()
             .with_draft(jsonschema::Draft::Draft7)
             .build(&serde_json::json!({"format": "ipv4"}))
@@ -417,18 +434,27 @@ mod tests {
         // `format` asserts here even though the schema says 2020-12.
         assert!(!v.is_valid(&serde_json::json!("nope")), "with_draft decides how keywords behave");
 
+        // Under `with_draft` the crate doesn't retrieve a custom meta-schema,
+        // so its vocabularies are ignored and `minimum` still applies. This
+        // is why the modules skip `with_draft` when `$schema` is present.
+        let custom = serde_json::json!({
+            "$schema": "http://localhost:1234/draft2020-12/metaschema-no-validation.json",
+            "minimum": 10
+        });
+        let v = super::retrieve::build_with_draft(jsonschema::Draft::Draft202012, custom).unwrap();
+        assert!(!v.is_valid(&serde_json::json!(1)), "with_draft ignores the custom vocabularies");
+
         // Draft 4's boolean `exclusiveMaximum` is not valid 2020-12, and the
         // validator says so instead of panicking.
         assert!(jsonschema::options()
             .build(&serde_json::json!({"maximum": 3, "exclusiveMaximum": true}))
             .is_err());
 
-        // Only the active draft's meta-schema is in the registry, which is
-        // why `definitions.json::validate definition against metaschema`
-        // needs the right draft to resolve its `$ref` at all. The retriever
-        // never sees these URIs, so they were never a remote we declined.
+        // Every draft's meta-schema is bundled and resolves from a schema of
+        // any draft. The retriever never sees these URIs, so they were never
+        // a remote we declined.
         let meta = serde_json::json!({"$ref": "http://json-schema.org/draft-07/schema#"});
-        assert!(jsonschema::options().with_draft(jsonschema::Draft::Draft202012).build(&meta).is_err());
+        assert!(jsonschema::options().with_draft(jsonschema::Draft::Draft202012).build(&meta).is_ok());
         assert!(jsonschema::options().with_draft(jsonschema::Draft::Draft7).build(&meta).is_ok());
     }
 }

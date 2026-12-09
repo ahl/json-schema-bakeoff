@@ -11,8 +11,7 @@ Standard is the suite outside `optional/`, less the format cases tagged `format-
 | [json-schema-rs 0.1.2](results/json-schema-rs-0.1.2/README.md) | 56.3% | 46.9% | 80.0% | 89.7% | 2026-12-09T00:47:05Z |
 | [json-schema-rs 0.1.1](results/json-schema-rs-0.1.1/README.md) | 56.3% | 46.9% | 80.0% | 89.5% | 2026-12-03T08:06:14Z |
 | [json-schema-rs 0.0.6](results/json-schema-rs-0.0.6/README.md) | 0.9% | 0.0% | 0.0% | 11.8% | 2026-12-03T18:04:22Z |
-| [jsonschema 0.64.1](results/jsonschema-0.64.1/README.md) [𝓥](#notes) | 99.6% | 63.3% | 100.0% | 98.4% | 2026-12-05T16:42:01Z |
-| [jsonschema 0.60.2](results/jsonschema-0.60.2/README.md) [𝓥](#notes) | 100.0% | 65.3% | 100.0% | 98.4% | 2026-11-30T20:22:25Z |
+| [jsonschema 0.64.1](results/jsonschema-0.64.1/README.md) [𝓥](#notes) | 100.0% | 65.3% | 100.0% | 98.4% | 2026-12-09T00:47:55Z |
 | [quicktype 26.0.0](results/quicktype-26.0.0-rust/README.md) | 40.0% | 14.3% | 0.0% | 69.2% | 2026-12-01T03:00:20Z |
 | [schemafy 0.6.0](results/schemafy-0.6.0/README.md) | 23.3% | 10.2% | 0.0% | 45.3% | 2026-12-01T04:53:56Z |
 | [typify 0.10.2](results/typify-0.10.2/README.md) | 28.1% | 28.6% | 20.0% | 48.4% | 2026-11-30T20:53:31Z |
@@ -42,7 +41,6 @@ Cases the suite marks for features of the unreleased JSON Schema v1, run under d
 | [json-schema-rs 0.1.1](results/json-schema-rs-0.1.1/README.md) | 0.0% | ❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌ |
 | [json-schema-rs 0.0.6](results/json-schema-rs-0.0.6/README.md) | 0.0% | ❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌ |
 | [jsonschema 0.64.1](results/jsonschema-0.64.1/README.md) [𝓥](#notes) | 0.0% | ❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌ |
-| [jsonschema 0.60.2](results/jsonschema-0.60.2/README.md) [𝓥](#notes) | 0.0% | ❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌ |
 | [quicktype 26.0.0](results/quicktype-26.0.0-rust/README.md) | 12.0% | 🙈🙈🙈✅🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈❌🙈🙈🙈✅✅🙈🙈🙈🙈🙈 |
 | [schemafy 0.6.0](results/schemafy-0.6.0/README.md) | 8.0% | 🙈🤯🤯🤯🙈🤯🤯🤯🤯🤯🦀🤯🙈🙈🦀🙈🙈🙈✅✅🙈🙈🙈🤯🤯 |
 | [typify 0.10.2](results/typify-0.10.2/README.md) | 12.0% | 🙈🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯✅🤯🙈✅✅🙈🙈🙈🤯🤯 |
@@ -158,6 +156,8 @@ The last typify release before the typespace rewrite. Same design center as
 0.10; it's here so the rewrite has something to be measured against.
 
 ## Notes
+
+Left off: same results as a newer version of the same tool on every group both ran: jsonschema 0.60.2 (by 0.64.1).
 
 𝓥 A validator, not a code generator: it checks each instance against the schema at run time and generates no types. Every other row deserializes into generated types, so a validator marks the ceiling the suite allows on the Standard tier rather than a competing approach.
 

@@ -8,9 +8,9 @@ the case's own `externalSchemas`, the dialect from the harness, and `format`
 stays at the library default (asserted through draft 7, annotation-only
 after), because 2020-12's required tests say so.
 
-_generated 2026-12-05T16:42:01Z_
+_generated 2026-12-09T00:47:55Z_
 
-**538 of 540 standard groups pass (99.6%)**
+**540 of 540 standard groups pass (100.0%)**
 
 | | bucket | meaning |
 |---|---|---|
@@ -27,13 +27,13 @@ _generated 2026-12-05T16:42:01Z_
 
 | ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Pass rate |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 538 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 540 | 99.6% |
+| 540 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 540 | 100.0% |
 
 ### Per-case match rate
 
 | Matched | Reached run | Rate (reached) | Total cases | Rate (all) |
 |---:|---:|---:|---:|---:|
-| 1662 | 1664 | 99.9% | 1664 | 99.9% |
+| 1664 | 1664 | 100.0% | 1664 | 100.0% |
 
 ### Chart
 
@@ -102,29 +102,24 @@ _generated 2026-12-05T16:42:01Z_
 | unevaluatedItems.json | 47 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 47 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
 | unevaluatedProperties.json | 45 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 45 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
 | uniqueItems.json | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | ✅✅✅✅✅✅✅✅✅✅ |
-| vocabulary.json | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 4 | 🚧✅🚧✅ |
-| **Total** | **538** | **0** | **2** | **0** | **0** | **0** | **0** | **0** | **540** |  |
+| vocabulary.json | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | ✅✅✅✅ |
+| **Total** | **540** | **0** | **0** | **0** | **0** | **0** | **0** | **0** | **540** |  |
 
 ### Failures
 
-#### 🚧 `false_reject` (2)
-
-- `vocabulary.json::schema that uses custom metaschema with no validation vocabulary (recursive anchor) (2019-09)` — `no validation: invalid number, but it still validates: 1 is less than the minimum of 10`
-  - cases: no validation: invalid number, but it still validates (rejected)
-- `vocabulary.json::schema that uses custom metaschema with no validation vocabulary (2020-12)` — `no validation: invalid number, but it still validates: 1 is less than the minimum of 10`
-  - cases: no validation: invalid number, but it still validates (rejected)
+_none: every group passed._
 
 ## Optional
 
 | ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Pass rate |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 62 | 31 | 5 | 0 | 0 | 0 | 0 | 0 | 98 | 63.3% |
+| 64 | 29 | 5 | 0 | 0 | 0 | 0 | 0 | 98 | 65.3% |
 
 ### Per-case match rate
 
 | Matched | Reached run | Rate (reached) | Total cases | Rate (all) |
 |---:|---:|---:|---:|---:|
-| 499 | 1006 | 49.6% | 1006 | 49.6% |
+| 501 | 1006 | 49.8% | 1006 | 49.8% |
 
 ### Chart
 
@@ -156,13 +151,13 @@ _generated 2026-12-05T16:42:01Z_
 | optional/dynamicRef.json | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | ✅ |
 | optional/ecmascript-regex.json | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
 | optional/float-overflow.json | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | ✅ |
-| optional/format-assertion.json | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 🙈🙈 |
+| optional/format-assertion.json | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | ✅✅ |
 | optional/format-regex.json | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | 🙈🙈🙈✅✅✅ |
 | optional/format-time.json | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 🙈 |
 | optional/non-bmp-regex.json | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | ✅✅ |
 | optional/non-schemas.json | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | ✅✅✅✅✅✅✅✅✅✅✅✅✅ |
 | optional/zero-terminated-floats.json | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | ✅ |
-| **Total** | **62** | **31** | **5** | **0** | **0** | **0** | **0** | **0** | **98** |  |
+| **Total** | **64** | **29** | **5** | **0** | **0** | **0** | **0** | **0** | **98** |  |
 
 ### Failures
 
@@ -179,9 +174,9 @@ _generated 2026-12-05T16:42:01Z_
 - `optional/bignum.json::uniqueItems comparison with high precision (2020-12)` — `distinct high-precision decimals are unique: [0.12345678912345678,0.12345678912345678] has non-unique elements`
   - cases: distinct high-precision decimals are unique (rejected), arrays containing distinct decimals are unique (rejected), objects containing distinct decimals are unique (rejected)
 
-#### 🙈 `false_accept` (31)
+#### 🙈 `false_accept` (29)
 
-30 distinct first-line errors; most common:
+28 distinct first-line errors; most common:
 
 - **2×** `accepted 'a slightly smaller decimal is invalid' though valid: false`
 - **1×** `accepted 'Python named group (?P<name>...) is not ECMA 262' though valid: false`
@@ -241,10 +236,6 @@ Per group:
   - cases: a slightly smaller decimal is invalid (accepted), a slightly larger decimal is invalid (accepted)
 - `optional/bignum.json::const comparison with high precision (2020-12)` — `accepted 'a slightly smaller decimal is invalid' though valid: false`
   - cases: a slightly smaller decimal is invalid (accepted), a slightly larger decimal is invalid (accepted)
-- `optional/format-assertion.json::schema that uses custom metaschema with format-assertion: false (2020-12)` — `accepted 'format-assertion: false: invalid string' though valid: false`
-  - cases: format-assertion: false: invalid string (accepted)
-- `optional/format-assertion.json::schema that uses custom metaschema with format-assertion: true (2020-12)` — `accepted 'format-assertion: true: invalid string' though valid: false`
-  - cases: format-assertion: true: invalid string (accepted)
 - `optional/format-regex.json::\a is not an ECMA 262 control escape (2020-12)` — `accepted 'when used as a pattern' though valid: false`
   - cases: when used as a pattern (accepted)
 - `optional/format-regex.json::Python-specific regular expression syntax is not valid ECMA 262 (2020-12)` — `accepted 'Python named group (?P<name>...) is not ECMA 262' though valid: false`
