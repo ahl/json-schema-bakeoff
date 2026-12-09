@@ -1,15 +1,21 @@
 # json-schema-rs
 
 [json-schema-rs](https://github.com/goddtriffin/json-schema-rs), pinned in
-`Cargo.toml` to `=0.1.1` (2026-12-02). `build.rs` reads the version out of
-`Cargo.lock`, `version` prints `json-schema-rs 0.1.1`, and results land in
-`results/json-schema-rs-0.1.1/`. Bumping the pin starts a new results
+`Cargo.toml` to `=0.1.2` (2026-12-08). `build.rs` reads the version out of
+`Cargo.lock`, `version` prints `json-schema-rs 0.1.2`, and results land in
+`results/json-schema-rs-0.1.2/`. Bumping the pin starts a new results
 directory.
 
-At 0.1.1, 304 of 540 Standard groups pass (56.3%), 46 of 98 Optional, 4 of
-5 Compound, 688 of 769 SchemaStore (89.5%), and none of the 25 Upcoming: the
+At 0.1.2, 304 of 540 Standard groups pass (56.3%), 46 of 98 Optional, 4 of
+5 Compound, 690 of 769 SchemaStore (89.7%), and none of the 25 Upcoming: the
 crate has no `SpecVersion` for `v1`, so each of those is a
 `generation_error` naming the dialect.
+
+## 0.1.1 to 0.1.2
+
+Two SchemaStore groups go from `compile_fail` to pass, `jest` and
+`vs-nesting`: 0.1.1 emitted `pub : Option<String>` for a property named
+`""`. Nothing else changes.
 
 ## 8032443 to 0.1.1
 

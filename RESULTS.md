@@ -8,6 +8,7 @@ Standard is the suite outside `optional/`, less the format cases tagged `format-
 
 | | Standard | Optional | Compound | SchemaStore | Generated |
 |---|:---:|:---:|:---:|:---:|---|
+| [json-schema-rs 0.1.2](results/json-schema-rs-0.1.2/README.md) | 56.3% | 46.9% | 80.0% | 89.7% | 2026-12-09T00:47:05Z |
 | [json-schema-rs 0.1.1](results/json-schema-rs-0.1.1/README.md) | 56.3% | 46.9% | 80.0% | 89.5% | 2026-12-03T08:06:14Z |
 | [json-schema-rs 0.0.6](results/json-schema-rs-0.0.6/README.md) | 0.9% | 0.0% | 0.0% | 11.8% | 2026-12-03T18:04:22Z |
 | [jsonschema 0.64.1](results/jsonschema-0.64.1/README.md) [𝓥](#notes) | 99.6% | 63.3% | 100.0% | 98.4% | 2026-12-05T16:42:01Z |
@@ -37,6 +38,7 @@ Cases the suite marks for features of the unreleased JSON Schema v1, run under d
 
 | | Pass | Per group |
 |---|:---:|---|
+| [json-schema-rs 0.1.2](results/json-schema-rs-0.1.2/README.md) | 0.0% | ❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌ |
 | [json-schema-rs 0.1.1](results/json-schema-rs-0.1.1/README.md) | 0.0% | ❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌ |
 | [json-schema-rs 0.0.6](results/json-schema-rs-0.0.6/README.md) | 0.0% | ❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌ |
 | [jsonschema 0.64.1](results/jsonschema-0.64.1/README.md) [𝓥](#notes) | 0.0% | ❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌ |
@@ -74,7 +76,7 @@ the unmarshaller rather than left to the type system. The flip side is that a
 root with no `type` keyword produces no root type at all, and the combinators
 collapse into a merged type or `interface{}`.
 
-**json-schema-rs 0.1.1** — [GitHub](https://github.com/goddtriffin/json-schema-rs)  
+**json-schema-rs 0.1.2** — [GitHub](https://github.com/goddtriffin/json-schema-rs)  
 A young Rust generator aimed at hand-written config schemas: a type-graph IR
 and self-validating types on by default. Constrained scalars are newtypes
 checked by the crate's own validator, embedded in the output, and `oneOf`
