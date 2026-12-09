@@ -70,7 +70,10 @@ build noise reaches the terminal.
    type must be named `Root` where the tool lets the caller choose. `draft` is
    the dialect the group runs under (`draft4`, `draft6`, `draft7`,
    `draft2019-09`, `draft2020-12`, or `v1`); a generator that can select a
-   dialect should use it, and one that can't should ignore it. A generator that
+   dialect should use it, and one that can't should ignore it. Where selecting
+   a dialect would override the schema's own `$schema` and lose what it says
+   (a custom meta-schema's vocabularies), a schema with `$schema` keeps it, and
+   the dialect applies only to schemas without one. A generator that
    can't handle `v1` reports status `error` for that item and keeps going.
    `externalSchemas` is present only when the group has any: an object from
    retrieval URI to schema, as the suite wrote it. A tool with a facility for
