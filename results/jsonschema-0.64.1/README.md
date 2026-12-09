@@ -8,7 +8,7 @@ the case's own `externalSchemas`, the dialect from the harness, and `format`
 stays at the library default (asserted through draft 7, annotation-only
 after), because 2020-12's required tests say so.
 
-_generated 2026-12-09T00:47:55Z_
+_generated 2026-12-09T07:12:39Z_
 
 **540 of 540 standard groups pass (100.0%)**
 
@@ -336,13 +336,13 @@ Per group:
 
 | ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Pass rate |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 757 | 2 | 10 | 0 | 0 | 0 | 0 | 0 | 769 | 98.4% |
+| 759 | 2 | 10 | 0 | 0 | 0 | 0 | 0 | 771 | 98.4% |
 
 ### Per-case match rate
 
 | Matched | Reached run | Rate (reached) | Total cases | Rate (all) |
 |---:|---:|---:|---:|---:|
-| 3915 | 3954 | 99.0% | 3954 | 99.0% |
+| 3931 | 3970 | 99.0% | 3970 | 99.0% |
 
 ### Chart
 
@@ -359,7 +359,7 @@ Per group:
 | schemastore/i* | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | ✅✅✅✅✅ |
 | schemastore/j* | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
 | schemastore/k* | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | ✅✅✅✅✅✅✅✅✅✅✅✅✅ |
-| schemastore/l* | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 21 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/l* | 23 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
 | schemastore/m* | 46 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 46 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
 | schemastore/n* | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
 | schemastore/o* | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
@@ -374,7 +374,7 @@ Per group:
 | schemastore/x* | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | ✅ |
 | schemastore/y* | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | ✅✅✅✅ |
 | schemastore/z* | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | ✅✅✅✅✅✅ |
-| **Total** | **757** | **2** | **10** | **0** | **0** | **0** | **0** | **0** | **769** |  |
+| **Total** | **759** | **2** | **10** | **0** | **0** | **0** | **0** | **0** | **771** |  |
 
 ### Failures
 

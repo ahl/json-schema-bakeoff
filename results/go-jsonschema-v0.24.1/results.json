@@ -6,7 +6,7 @@
   "kind": "generator",
   "generator": "go-jsonschema",
   "homepage": "https://github.com/omissis/go-jsonschema",
-  "generated_at": "2026-11-30T22:25:12Z",
+  "generated_at": "2026-12-09T07:12:15Z",
   "groups": [
     {
       "id": "additionalProperties.json::additionalProperties being false does not allow other properties",
@@ -26521,10 +26521,10 @@
       "file": "schemastore/ava.json",
       "tier": "schemastore",
       "group": "AVA Config Schema",
-      "hash": "73d90726020ef0b584462030136ddc36bea8dc566d05cfc58543a885d5a3a7a4",
-      "generated_at": "2026-11-30T22:25:12Z",
+      "hash": "b831071dd90efab9a507f7c391f562d94f07603a9ea10143e907d94a6f3bfd27",
+      "generated_at": "2026-12-09T07:12:15Z",
       "bucket": "compile_fail",
-      "error": "g_083c152d8cd0a4f3/g_083c152d8cd0a4f3.go:256:19: cannot use false (untyped bool constant) as RootTypescriptCompile value in assignment",
+      "error": "g_6478c564b7a8b93f/g_6478c564b7a8b93f.go:259:19: cannot use false (untyped bool constant) as RootTypescriptCompile value in assignment",
       "cases": [
         {
           "description": "test/ava/ava.config.json",
@@ -26533,6 +26533,11 @@
         },
         {
           "description": "test/ava/require-single-module.json",
+          "valid": true,
+          "outcome": "not_run"
+        },
+        {
+          "description": "test/ava/schema-and-ms-timeout.json",
           "valid": true,
           "outcome": "not_run"
         },
@@ -29569,8 +29574,8 @@
       "file": "schemastore/clang-tidy.json",
       "tier": "schemastore",
       "group": "clang-tidy",
-      "hash": "c930df45e38e0fa0b60e82360979a685fe1eca0ab5e746cbfecbd36b01846149",
-      "generated_at": "2026-11-30T22:25:12Z",
+      "hash": "8eaa9c817f34c7562eefd53e38062debc50e65bafd81e377f384b2ec3f0de358",
+      "generated_at": "2026-12-09T07:12:15Z",
       "bucket": "pass",
       "cases": [
         {
@@ -29580,6 +29585,11 @@
         },
         {
           "description": "test/clang-tidy/dump-clang-tidy.yaml",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/clang-tidy/removed-args-and-custom-checks.yaml",
           "valid": true,
           "outcome": "match"
         }
@@ -30789,11 +30799,16 @@
       "file": "schemastore/commitlintrc.json",
       "tier": "schemastore",
       "group": "commitlintrc",
-      "hash": "fae969347c3d38fa6d6a8ce2cb2f6c8234941a39ad420d5de7a6e4a61f7244a3",
-      "generated_at": "2026-11-30T22:25:12Z",
+      "hash": "eb65b93e4e8faf63d770a0f3ab859d52d32336067407f6965679ba06d6fa99b7",
+      "generated_at": "2026-12-09T07:12:15Z",
       "bucket": "generation_error",
       "error": "error parsing from file <schema>: cannot load schema\nfailed to load schema \"<schema>\": error parsing JSON file <schema>: failed to unmarshal JSON: failed to unmarshal schema: failed to unmarshal type: failed to unmarshal type: failed to unmarshal type: json: cannot unmarshal array into Go value of type schemas.ObjectAsType",
       "cases": [
+        {
+          "description": "test/commitlintrc/commitlintrc-preset-prompt.json",
+          "valid": true,
+          "outcome": "not_run"
+        },
         {
           "description": "test/commitlintrc/commitlintrc-test.json",
           "valid": true,
@@ -33245,48 +33260,50 @@
       "file": "schemastore/docker-bake.json",
       "tier": "schemastore",
       "group": "Docker Bake JSON Schema",
-      "hash": "1a12f3367569f6cb6ee217ceed5d2f930966cce914a6219044951c7cf3ee18f4",
-      "generated_at": "2026-11-30T22:25:12Z",
-      "bucket": "mixed",
-      "error": "test/docker-bake/target-attributes.json: json: cannot unmarshal object into Plain.policy.1 of type string",
+      "hash": "c4f5ac931845d3c4f2ebb2f011f0e6b14613d1f97e4ef1298397dba104153707",
+      "generated_at": "2026-12-09T07:12:15Z",
+      "bucket": "compile_fail",
+      "error": "g_398e1385d51452b2/g_398e1385d51452b2.go:205:36: undefined: RootVariableValueValidation_1",
       "cases": [
         {
           "description": "test/docker-bake/basic.json",
           "valid": true,
-          "outcome": "match"
+          "outcome": "not_run"
         },
         {
           "description": "test/docker-bake/complex.json",
           "valid": true,
-          "outcome": "match"
+          "outcome": "not_run"
         },
         {
           "description": "test/docker-bake/target-attributes.json",
           "valid": true,
-          "outcome": "false_reject",
-          "error": "json: cannot unmarshal object into Plain.policy.1 of type string"
+          "outcome": "not_run"
+        },
+        {
+          "description": "test/docker-bake/variables.json",
+          "valid": true,
+          "outcome": "not_run"
         },
         {
           "description": "test/docker-bake/with-function.json",
           "valid": true,
-          "outcome": "match"
+          "outcome": "not_run"
         },
         {
           "description": "negative_test/docker-bake/target-description-wrong-type.json",
           "valid": false,
-          "outcome": "match",
-          "error": "json: cannot unmarshal array into Go struct field Plain.description of type string"
+          "outcome": "not_run"
         },
         {
           "description": "negative_test/docker-bake/target-network-unknown-mode.json",
           "valid": false,
-          "outcome": "match",
-          "error": "invalid value (expected one of []interface {}{\"default\", \"host\", \"none\"}): \"bridge\""
+          "outcome": "not_run"
         },
         {
           "description": "negative_test/docker-bake/target-resources-unknown-key.json",
           "valid": false,
-          "outcome": "false_accept"
+          "outcome": "not_run"
         }
       ]
     },
@@ -33723,8 +33740,8 @@
       "file": "schemastore/drupal-services.json",
       "tier": "schemastore",
       "group": "JSON schema for Drupal services file",
-      "hash": "9e143564fc305e75d6f553ccd3bd500f9a88f36534da1fa8060bbd56921c0aa3",
-      "generated_at": "2026-11-30T22:25:12Z",
+      "hash": "ebdfde22de22790c7da873c8ccc7bb6e6d51aabf98a34354c7c2bcadb721f730",
+      "generated_at": "2026-12-09T07:12:15Z",
       "bucket": "false_accept",
       "error": "accepted `negative_test/drupal-services/drupal-services-alias.yml` though valid: false",
       "cases": [
@@ -33735,6 +33752,11 @@
         },
         {
           "description": "negative_test/drupal-services/drupal-services-alias.yml",
+          "valid": false,
+          "outcome": "false_accept"
+        },
+        {
+          "description": "negative_test/drupal-services/drupal-services-arguments.yml",
           "valid": false,
           "outcome": "false_accept"
         },
@@ -36416,10 +36438,15 @@
       "file": "schemastore/github-discussion.json",
       "tier": "schemastore",
       "group": "github-discussion",
-      "hash": "a9a9492029b8f78cea91a29b89a9c4e51c4b54fe0c74c262a2da4ec557063889",
-      "generated_at": "2026-11-30T22:25:12Z",
+      "hash": "12d7db367f06baf80e059773e63c8bafe53668afc4658f253c56ef6b0f0f5fa9",
+      "generated_at": "2026-12-09T07:12:15Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/github-discussion/dropdown-multiple.yaml",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/github-discussion/test.yaml",
           "valid": true,
@@ -39812,6 +39839,25 @@
       ]
     },
     {
+      "id": "schemastore/lerna.json::A JSON schema for lerna.json files",
+      "draft": "draft7",
+      "file": "schemastore/lerna.json",
+      "tier": "schemastore",
+      "group": "A JSON schema for lerna.json files",
+      "hash": "a0410857b77035af63c80163d2a38527e63511dc086fac4184940acb5cbe9074",
+      "generated_at": "2026-12-09T07:12:15Z",
+      "bucket": "false_reject",
+      "error": "test/lerna/lerna.json: json: cannot unmarshal array into Go struct field Plain.command.version.allowBranch of type string",
+      "cases": [
+        {
+          "description": "test/lerna/lerna.json",
+          "valid": true,
+          "outcome": "false_reject",
+          "error": "json: cannot unmarshal array into Go struct field Plain.command.version.allowBranch of type string"
+        }
+      ]
+    },
+    {
       "id": "schemastore/lgtm.json::lgtm",
       "draft": "draft7",
       "file": "schemastore/lgtm.json",
@@ -39943,6 +39989,29 @@
         },
         {
           "description": "test/linkinator-config/skip-array-config.json",
+          "valid": true,
+          "outcome": "not_run"
+        }
+      ]
+    },
+    {
+      "id": "schemastore/lintstagedrc.schema.json::lintstagedrc.schema",
+      "draft": "draft7",
+      "file": "schemastore/lintstagedrc.schema.json",
+      "tier": "schemastore",
+      "group": "lintstagedrc.schema",
+      "hash": "e426472ee2e5b5026013343c20deaaebda6fa20b39eae2758f8ad570b059d9b8",
+      "generated_at": "2026-12-09T07:12:15Z",
+      "bucket": "compile_fail",
+      "error": "g_e7bf35ebdc2b79a0/g_e7bf35ebdc2b79a0.go:168:8: undefined: Root",
+      "cases": [
+        {
+          "description": "test/lintstagedrc.schema/advanced.json",
+          "valid": true,
+          "outcome": "not_run"
+        },
+        {
+          "description": "test/lintstagedrc.schema/basic.json",
           "valid": true,
           "outcome": "not_run"
         }
@@ -40877,10 +40946,15 @@
       "file": "schemastore/markdown-link-check.json",
       "tier": "schemastore",
       "group": "markdown-link-check",
-      "hash": "67c8c323b7053da984017452cbb0b90fe0948e1653baba7f08ef220fd3f5122f",
-      "generated_at": "2026-11-30T22:25:12Z",
+      "hash": "d2689b5eeefe2c866049f291bf2c98cea14d1cfb50aec6ca59b8594780c0aae6",
+      "generated_at": "2026-12-09T07:12:15Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/markdown-link-check/global-and-options.json",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/markdown-link-check/markdown-link-check.json",
           "valid": true,
@@ -41703,30 +41777,35 @@
       "file": "schemastore/mocharc.json",
       "tier": "schemastore",
       "group": "Mocha JS Configuration File Schema",
-      "hash": "06d935fa013c2289fad8bca5ffd54c5f2f71bea7cad9bb2207fff9a6678c94d5",
-      "generated_at": "2026-11-30T22:25:12Z",
-      "bucket": "pass",
+      "hash": "0ba5970dd012ce745b67611efc2374e4165fb22e5435534efd9b86ae92f6ab3c",
+      "generated_at": "2026-12-09T07:12:15Z",
+      "bucket": "generation_error",
+      "error": "cannot add struct field: could not generate type with scope 'RootTimeouts': cannot generate referenced type: value must point to definition within file: '#/properties/timeout'",
       "cases": [
         {
           "description": "test/mocharc/mocha-12-options.json",
           "valid": true,
-          "outcome": "match"
+          "outcome": "not_run"
         },
         {
           "description": "test/mocharc/mocha-timeout-disabled.json",
           "valid": true,
-          "outcome": "match"
+          "outcome": "not_run"
+        },
+        {
+          "description": "test/mocharc/mocharc-aliases.json",
+          "valid": true,
+          "outcome": "not_run"
         },
         {
           "description": "test/mocharc/mocharc.test.json",
           "valid": true,
-          "outcome": "match"
+          "outcome": "not_run"
         },
         {
           "description": "negative_test/mocharc/mocha-12-options.json",
           "valid": false,
-          "outcome": "match",
-          "error": "json: cannot unmarshal string into Go struct field Root.fail-zero of type g_e066183336766205.Bool"
+          "outcome": "not_run"
         }
       ]
     },
@@ -42360,12 +42439,17 @@
       "file": "schemastore/nodemon.json",
       "tier": "schemastore",
       "group": "JSON Schema for Nodemon Config",
-      "hash": "39980f0a36c77037f3d06fda204c8b7d59835040062699943c5099d329fd18ec",
-      "generated_at": "2026-11-30T22:25:12Z",
+      "hash": "07a65fc2edbfdef11da9945731aea36a2a814252fbd9a4182bf8af442f396a77",
+      "generated_at": "2026-12-09T07:12:15Z",
       "bucket": "pass",
       "cases": [
         {
           "description": "test/nodemon/nodemon-alt-types.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/nodemon/nodemon-env-events.json",
           "valid": true,
           "outcome": "match"
         },
@@ -42467,14 +42551,20 @@
       "file": "schemastore/nycrc.json",
       "tier": "schemastore",
       "group": "nycrc",
-      "hash": "1f8f133146fdf5046bcf6bdc0ea8ff4ed81475db5c1e897af6704b1517f4b957",
-      "generated_at": "2026-11-30T22:25:12Z",
-      "bucket": "pass",
+      "hash": "a9d4ad4e4e7324b25d43dfc4e8b8761af946d9152368398dad96fc938a401695",
+      "generated_at": "2026-12-09T07:12:15Z",
+      "bucket": "compile_fail",
+      "error": "g_208f2db0dd52af13/g_208f2db0dd52af13.go:162:21: invalid composite literal type string\ng_208f2db0dd52af13/g_208f2db0dd52af13.go:207:20: invalid composite literal type string",
       "cases": [
         {
           "description": "test/nycrc/nycrc.json",
           "valid": true,
-          "outcome": "match"
+          "outcome": "not_run"
+        },
+        {
+          "description": "test/nycrc/thresholds.json",
+          "valid": true,
+          "outcome": "not_run"
         }
       ]
     },
@@ -42905,8 +42995,8 @@
       "file": "schemastore/package.json",
       "tier": "schemastore",
       "group": "JSON schema for NPM package.json files",
-      "hash": "9a321574627f01f18ef6789ca346f2991d6184305ac3b6889b19d441043b36fb",
-      "generated_at": "2026-11-30T22:25:12Z",
+      "hash": "128412c8fc92b056fb3af870a220da64bc3952185cda2637e95574ebe9d5b8b0",
+      "generated_at": "2026-12-09T07:12:15Z",
       "bucket": "generation_error",
       "error": "cannot add struct field: could not generate type with scope 'RootAva': could not follow $ref \"ava.json\" to file \"ava.json\": cannot load schema\nfailed to load schema \"ava.json\": refusing to read \"ava.json\" from disk: only the schema itself is read from a file",
       "cases": [
@@ -43825,10 +43915,10 @@
       "file": "schemastore/pnpm-workspace.json",
       "tier": "schemastore",
       "group": "pnpm Workspace Specification",
-      "hash": "0693a05201a5c5614d5894df2d7098a2e6e12d47529645465827ab62a20fe0a5",
-      "generated_at": "2026-11-30T22:25:12Z",
+      "hash": "ca0d1e1eab3c0acac768c7b8218f565271e4dc442653ddea63c1eb34a88fa28f",
+      "generated_at": "2026-12-09T07:12:15Z",
       "bucket": "compile_fail",
-      "error": "g_ea107a10e194df26/g_ea107a10e194df26.go:1790:35: undefined: RootSupportedArchitectures_1",
+      "error": "g_b65cdc786202aad8/g_b65cdc786202aad8.go:1970:35: undefined: RootSupportedArchitectures_1",
       "cases": [
         {
           "description": "test/pnpm-workspace/pnpm-workspace.yaml",
@@ -44177,19 +44267,22 @@
       "file": "schemastore/postcssrc.json",
       "tier": "schemastore",
       "group": "postcssrc",
-      "hash": "3af3ce3ad4eee77c8abd3bca37885e1c9064a44f20acba23523294f84b08a6ae",
-      "generated_at": "2026-11-30T22:25:12Z",
-      "bucket": "pass",
+      "hash": "2ad15e1d470fb3aea32fa348ea54ed61e010b71d454de86f5e90ff9a2916eea3",
+      "generated_at": "2026-12-09T07:12:15Z",
+      "bucket": "false_reject",
+      "error": "test/postcssrc/full.json: json: cannot unmarshal string into Go value of type bool",
       "cases": [
         {
           "description": "test/postcssrc/full.json",
           "valid": true,
-          "outcome": "match"
+          "outcome": "false_reject",
+          "error": "json: cannot unmarshal string into Go value of type bool"
         },
         {
           "description": "test/postcssrc/map.json",
           "valid": true,
-          "outcome": "match"
+          "outcome": "false_reject",
+          "error": "invalid value (expected one of []interface {}{\"absolute\", \"inline\", \"sourcesContent\"}): false"
         },
         {
           "description": "test/postcssrc/parser.json",
@@ -44200,6 +44293,12 @@
           "description": "test/postcssrc/plugins.json",
           "valid": true,
           "outcome": "match"
+        },
+        {
+          "description": "test/postcssrc/sourcemap-object.json",
+          "valid": true,
+          "outcome": "false_reject",
+          "error": "json: cannot unmarshal object into Go value of type bool"
         },
         {
           "description": "test/postcssrc/stringifier.json",
@@ -44356,11 +44455,16 @@
       "file": "schemastore/pre-commit-config.json",
       "tier": "schemastore",
       "group": "JSON schema for .pre-commit-config.yaml",
-      "hash": "0f68b685b96225fdda100f1eb9601184c522ce1877ec3cc9ab96e13f35d900de",
-      "generated_at": "2026-11-30T22:25:12Z",
+      "hash": "825c5721d9539a14cd94d39c327ae91681f3d8a2bd31374c2767c42f12d3e5df",
+      "generated_at": "2026-12-09T07:12:15Z",
       "bucket": "generation_error",
       "error": "cannot add struct field: could not generate type with scope 'HookDefinitionExcludeTypes': could not follow $ref \"pre-commit-hooks.json#/definitions/file_types\" to file \"pre-commit-hooks.json\": cannot load schema\nfailed to load schema \"pre-commit-hooks.json\": refusing to read \"pre-commit-hooks.json\" from disk: only the schema itself is read from a file",
       "cases": [
+        {
+          "description": "test/pre-commit-config/hook-serial-and-fail-fast.yaml",
+          "valid": true,
+          "outcome": "not_run"
+        },
         {
           "description": "test/pre-commit-config/pre-commit-config-test.json",
           "valid": true,
@@ -47146,11 +47250,16 @@
       "file": "schemastore/semantic-release.json",
       "tier": "schemastore",
       "group": "semantic-release Schema",
-      "hash": "f56faf2257c3908d24fc5872a46212a4a5e37883c4210ffd751bd89e161ddc62",
-      "generated_at": "2026-11-30T22:25:12Z",
+      "hash": "17fbcddc731bbe58e521cacdbec1cba6c61a068fe9af769b2f5c2dae148272b7",
+      "generated_at": "2026-12-09T07:12:15Z",
       "bucket": "compile_fail",
-      "error": "g_cf5fe3cc8b991e71/g_cf5fe3cc8b991e71.go:114:31: syntax error: unexpected { at end of statement\ng_cf5fe3cc8b991e71/g_cf5fe3cc8b991e71.go:119:24: syntax error: unexpected { at end of statement\ng_cf5fe3cc8b991e71/g_cf5fe3cc8b991e71.go:122:2: syntax error: unexpected comma after top level declaration",
+      "error": "g_a594da6c63547f33/g_a594da6c63547f33.go:134:31: syntax error: unexpected { at end of statement\ng_a594da6c63547f33/g_a594da6c63547f33.go:139:24: syntax error: unexpected { at end of statement\ng_a594da6c63547f33/g_a594da6c63547f33.go:142:2: syntax error: unexpected comma after top level declaration",
       "cases": [
+        {
+          "description": "test/semantic-release/channel-false-and-preset.json",
+          "valid": true,
+          "outcome": "not_run"
+        },
         {
           "description": "test/semantic-release/example1.json",
           "valid": true,

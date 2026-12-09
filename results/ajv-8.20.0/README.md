@@ -7,7 +7,7 @@ the reference row for the Node path, resolving `localhost:1234` remotes from
 the case's own `externalSchemas` and shipping no formats, so `format` is
 ignored everywhere.
 
-_generated 2026-11-30T20:22:39Z_
+_generated 2026-12-09T07:12:12Z_
 
 **498 of 540 standard groups pass (92.2%)**
 
@@ -491,13 +491,13 @@ Per group:
 
 | ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Pass rate |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 749 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 769 | 97.4% |
+| 751 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 771 | 97.4% |
 
 ### Per-case match rate
 
 | Matched | Reached run | Rate (reached) | Total cases | Rate (all) |
 |---:|---:|---:|---:|---:|
-| 3932 | 3954 | 99.4% | 3954 | 99.4% |
+| 3948 | 3970 | 99.4% | 3970 | 99.4% |
 
 ### Chart
 
@@ -514,7 +514,7 @@ Per group:
 | schemastore/i* | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | ✅✅✅✅✅ |
 | schemastore/j* | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
 | schemastore/k* | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | ✅✅✅✅✅✅✅✅✅✅✅✅✅ |
-| schemastore/l* | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 21 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
+| schemastore/l* | 23 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
 | schemastore/m* | 45 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 46 | 🙈✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
 | schemastore/n* | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
 | schemastore/o* | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅ |
@@ -529,7 +529,7 @@ Per group:
 | schemastore/x* | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | ✅ |
 | schemastore/y* | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | ✅✅✅✅ |
 | schemastore/z* | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | ✅✅✅✅✅✅ |
-| **Total** | **749** | **20** | **0** | **0** | **0** | **0** | **0** | **0** | **769** |  |
+| **Total** | **751** | **20** | **0** | **0** | **0** | **0** | **0** | **0** | **771** |  |
 
 ### Failures
 

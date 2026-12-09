@@ -6,7 +6,7 @@
   "kind": "generator",
   "generator": "schemafy-0.6",
   "homepage": "https://crates.io/crates/schemafy_lib",
-  "generated_at": "2026-12-01T04:53:56Z",
+  "generated_at": "2026-12-09T07:12:58Z",
   "groups": [
     {
       "id": "additionalProperties.json::additionalProperties being false does not allow other properties",
@@ -26336,8 +26336,8 @@
       "file": "schemastore/ava.json",
       "tier": "schemastore",
       "group": "AVA Config Schema",
-      "hash": "ef992a25eb06d140931623884d12311a6c1c766ba3cca163cadcbb888781201d",
-      "generated_at": "2026-12-01T04:53:56Z",
+      "hash": "c656c06ec8c7bb691f58b3f1b7600639db416a4a502b8a72920a1d5dcda218e1",
+      "generated_at": "2026-12-09T07:12:58Z",
       "bucket": "false_accept",
       "error": "accepted `negative_test/ava/additional_properties_fails.json` though valid: false",
       "cases": [
@@ -26348,6 +26348,11 @@
         },
         {
           "description": "test/ava/require-single-module.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/ava/schema-and-ms-timeout.json",
           "valid": true,
           "outcome": "match"
         },
@@ -29368,8 +29373,8 @@
       "file": "schemastore/clang-tidy.json",
       "tier": "schemastore",
       "group": "clang-tidy",
-      "hash": "d694d2c6f96c9f3326a17b417f1275f9629f52450ea284c879821ed29d15bc64",
-      "generated_at": "2026-12-01T04:53:56Z",
+      "hash": "5609710ecf5f2984763a486d0c1bd0e91739acf3a05efd1adf68c0a7571c30b7",
+      "generated_at": "2026-12-09T07:12:58Z",
       "bucket": "pass",
       "cases": [
         {
@@ -29379,6 +29384,11 @@
         },
         {
           "description": "test/clang-tidy/dump-clang-tidy.yaml",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/clang-tidy/removed-args-and-custom-checks.yaml",
           "valid": true,
           "outcome": "match"
         }
@@ -30571,10 +30581,15 @@
       "file": "schemastore/commitlintrc.json",
       "tier": "schemastore",
       "group": "commitlintrc",
-      "hash": "bc8a5808d75f0f7dbbcfbb72215f7b874a1fd0718bb93fe7670ae2fe613bdabc",
-      "generated_at": "2026-12-01T04:53:56Z",
+      "hash": "0cd7bf469807c26e5f17d3110465ea45b3f782646fc1534070b862fe6a3f7221",
+      "generated_at": "2026-12-09T07:12:58Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/commitlintrc/commitlintrc-preset-prompt.json",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/commitlintrc/commitlintrc-test.json",
           "valid": true,
@@ -32999,8 +33014,8 @@
       "file": "schemastore/docker-bake.json",
       "tier": "schemastore",
       "group": "Docker Bake JSON Schema",
-      "hash": "c5888e9b9f5e74213b6fc972402b5e173ecc43fbe4ea1f7f99e3909c389c2df2",
-      "generated_at": "2026-12-01T04:53:56Z",
+      "hash": "878001ff26a3bbf3bfc0e8a42a9cf61f534cc16cd0111530b6e4782f7a6c5863",
+      "generated_at": "2026-12-09T07:12:58Z",
       "bucket": "false_accept",
       "error": "accepted `negative_test/docker-bake/target-network-unknown-mode.json` though valid: false",
       "cases": [
@@ -33016,6 +33031,11 @@
         },
         {
           "description": "test/docker-bake/target-attributes.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/docker-bake/variables.json",
           "valid": true,
           "outcome": "match"
         },
@@ -33481,8 +33501,8 @@
       "file": "schemastore/drupal-services.json",
       "tier": "schemastore",
       "group": "JSON schema for Drupal services file",
-      "hash": "716a144c06e55656e8ab2f3809d68e42bad2768dd859ce2ae13b6b3e2fd287f1",
-      "generated_at": "2026-12-01T04:53:56Z",
+      "hash": "34025b58b6afdaab086bc5dd167a6759a3e484b58e60180472883e668ea4ee01",
+      "generated_at": "2026-12-09T07:12:58Z",
       "bucket": "false_accept",
       "error": "accepted `negative_test/drupal-services/drupal-services-alias.yml` though valid: false",
       "cases": [
@@ -33497,22 +33517,24 @@
           "outcome": "false_accept"
         },
         {
+          "description": "negative_test/drupal-services/drupal-services-arguments.yml",
+          "valid": false,
+          "outcome": "false_accept"
+        },
+        {
           "description": "negative_test/drupal-services/drupal-services-autoconfigure.yml",
           "valid": false,
-          "outcome": "match",
-          "error": "data did not match any variant of untagged enum RootServices"
+          "outcome": "false_accept"
         },
         {
           "description": "negative_test/drupal-services/drupal-services-autowire.yml",
           "valid": false,
-          "outcome": "match",
-          "error": "data did not match any variant of untagged enum RootServices"
+          "outcome": "false_accept"
         },
         {
           "description": "negative_test/drupal-services/drupal-services-decoration.yml",
           "valid": false,
-          "outcome": "match",
-          "error": "data did not match any variant of untagged enum RootServices"
+          "outcome": "false_accept"
         }
       ]
     },
@@ -36179,10 +36201,15 @@
       "file": "schemastore/github-discussion.json",
       "tier": "schemastore",
       "group": "github-discussion",
-      "hash": "783eb24a31a77a0c7f081b6edd70e1abee398bd0cbf361c87bbe51cc2871235d",
-      "generated_at": "2026-12-01T04:53:56Z",
+      "hash": "115ed7c2127b0d64b768b84d11c990890a51f5edcb18678fc2247247b9bb9c92",
+      "generated_at": "2026-12-09T07:12:58Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/github-discussion/dropdown-multiple.yaml",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/github-discussion/test.yaml",
           "valid": true,
@@ -39555,6 +39582,24 @@
       ]
     },
     {
+      "id": "schemastore/lerna.json::A JSON schema for lerna.json files",
+      "draft": "draft7",
+      "file": "schemastore/lerna.json",
+      "tier": "schemastore",
+      "group": "A JSON schema for lerna.json files",
+      "hash": "cf1368a19ef4f2edb0f1f15b3c78dc8ec54970aad4ac84ded83d04dfbf65199c",
+      "generated_at": "2026-12-09T07:12:58Z",
+      "bucket": "generation_panic",
+      "error": "index out of bounds: the len is 0 but the index is 0 at <registry>/schemafy_lib-0.6.0/src/lib.rs:440",
+      "cases": [
+        {
+          "description": "test/lerna/lerna.json",
+          "valid": true,
+          "outcome": "not_run"
+        }
+      ]
+    },
+    {
       "id": "schemastore/lgtm.json::lgtm",
       "draft": "draft7",
       "file": "schemastore/lgtm.json",
@@ -39685,6 +39730,29 @@
           "description": "test/linkinator-config/skip-array-config.json",
           "valid": true,
           "outcome": "match"
+        }
+      ]
+    },
+    {
+      "id": "schemastore/lintstagedrc.schema.json::lintstagedrc.schema",
+      "draft": "draft7",
+      "file": "schemastore/lintstagedrc.schema.json",
+      "tier": "schemastore",
+      "group": "lintstagedrc.schema",
+      "hash": "862d3194098981ce73d6339d73cbcff1b317d34d9b025a4eef1f7d24db3de4cb",
+      "generated_at": "2026-12-09T07:12:58Z",
+      "bucket": "generation_panic",
+      "error": "index out of bounds: the len is 0 but the index is 0 at <registry>/schemafy_lib-0.6.0/src/lib.rs:440",
+      "cases": [
+        {
+          "description": "test/lintstagedrc.schema/advanced.json",
+          "valid": true,
+          "outcome": "not_run"
+        },
+        {
+          "description": "test/lintstagedrc.schema/basic.json",
+          "valid": true,
+          "outcome": "not_run"
         }
       ]
     },
@@ -40608,10 +40676,15 @@
       "file": "schemastore/markdown-link-check.json",
       "tier": "schemastore",
       "group": "markdown-link-check",
-      "hash": "95d1e26207478f00636e36e21c6e2fbf6b3a5eb42de3b40937c0dd61c7b865b3",
-      "generated_at": "2026-12-01T04:53:56Z",
+      "hash": "52616dd4eea9ded010a3461c09c7ce97583f3d5999d8abc47f1846477a3fec6d",
+      "generated_at": "2026-12-09T07:12:58Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/markdown-link-check/global-and-options.json",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/markdown-link-check/markdown-link-check.json",
           "valid": true,
@@ -41420,32 +41493,35 @@
       "file": "schemastore/mocharc.json",
       "tier": "schemastore",
       "group": "Mocha JS Configuration File Schema",
-      "hash": "4a81e621f8647d8ce94c96dde9c3847fec76074a6df6c5ada63349b418301af5",
-      "generated_at": "2026-12-01T04:53:56Z",
-      "bucket": "false_reject",
-      "error": "test/mocharc/mocharc.test.json: invalid type: string \"test/**/*.spec.js\", expected a sequence",
+      "hash": "7496b041112be76798010cd2d2194e27513bb09edf6ca73dc4b7e0acd7eeae79",
+      "generated_at": "2026-12-09T07:12:58Z",
+      "bucket": "compile_fail",
+      "error": "error[E0425]: cannot find type `Timeout` in this scope\n   --> src/g_89242791f251f0c5.rs:150:26\n    |\n150 |     pub timeouts: Option<Timeout>,\n    |                          ^^^^^^^ not found in this scope\n    |\nhelp: there is an enum variant `std::sync::mpsc::RecvTimeoutError::Timeout`; try using the variant's enum\n    |\n150 -     pub timeouts: Option<Timeout>,\n150 +     pub timeouts: Option<std::sync::mpsc::RecvTimeoutError>,\nerror[E0425]: cannot find type `Timeout` in this scope\n   --> src/g_89242791f251f0c5.rs:150:26\n    |\n150 |     pub timeouts: Option<Timeout>,\n    |                          ^^^^^^^ not found in this scope\n    |\nhelp: there is an enum variant `std::sync::mpsc::RecvTimeoutError::Timeout`; try using the variant's enum\n    |\n150 -     pub timeouts: Option<Timeout>,\n150 +     pub timeouts: Option<std::sync::mpsc::RecvTimeoutError>,\n    |",
       "cases": [
         {
           "description": "test/mocharc/mocha-12-options.json",
           "valid": true,
-          "outcome": "match"
+          "outcome": "not_run"
         },
         {
           "description": "test/mocharc/mocha-timeout-disabled.json",
           "valid": true,
-          "outcome": "match"
+          "outcome": "not_run"
+        },
+        {
+          "description": "test/mocharc/mocharc-aliases.json",
+          "valid": true,
+          "outcome": "not_run"
         },
         {
           "description": "test/mocharc/mocharc.test.json",
           "valid": true,
-          "outcome": "false_reject",
-          "error": "invalid type: string \"test/**/*.spec.js\", expected a sequence"
+          "outcome": "not_run"
         },
         {
           "description": "negative_test/mocharc/mocha-12-options.json",
           "valid": false,
-          "outcome": "match",
-          "error": "invalid type: string \"yes\", expected a boolean"
+          "outcome": "not_run"
         }
       ]
     },
@@ -42074,12 +42150,17 @@
       "file": "schemastore/nodemon.json",
       "tier": "schemastore",
       "group": "JSON Schema for Nodemon Config",
-      "hash": "bdc20d11625dff5cf97eac40a6ff5c0d6f0877abcccbab56817afa1c46191460",
-      "generated_at": "2026-12-01T04:53:56Z",
+      "hash": "0b1352a74b76a5ddf29fb6d2176b836126c984bb36de973c795c69f89ec47bfd",
+      "generated_at": "2026-12-09T07:12:58Z",
       "bucket": "pass",
       "cases": [
         {
           "description": "test/nodemon/nodemon-alt-types.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/nodemon/nodemon-env-events.json",
           "valid": true,
           "outcome": "match"
         },
@@ -42181,12 +42262,17 @@
       "file": "schemastore/nycrc.json",
       "tier": "schemastore",
       "group": "nycrc",
-      "hash": "2e692b8f15873f64b46f5815e2a720dec8068f17edecfb6344bad87a1341d382",
-      "generated_at": "2026-12-01T04:53:56Z",
+      "hash": "5c7af390f3ecf4d447e60224d1e3078fbf7f44b7908bce61fd9d9e6809375f1b",
+      "generated_at": "2026-12-09T07:12:58Z",
       "bucket": "pass",
       "cases": [
         {
           "description": "test/nycrc/nycrc.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/nycrc/thresholds.json",
           "valid": true,
           "outcome": "match"
         }
@@ -42621,10 +42707,10 @@
       "file": "schemastore/package.json",
       "tier": "schemastore",
       "group": "JSON schema for NPM package.json files",
-      "hash": "2d96f3526e1c8803e3f23ad052bda7f248c0027aca564bf22e3f44a7b1255d5e",
-      "generated_at": "2026-12-01T04:53:56Z",
+      "hash": "f386bbdd50a6dd6d4cc10ad27707649bf5b6d802d70ec4d4950b5272bb3f69a2",
+      "generated_at": "2026-12-09T07:12:58Z",
       "bucket": "compile_fail",
-      "error": "error: expected identifier, found reserved identifier `_`\n   --> src/g_a80fcc97e6c7f0a8.rs:323:9\n    |\n318 | pub struct RootExportsVariant1 {\n    |            ------------------- while parsing this struct\n...\n323 |     pub _: Option<PackageExportsEntryOrFallback>,\n    |         ^ expected identifier, found reserved identifier\nerror: expected identifier, found reserved identifier `_`\n   --> src/g_a80fcc97e6c7f0a8.rs:658:9\n    |\n654 | pub struct RootTypesVersions {\n    |            ----------------- while parsing this struct\n...\n658 |     pub _: Option<Vec<String>>,\n    |         ^ expected identifier, found reserved identifier\nerror: expected identifier, found keyword `_`\n   --> src/g_a80fcc97e6c7f0a8.rs:323:9\n    |\n323 |     pub _: Option<PackageExportsEntryOrFallback>,\n    |         ^",
+      "error": "error: expected identifier, found reserved identifier `_`\n   --> src/g_b6ca8cc07c42a408.rs:323:9\n    |\n318 | pub struct RootExportsVariant1 {\n    |            ------------------- while parsing this struct\n...\n323 |     pub _: Option<PackageExportsEntryOrFallback>,\n    |         ^ expected identifier, found reserved identifier\nerror: expected identifier, found reserved identifier `_`\n   --> src/g_b6ca8cc07c42a408.rs:658:9\n    |\n654 | pub struct RootTypesVersions {\n    |            ----------------- while parsing this struct\n...\n658 |     pub _: Option<Vec<String>>,\n    |         ^ expected identifier, found reserved identifier\nerror: expected identifier, found keyword `_`\n   --> src/g_b6ca8cc07c42a408.rs:323:9\n    |\n323 |     pub _: Option<PackageExportsEntryOrFallback>,\n    |         ^",
       "cases": [
         {
           "description": "test/package/bundleDependencies.json",
@@ -43536,8 +43622,8 @@
       "file": "schemastore/pnpm-workspace.json",
       "tier": "schemastore",
       "group": "pnpm Workspace Specification",
-      "hash": "7f41f546738e71fe1bb02557f36676c5f6866ea62f1aaa44ed8c214542d3b2a4",
-      "generated_at": "2026-12-01T04:53:56Z",
+      "hash": "1483f58c5037a80c81c32f63227c157f6fb0ed2345e96b3c858715dd69066f73",
+      "generated_at": "2026-12-09T07:12:58Z",
       "bucket": "generation_panic",
       "error": "Expected string for enum got `false` at <registry>/schemafy_lib-0.6.0/src/lib.rs:696",
       "cases": [
@@ -43887,8 +43973,8 @@
       "file": "schemastore/postcssrc.json",
       "tier": "schemastore",
       "group": "postcssrc",
-      "hash": "a2187d924d1251c0d29ac2524e381fd48826a158310e7ad2e362a210ac1c2a7d",
-      "generated_at": "2026-12-01T04:53:56Z",
+      "hash": "d99fab5ea165cc6c54d8e1c24c0432fab19d91403216b6850a777f8ea5e30a9b",
+      "generated_at": "2026-12-09T07:12:58Z",
       "bucket": "pass",
       "cases": [
         {
@@ -43908,6 +43994,11 @@
         },
         {
           "description": "test/postcssrc/plugins.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/postcssrc/sourcemap-object.json",
           "valid": true,
           "outcome": "match"
         },
@@ -44064,11 +44155,16 @@
       "file": "schemastore/pre-commit-config.json",
       "tier": "schemastore",
       "group": "JSON schema for .pre-commit-config.yaml",
-      "hash": "aa01c68fdeaff7b581e1b7d9b4ef7362525231504c6851bcf66f8e5aa49ce4c7",
-      "generated_at": "2026-12-01T04:53:56Z",
+      "hash": "079266debad0b37fb44773937147b850dde7597a2935bb540afdb880efe03660",
+      "generated_at": "2026-12-09T07:12:58Z",
       "bucket": "compile_fail",
-      "error": "error[E0425]: cannot find type `FileTypes` in this scope\n  --> src/g_99c8520c528aabd7.rs:35:31\n   |\n35 |     pub exclude_types: Option<FileTypes>,\n   |                               ^^^^^^^^^ not found in this scope\nerror[E0425]: cannot find type `Language` in this scope\n  --> src/g_99c8520c528aabd7.rs:47:26\n   |\n47 |     pub language: Option<Language>,\n   |                          ^^^^^^^^ not found in this scope\nerror[E0425]: cannot find type `Stages` in this scope\n  --> src/g_99c8520c528aabd7.rs:66:24\n   |\n66 |     pub stages: Option<Stages>,\n   |                        ^^^^^^ not found in this scope",
+      "error": "error[E0425]: cannot find type `FileTypes` in this scope\n  --> src/g_eb399248a30c8104.rs:39:31\n   |\n39 |     pub exclude_types: Option<FileTypes>,\n   |                               ^^^^^^^^^ not found in this scope\nerror[E0425]: cannot find type `Language` in this scope\n  --> src/g_eb399248a30c8104.rs:55:26\n   |\n55 |     pub language: Option<Language>,\n   |                          ^^^^^^^^ not found in this scope\nerror[E0425]: cannot find type `Stages` in this scope\n  --> src/g_eb399248a30c8104.rs:82:24\n   |\n82 |     pub stages: Option<Stages>,\n   |                        ^^^^^^ not found in this scope",
       "cases": [
+        {
+          "description": "test/pre-commit-config/hook-serial-and-fail-fast.yaml",
+          "valid": true,
+          "outcome": "not_run"
+        },
         {
           "description": "test/pre-commit-config/pre-commit-config-test.json",
           "valid": true,
@@ -46853,11 +46949,16 @@
       "file": "schemastore/semantic-release.json",
       "tier": "schemastore",
       "group": "semantic-release Schema",
-      "hash": "5fa7705c2ac35e8f31084140918a33091f6427cd811733f5675e2c3478ca0085",
-      "generated_at": "2026-12-01T04:53:56Z",
+      "hash": "eb2d92123031c50379d65cc64a133f2f6802347e2b6ef8e258380808bafaf541",
+      "generated_at": "2026-12-09T07:12:58Z",
       "bucket": "generation_panic",
       "error": "index out of bounds: the len is 0 but the index is 0 at <registry>/schemafy_lib-0.6.0/src/lib.rs:440",
       "cases": [
+        {
+          "description": "test/semantic-release/channel-false-and-preset.json",
+          "valid": true,
+          "outcome": "not_run"
+        },
         {
           "description": "test/semantic-release/example1.json",
           "valid": true,

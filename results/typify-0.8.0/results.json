@@ -6,7 +6,7 @@
   "kind": "generator",
   "generator": "typify-0.8",
   "homepage": "https://crates.io/crates/typify",
-  "generated_at": "2026-12-01T02:57:44Z",
+  "generated_at": "2026-12-09T07:13:09Z",
   "groups": [
     {
       "id": "additionalProperties.json::additionalProperties being false does not allow other properties",
@@ -26643,8 +26643,8 @@
       "file": "schemastore/ava.json",
       "tier": "schemastore",
       "group": "AVA Config Schema",
-      "hash": "ed065da02d22c86bd76c9fb4b73f4ad0660e7c0dd2d00faea46d6ed920e582fc",
-      "generated_at": "2026-12-01T02:57:44Z",
+      "hash": "f174ee60a9624448c04dfe14d9d1303cbd50ff598213848baeada810d2331e65",
+      "generated_at": "2026-12-09T07:13:09Z",
       "bucket": "generation_panic",
       "error": "multiple implied types for an un-typed enum {Boolean, String} [Bool(false), String(\"tsc\")] at <registry>/typify-impl-0.8.0/src/convert.rs:2067",
       "cases": [
@@ -26655,6 +26655,11 @@
         },
         {
           "description": "test/ava/require-single-module.json",
+          "valid": true,
+          "outcome": "not_run"
+        },
+        {
+          "description": "test/ava/schema-and-ms-timeout.json",
           "valid": true,
           "outcome": "not_run"
         },
@@ -29679,8 +29684,8 @@
       "file": "schemastore/clang-tidy.json",
       "tier": "schemastore",
       "group": "clang-tidy",
-      "hash": "4f97872acb024de105648b9f4a7eecaf3bdd60476e9c13940967983a47ebfd2b",
-      "generated_at": "2026-12-01T02:57:44Z",
+      "hash": "27619e8fcd4b25a62be777a119f55197d0214d540aa23a69bc20f41032992aa4",
+      "generated_at": "2026-12-09T07:13:09Z",
       "bucket": "pass",
       "cases": [
         {
@@ -29690,6 +29695,11 @@
         },
         {
           "description": "test/clang-tidy/dump-clang-tidy.yaml",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/clang-tidy/removed-args-and-custom-checks.yaml",
           "valid": true,
           "outcome": "match"
         }
@@ -30904,11 +30914,16 @@
       "file": "schemastore/commitlintrc.json",
       "tier": "schemastore",
       "group": "commitlintrc",
-      "hash": "30bf3d3f21ba6a66a5aa3b30c0a96663d1d79713ac6d15bc48dab415e0898c02",
-      "generated_at": "2026-12-01T02:57:44Z",
+      "hash": "7594d9261d832e6d69b726557b7c394cf13bb9e18e4699e860868ae8b0665fa7",
+      "generated_at": "2026-12-09T07:13:09Z",
       "bucket": "generation_error",
       "error": "invalid schema for Rule_Variant0: unhandled array validation ArrayValidation {\n    items: Some(\n        Vec(\n            [\n                Object(\n                    SchemaObject {\n                        metadata: Some(\n                            Metadata {\n                                id: None,\n                                title: None,\n                                description: Some(\n                                    \"Level: 0 disables the rule. For 1 it will be considered a warning, for 2 an error\",\n                                ),\n                                default: None,\n                                deprecated: false,\n                                read_only: false,\n                                write_only: false,\n                                examples: [],\n                            },\n                        ),\n                        instance_type: Some(\n                            Single(\n                                Number,\n                            ),\n                        ),\n                        format: None,\n                        enum_values: Some(\n                            [\n                                Number(0),\n                                Number(1),\n                                Number(2),\n                            ],\n                        ),\n                        const_value: None,\n                        subschemas: None,\n                        number: None,\n                        string: None,\n                        array: None,\n                        object: None,\n                        reference: None,\n                        extensions: {},\n                    },\n                ),\n                Object(\n                    SchemaObject {\n                        metadata: Some(\n                            Metadata {\n                                id: None,\n                                title: None,\n                                description: Some(\n                                    \"Applicable: always|never: never inverts the rule\",\n                                ),\n                                default: None,\n                                deprecated: false,\n                                read_only: false,\n                                write_only: false,\n                                examples: [],\n                            },\n                        ),\n                        instance_type: Some(\n                            Single(\n                                String,\n                            ),\n                        ),\n                        format: None,\n                        enum_values: Some(\n                            [\n                                String(\"always\"),\n                                String(\"never\"),\n                            ],\n                        ),\n                        const_value: None,\n                        subschemas: None,\n                        number: None,\n                        string: None,\n                        array: None,\n                        object: None,\n                        reference: None,\n                        extensions: {},\n                    },\n                ),\n                Object(\n                    SchemaObject {\n                        metadata: Some(\n                            Metadata {\n                                id: None,\n                                title: None,\n                                description: Some(\n                                    \"Value: the value for this rule\",\n                                ),\n                                default: None,\n                                deprecated: false,\n                                read_only: false,\n                                write_only: false,\n                                examples: [],\n                            },\n                        ),\n                        instance_type: None,\n                        format: None,\n                        enum_values: None,\n                        const_value: None,\n                        subschemas: None,\n                        number: None,\n                        string: None,\n                        array: None,\n                        object: None,\n                        reference: None,\n                        extensions: {},\n                    },\n                ),\n            ],\n        ),\n    ),\n    additional_items: Some(\n        Bool(\n            false,\n        ),\n    ),\n    max_items: Some(\n        3,\n    ),\n    min_items: Some(\n        1,\n    ),\n    unique_items: None,\n    contains: None,\n}",
       "cases": [
+        {
+          "description": "test/commitlintrc/commitlintrc-preset-prompt.json",
+          "valid": true,
+          "outcome": "not_run"
+        },
         {
           "description": "test/commitlintrc/commitlintrc-test.json",
           "valid": true,
@@ -33336,8 +33351,8 @@
       "file": "schemastore/docker-bake.json",
       "tier": "schemastore",
       "group": "Docker Bake JSON Schema",
-      "hash": "b575597011b7e06fab7e2cdccb8239d38ff9fe439f7ebeb4213149b241ba0e21",
-      "generated_at": "2026-12-01T02:57:44Z",
+      "hash": "9cdff16854364979b06f71b73d0170eabf0d33708dac600d2237c5acddac7101",
+      "generated_at": "2026-12-09T07:13:09Z",
       "bucket": "pass",
       "cases": [
         {
@@ -33352,6 +33367,11 @@
         },
         {
           "description": "test/docker-bake/target-attributes.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/docker-bake/variables.json",
           "valid": true,
           "outcome": "match"
         },
@@ -33813,8 +33833,8 @@
       "file": "schemastore/drupal-services.json",
       "tier": "schemastore",
       "group": "JSON schema for Drupal services file",
-      "hash": "22e2b3064496528a44ffb6874c0f04c28db79cb5c02678f33697bb592b045625",
-      "generated_at": "2026-12-01T02:57:44Z",
+      "hash": "1a0734e1ddd49a6561a3adf751dce5deed1f94f96ce3c1ee3f4e701b9923e187",
+      "generated_at": "2026-12-09T07:13:09Z",
       "bucket": "pass",
       "cases": [
         {
@@ -33824,6 +33844,12 @@
         },
         {
           "description": "negative_test/drupal-services/drupal-services-alias.yml",
+          "valid": false,
+          "outcome": "match",
+          "error": "data did not match any variant of untagged enum JsonSchemaForDrupalServicesFileServicesValue"
+        },
+        {
+          "description": "negative_test/drupal-services/drupal-services-arguments.yml",
           "valid": false,
           "outcome": "match",
           "error": "data did not match any variant of untagged enum JsonSchemaForDrupalServicesFileServicesValue"
@@ -36517,10 +36543,15 @@
       "file": "schemastore/github-discussion.json",
       "tier": "schemastore",
       "group": "github-discussion",
-      "hash": "2a69d48debabc9666083319b492f8ac4854bdae4a9567be379d44d97df59cbea",
-      "generated_at": "2026-12-01T02:57:44Z",
+      "hash": "9b0620e3ea8fcfb70262a6b685a73062975f1daff0db8583e11c3727f867ae6d",
+      "generated_at": "2026-12-09T07:13:09Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/github-discussion/dropdown-multiple.yaml",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/github-discussion/test.yaml",
           "valid": true,
@@ -39946,6 +39977,25 @@
       ]
     },
     {
+      "id": "schemastore/lerna.json::A JSON schema for lerna.json files",
+      "draft": "draft7",
+      "file": "schemastore/lerna.json",
+      "tier": "schemastore",
+      "group": "A JSON schema for lerna.json files",
+      "hash": "7288c01cf55cf5b30d68494d7dc1ca2a7d5722858e70e9c9b5e84390d7fba945",
+      "generated_at": "2026-12-09T07:13:09Z",
+      "bucket": "false_reject",
+      "error": "test/lerna/lerna.json: invalid type: string \"github\", expected struct AJsonSchemaForLernaJsonFilesCommandVersionCreateRelease",
+      "cases": [
+        {
+          "description": "test/lerna/lerna.json",
+          "valid": true,
+          "outcome": "false_reject",
+          "error": "invalid type: string \"github\", expected struct AJsonSchemaForLernaJsonFilesCommandVersionCreateRelease"
+        }
+      ]
+    },
+    {
       "id": "schemastore/lgtm.json::lgtm",
       "draft": "draft7",
       "file": "schemastore/lgtm.json",
@@ -40076,6 +40126,29 @@
         },
         {
           "description": "test/linkinator-config/skip-array-config.json",
+          "valid": true,
+          "outcome": "not_run"
+        }
+      ]
+    },
+    {
+      "id": "schemastore/lintstagedrc.schema.json::lintstagedrc.schema",
+      "draft": "draft7",
+      "file": "schemastore/lintstagedrc.schema.json",
+      "tier": "schemastore",
+      "group": "lintstagedrc.schema",
+      "hash": "67bdd8d5d37869057a759e5d43136e92997c0a78fc50e0bdb688ac7a52c9baa2",
+      "generated_at": "2026-12-09T07:13:09Z",
+      "bucket": "generation_error",
+      "error": "value does not conform to the given schema",
+      "cases": [
+        {
+          "description": "test/lintstagedrc.schema/advanced.json",
+          "valid": true,
+          "outcome": "not_run"
+        },
+        {
+          "description": "test/lintstagedrc.schema/basic.json",
           "valid": true,
           "outcome": "not_run"
         }
@@ -41023,10 +41096,15 @@
       "file": "schemastore/markdown-link-check.json",
       "tier": "schemastore",
       "group": "markdown-link-check",
-      "hash": "afae845802df6402129d413512892221080655891c65c2ef66f2ac1e8931ed4d",
-      "generated_at": "2026-12-01T02:57:44Z",
+      "hash": "e4d7806a100603b1520fbf41a8fa70fc96fda851fdcc98fc20f06b6f0a8584c3",
+      "generated_at": "2026-12-09T07:13:09Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/markdown-link-check/global-and-options.json",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/markdown-link-check/markdown-link-check.json",
           "valid": true,
@@ -41841,30 +41919,35 @@
       "file": "schemastore/mocharc.json",
       "tier": "schemastore",
       "group": "Mocha JS Configuration File Schema",
-      "hash": "a443d836d1ad63baf8295515a3cd97c4f1524d052ca1e7165c9a966b9314dd06",
-      "generated_at": "2026-12-01T02:57:44Z",
-      "bucket": "pass",
+      "hash": "bfdd74461535317aedcfb7196522bf554c78517173156b95e7a4ad0c13922603",
+      "generated_at": "2026-12-09T07:13:09Z",
+      "bucket": "generation_panic",
+      "error": "$ref #/properties/timeout is missing at <registry>/typify-impl-0.8.0/src/convert.rs:1363",
       "cases": [
         {
           "description": "test/mocharc/mocha-12-options.json",
           "valid": true,
-          "outcome": "match"
+          "outcome": "not_run"
         },
         {
           "description": "test/mocharc/mocha-timeout-disabled.json",
           "valid": true,
-          "outcome": "match"
+          "outcome": "not_run"
+        },
+        {
+          "description": "test/mocharc/mocharc-aliases.json",
+          "valid": true,
+          "outcome": "not_run"
         },
         {
           "description": "test/mocharc/mocharc.test.json",
           "valid": true,
-          "outcome": "match"
+          "outcome": "not_run"
         },
         {
           "description": "negative_test/mocharc/mocha-12-options.json",
           "valid": false,
-          "outcome": "match",
-          "error": "invalid type: string \"yes\", expected a boolean"
+          "outcome": "not_run"
         }
       ]
     },
@@ -42494,20 +42577,26 @@
       "file": "schemastore/nodemon.json",
       "tier": "schemastore",
       "group": "JSON Schema for Nodemon Config",
-      "hash": "58aeaa93a73ed79651e84ae251220a93b85e464973b0af45a1894d89b060ccac",
-      "generated_at": "2026-12-01T02:57:44Z",
-      "bucket": "generation_panic",
-      "error": "assertion failed: matches!(ref_schema, Schema::Object(SchemaObject { instance_type: it, .. }) if\n    instance_type == it) at <registry>/typify-impl-0.8.0/src/convert.rs:395",
+      "hash": "f15ca4ea2629ee1297c37ff85a2dabe601c61455645b419a53d4b153577cd05d",
+      "generated_at": "2026-12-09T07:13:09Z",
+      "bucket": "false_reject",
+      "error": "test/nodemon/nodemon-env-events.json: invalid type: string \"SIGUSR2\", expected struct TerminationSignals",
       "cases": [
         {
           "description": "test/nodemon/nodemon-alt-types.json",
           "valid": true,
-          "outcome": "not_run"
+          "outcome": "match"
+        },
+        {
+          "description": "test/nodemon/nodemon-env-events.json",
+          "valid": true,
+          "outcome": "false_reject",
+          "error": "invalid type: string \"SIGUSR2\", expected struct TerminationSignals"
         },
         {
           "description": "test/nodemon/nodemon.json",
           "valid": true,
-          "outcome": "not_run"
+          "outcome": "match"
         }
       ]
     },
@@ -42602,12 +42691,17 @@
       "file": "schemastore/nycrc.json",
       "tier": "schemastore",
       "group": "nycrc",
-      "hash": "b7440a5bf1ffe2c3c6e6b985197f034f4694f93c905566fb450c497838a7f3dd",
-      "generated_at": "2026-12-01T02:57:44Z",
+      "hash": "af2c8f4fac572a05944222335d1aac45d323067e12696fa63121d8fdaeaf67b0",
+      "generated_at": "2026-12-09T07:13:09Z",
       "bucket": "pass",
       "cases": [
         {
           "description": "test/nycrc/nycrc.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/nycrc/thresholds.json",
           "valid": true,
           "outcome": "match"
         }
@@ -43041,8 +43135,8 @@
       "file": "schemastore/package.json",
       "tier": "schemastore",
       "group": "JSON schema for NPM package.json files",
-      "hash": "beab369e913a8eeb0ed3b2b4bc3e8859fe8a773ab9a832ce09e1cb024a10e6d0",
-      "generated_at": "2026-12-01T02:57:44Z",
+      "hash": "407c2df77a45901aae1e406a735aa1e984881a20459c4589cb5fff2254259960",
+      "generated_at": "2026-12-09T07:13:09Z",
       "bucket": "generation_panic",
       "error": "external references are not supported: ava.json at <registry>/typify-impl-0.8.0/src/convert.rs:1357",
       "cases": [
@@ -43957,8 +44051,8 @@
       "file": "schemastore/pnpm-workspace.json",
       "tier": "schemastore",
       "group": "pnpm Workspace Specification",
-      "hash": "04ea9bcbd906c1cba502239c09f04ee9d67e7064eb5fc1f431ae0f2a9a6f84d1",
-      "generated_at": "2026-12-01T02:57:44Z",
+      "hash": "9486e06d61da98137c89c0da02701ff53c964f50e2634949f04ffb18492398fe",
+      "generated_at": "2026-12-09T07:13:09Z",
       "bucket": "generation_panic",
       "error": "Failed to make unique variant names for [^,~,,=] at <registry>/typify-impl-0.8.0/src/type_entry.rs:287",
       "cases": [
@@ -44308,40 +44402,44 @@
       "file": "schemastore/postcssrc.json",
       "tier": "schemastore",
       "group": "postcssrc",
-      "hash": "cc465dcec5a32457690dfad61530995b06e074954abee91c3f1ff2477da76b11",
-      "generated_at": "2026-12-01T02:57:44Z",
-      "bucket": "generation_panic",
-      "error": "multiple implied types for an un-typed enum {Boolean, String} [Bool(false), String(\"absolute\"), String(\"inline\"), String(\"sourcesContent\")] at <registry>/typify-impl-0.8.0/src/convert.rs:2067",
+      "hash": "f8014c9fe16a3f8da771fa83005f269e0d86f133f3036f2e464fe226373efaba",
+      "generated_at": "2026-12-09T07:13:09Z",
+      "bucket": "pass",
       "cases": [
         {
           "description": "test/postcssrc/full.json",
           "valid": true,
-          "outcome": "not_run"
+          "outcome": "match"
         },
         {
           "description": "test/postcssrc/map.json",
           "valid": true,
-          "outcome": "not_run"
+          "outcome": "match"
         },
         {
           "description": "test/postcssrc/parser.json",
           "valid": true,
-          "outcome": "not_run"
+          "outcome": "match"
         },
         {
           "description": "test/postcssrc/plugins.json",
           "valid": true,
-          "outcome": "not_run"
+          "outcome": "match"
+        },
+        {
+          "description": "test/postcssrc/sourcemap-object.json",
+          "valid": true,
+          "outcome": "match"
         },
         {
           "description": "test/postcssrc/stringifier.json",
           "valid": true,
-          "outcome": "not_run"
+          "outcome": "match"
         },
         {
           "description": "test/postcssrc/syntax.json",
           "valid": true,
-          "outcome": "not_run"
+          "outcome": "match"
         }
       ]
     },
@@ -44486,11 +44584,16 @@
       "file": "schemastore/pre-commit-config.json",
       "tier": "schemastore",
       "group": "JSON schema for .pre-commit-config.yaml",
-      "hash": "79326f9718519483fd1461944ca214aec029b83730e95ee945f5dd4f089fdd46",
-      "generated_at": "2026-12-01T02:57:44Z",
+      "hash": "4be449634d0a1af1ee1011b1d748d9193b6955a59eb864ab6f14a7697a8680b9",
+      "generated_at": "2026-12-09T07:13:09Z",
       "bucket": "generation_panic",
       "error": "external references are not supported: pre-commit-hooks.json#/definitions/file_types at <registry>/typify-impl-0.8.0/src/convert.rs:1357",
       "cases": [
+        {
+          "description": "test/pre-commit-config/hook-serial-and-fail-fast.yaml",
+          "valid": true,
+          "outcome": "not_run"
+        },
         {
           "description": "test/pre-commit-config/pre-commit-config-test.json",
           "valid": true,
@@ -47288,10 +47391,15 @@
       "file": "schemastore/semantic-release.json",
       "tier": "schemastore",
       "group": "semantic-release Schema",
-      "hash": "3da456cb12cf97243a98365032f540350e053db9e6f029e0e0dbc89a999ccbf1",
-      "generated_at": "2026-12-01T02:57:44Z",
+      "hash": "b4f0b9610ee23ef42ca1f013d05844cf38fc9f699c11f6855666727a4975f5a8",
+      "generated_at": "2026-12-09T07:13:09Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/semantic-release/channel-false-and-preset.json",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/semantic-release/example1.json",
           "valid": true,

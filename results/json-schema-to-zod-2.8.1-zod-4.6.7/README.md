@@ -7,7 +7,7 @@ on `type`: a typed schema picks up bounds, lengths, patterns, enums and
 says. It has no `$ref` resolver. Unmaintained since March 2026; 2.8.1 is the
 last release, and it runs on zod 4 here.
 
-_generated 2026-11-30T20:38:04Z_
+_generated 2026-12-09T07:12:36Z_
 
 **173 of 540 standard groups pass (32.0%)**
 
@@ -588,13 +588,13 @@ Per group:
 
 | ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Pass rate |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 543 | 172 | 41 | 13 | 0 | 0 | 0 | 0 | 769 | 70.6% |
+| 545 | 172 | 41 | 13 | 0 | 0 | 0 | 0 | 771 | 70.7% |
 
 ### Per-case match rate
 
 | Matched | Reached run | Rate (reached) | Total cases | Rate (all) |
 |---:|---:|---:|---:|---:|
-| 2774 | 3954 | 70.2% | 3954 | 70.2% |
+| 2788 | 3970 | 70.2% | 3970 | 70.2% |
 
 ### Chart
 
@@ -611,7 +611,7 @@ Per group:
 | schemastore/i* | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | ✅✅✅✅🙈 |
 | schemastore/j* | 14 | 4 | 2 | 0 | 0 | 0 | 0 | 0 | 20 | 🙈✅✅✅🙈✅✅✅✅✅✅🚧🚧✅✅✅🙈✅✅🙈 |
 | schemastore/k* | 11 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | ✅✅✅✅✅✅✅✅🙈✅✅✅🙈 |
-| schemastore/l* | 18 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 21 | ✅✅✅✅✅✅✅✅✅✅✅✅✅🙈🙈✅✅🙈✅✅✅ |
+| schemastore/l* | 20 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | ✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅🙈🙈✅✅🙈✅✅✅ |
 | schemastore/m* | 35 | 7 | 3 | 1 | 0 | 0 | 0 | 0 | 46 | 🤪🚧🙈✅✅🙈✅✅✅✅✅✅🙈✅✅✅✅🚧✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅🙈🙈✅✅✅🙈🙈🚧✅✅✅ |
 | schemastore/n* | 12 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 15 | ✅🙈✅✅✅✅✅✅🚧🚧✅✅✅✅✅ |
 | schemastore/o* | 13 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 15 | ✅✅✅✅✅✅✅✅✅🤪🚧✅✅✅✅ |
@@ -626,7 +626,7 @@ Per group:
 | schemastore/x* | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 🚧 |
 | schemastore/y* | 1 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 4 | 🙈🚧✅🙈 |
 | schemastore/z* | 0 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 6 | 🚧🙈🙈🙈🙈🙈 |
-| **Total** | **543** | **172** | **41** | **13** | **0** | **0** | **0** | **0** | **769** |  |
+| **Total** | **545** | **172** | **41** | **13** | **0** | **0** | **0** | **0** | **771** |  |
 
 ### Failures
 
@@ -723,8 +723,8 @@ Per group:
   - cases: test/minecraft-custom-main-menu-mod/default.json (rejected), test/minecraft-custom-main-menu-mod/enigmatica2expert.json (rejected)
 - `schemastore/mprocs-0.6.4.json::mprocs Configuration Schema (7)` — `test/mprocs-0.6.4/0001.json: ZodError: procs.next.shell: Invalid input: Should pass single schema. Passed 2; procs.proxy.shell: Invalid input: Should pass singl…`
   - cases: test/mprocs-0.6.4/0001.json (rejected), test/mprocs-0.6.4/0002.yml (rejected), test/mprocs-0.6.4/0003.yml (rejected), test/mprocs-0.6.4/0006.yml (rejected)
-- `schemastore/nodemon.json::JSON Schema for Nodemon Config (7)` — `test/nodemon/nodemon.json: ZodError: ignore: Invalid input: Should pass single schema. Passed 2; watch: Invalid input: Should pass single schema. Passed 2`
-  - cases: test/nodemon/nodemon.json (rejected)
+- `schemastore/nodemon.json::JSON Schema for Nodemon Config (7)` — `test/nodemon/nodemon-env-events.json: ZodError: watch: Invalid input: Should pass single schema. Passed 2`
+  - cases: test/nodemon/nodemon-env-events.json (rejected), test/nodemon/nodemon.json (rejected)
 - `schemastore/now.json::now (7)` — `test/now/example.json: ZodError: alias: Invalid input: Should pass single schema. Passed 2`
   - cases: test/now/example.json (rejected)
 - `schemastore/opensrm.json::OpenSRM (7)` — `test/opensrm/ai-gate-full.yaml: ZodError: <root>: Invalid input: Should pass single schema. Passed 2`
@@ -739,8 +739,8 @@ Per group:
   - cases: test/remarkrc/plugin-list.json (rejected), test/remarkrc/plugin-object.json (rejected)
 - `schemastore/replacement-transformer.json::Kustomize ReplacementTransformer (7)` — `test/replacement-transformer/replacement-path.yaml: ZodError: replacements.0: Invalid input: Should pass single schema. Passed 2`
   - cases: test/replacement-transformer/replacement-path.yaml (rejected), test/replacement-transformer/replacement-sourceValue.yaml (rejected), test/replacement-transformer/replacement-transformer.yaml (rejected)
-- `schemastore/semantic-release.json::semantic-release Schema (7)` — `test/semantic-release/example1.json: ZodError: branches: Invalid input: Should pass single schema. Passed 2`
-  - cases: test/semantic-release/example1.json (rejected)
+- `schemastore/semantic-release.json::semantic-release Schema (7)` — `test/semantic-release/channel-false-and-preset.json: ZodError: branches: Invalid input: Should pass single schema. Passed 2`
+  - cases: test/semantic-release/channel-false-and-preset.json (rejected), test/semantic-release/example1.json (rejected)
 - `schemastore/serve.json::serve.json (7)` — `test/serve/serve.json: ZodError: directoryListing: Invalid input: Should pass single schema. Passed 2`
   - cases: test/serve/serve.json (rejected)
 - `schemastore/solidaritySchema.json::Solidarity (7)` — `test/solidaritySchema/solidarity.example.json: ZodError: requirements.Android.0: Invalid input: Should pass single schema. Passed 6; requirements.Android.1: Inv…`

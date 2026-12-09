@@ -8,7 +8,7 @@ the unmarshaller rather than left to the type system. The flip side is that a
 root with no `type` keyword produces no root type at all, and the combinators
 collapse into a merged type or `interface{}`.
 
-_generated 2026-11-30T22:25:12Z_
+_generated 2026-12-09T07:12:15Z_
 
 **14 of 540 standard groups pass (2.6%)**
 
@@ -652,13 +652,13 @@ Per group:
 
 | ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Pass rate |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 351 | 149 | 31 | 8 | 0 | 114 | 110 | 6 | 769 | 45.6% |
+| 348 | 149 | 33 | 7 | 0 | 117 | 111 | 6 | 771 | 45.1% |
 
 ### Per-case match rate
 
 | Matched | Reached run | Rate (reached) | Total cases | Rate (all) |
 |---:|---:|---:|---:|---:|
-| 1561 | 2094 | 74.5% | 3954 | 39.5% |
+| 1553 | 2089 | 74.3% | 3970 | 39.1% |
 
 ### Chart
 
@@ -667,7 +667,7 @@ Per group:
 | schemastore/a* | 63 | 31 | 4 | 1 | 0 | 11 | 13 | 1 | 124 | ✅✅✅✅✅✅✅✅✅🙈✅✅✅✅✅✅❌❌✅🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈✅🤯✅🙈✅✅✅🦀✅🦀🦀✅✅✅🙈✅✅✅✅✅✅✅✅🦀🦀🦀🙈🙈✅✅✅✅✅🙈✅✅✅✅✅✅🦀✅✅✅❌🚧❌✅🦀✅✅❌✅✅✅🙈✅🚧🚧🚧🤪🦀🦀🦀✅❌❌❌❌✅✅✅❌❌❌❌✅✅✅✅✅ |
 | schemastore/b* | 11 | 8 | 2 | 0 | 0 | 11 | 5 | 0 | 37 | ❌❌✅🦀🦀🙈🦀🦀✅❌🦀🦀🦀🦀🦀🦀🚧✅✅✅🙈🙈🙈✅🦀🙈🙈🚧❌✅❌✅✅✅✅🙈🙈 |
 | schemastore/c* | 21 | 13 | 2 | 0 | 0 | 10 | 11 | 0 | 57 | 🙈✅✅🦀✅❌✅🦀✅🙈❌🦀✅🙈🙈✅❌🦀❌❌✅🙈✅🙈❌✅🙈🦀✅🙈🦀🙈🦀❌✅❌🙈🙈✅✅🚧❌✅❌✅🦀🦀❌✅✅🙈✅🙈🚧✅✅🦀 |
-| schemastore/d* | 33 | 3 | 1 | 2 | 0 | 2 | 5 | 0 | 46 | 🦀🦀🙈✅🚧✅✅🤪❌✅❌✅✅✅✅✅✅✅✅✅✅🤪✅✅✅❌✅✅✅❌✅✅🙈✅✅✅✅✅✅✅✅❌✅🙈✅✅ |
+| schemastore/d* | 33 | 3 | 1 | 1 | 0 | 3 | 5 | 0 | 46 | 🦀🦀🙈✅🚧✅✅🤪❌✅❌✅✅✅✅✅✅✅✅✅✅🦀✅✅✅❌✅✅✅❌✅✅🙈✅✅✅✅✅✅✅✅❌✅🙈✅✅ |
 | schemastore/e* | 23 | 42 | 0 | 0 | 0 | 4 | 9 | 0 | 78 | ✅✅🦀✅✅🙈🙈🙈🙈🙈🙈✅✅✅🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈✅✅✅🙈🙈🙈🙈🙈🙈✅✅✅🙈🙈🙈✅✅✅🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈🙈✅✅✅❌🦀✅✅✅🦀✅🦀❌❌❌❌❌❌❌❌ |
 | schemastore/f* | 2 | 0 | 1 | 0 | 0 | 1 | 6 | 0 | 10 | 🦀❌❌✅❌🚧❌❌❌✅ |
 | schemastore/g* | 27 | 7 | 0 | 0 | 0 | 2 | 3 | 0 | 39 | ✅✅✅✅🦀❌❌✅✅✅✅✅✅🙈✅🙈✅🙈✅🙈🦀✅✅🙈✅❌✅✅✅🙈✅✅🙈✅✅✅✅✅✅ |
@@ -675,11 +675,11 @@ Per group:
 | schemastore/i* | 2 | 2 | 0 | 0 | 0 | 1 | 0 | 0 | 5 | ✅🙈✅🙈🦀 |
 | schemastore/j* | 4 | 2 | 0 | 0 | 0 | 10 | 4 | 0 | 20 | 🦀🦀❌❌❌✅🦀🦀🦀🦀🦀🦀✅🦀✅✅❌🦀🙈🙈 |
 | schemastore/k* | 5 | 0 | 0 | 0 | 0 | 1 | 2 | 5 | 13 | ✅✅✅🤯🤯🤯🤯🤯✅✅❌❌🦀 |
-| schemastore/l* | 8 | 4 | 1 | 0 | 0 | 6 | 2 | 0 | 21 | ✅❌🦀✅✅✅🚧✅🦀🦀✅🙈🦀🦀✅❌✅🙈🦀🙈🙈 |
-| schemastore/m* | 22 | 5 | 3 | 0 | 0 | 8 | 8 | 0 | 46 | 🙈🦀🙈✅✅🦀❌❌❌🙈🦀✅🙈✅❌🚧✅✅✅✅🚧✅✅🦀❌✅✅✅✅🦀🙈✅✅🦀🦀✅❌✅✅✅🚧🦀✅❌❌✅ |
-| schemastore/n* | 11 | 0 | 2 | 1 | 0 | 0 | 1 | 0 | 15 | 🚧❌🚧✅✅✅✅🤪✅✅✅✅✅✅✅ |
+| schemastore/l* | 8 | 4 | 2 | 0 | 0 | 7 | 2 | 0 | 23 | ✅❌🦀✅✅✅🚧🚧✅🦀🦀🦀✅🙈🦀🦀✅❌✅🙈🦀🙈🙈 |
+| schemastore/m* | 21 | 5 | 3 | 0 | 0 | 8 | 9 | 0 | 46 | 🙈🦀🙈✅✅🦀❌❌❌🙈🦀✅🙈✅❌🚧✅✅✅✅🚧✅✅🦀❌✅✅✅✅🦀🙈✅✅🦀🦀❌❌✅✅✅🚧🦀✅❌❌✅ |
+| schemastore/n* | 10 | 0 | 2 | 1 | 0 | 1 | 1 | 0 | 15 | 🚧❌🚧✅✅✅✅🤪✅✅✅✅✅✅🦀 |
 | schemastore/o* | 11 | 2 | 0 | 0 | 0 | 2 | 0 | 0 | 15 | ✅✅✅🙈✅✅✅✅🦀🙈🦀✅✅✅✅ |
-| schemastore/p* | 20 | 6 | 2 | 0 | 0 | 12 | 9 | 0 | 49 | ❌✅✅✅✅🙈✅🦀🚧✅🦀🦀🦀❌🦀✅✅✅✅🦀🦀🚧❌✅✅✅🙈❌🙈✅🦀❌✅🦀❌🦀🦀✅✅🦀✅❌🙈✅🙈🙈✅❌❌ |
+| schemastore/p* | 19 | 6 | 3 | 0 | 0 | 12 | 9 | 0 | 49 | ❌✅✅✅✅🙈✅🦀🚧✅🦀🦀🦀❌🦀✅✅✅✅🦀🦀🚧❌✅🚧✅🙈❌🙈✅🦀❌✅🦀❌🦀🦀✅✅🦀✅❌🙈✅🙈🙈✅❌❌ |
 | schemastore/q* | 2 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 4 | ✅🙈🦀✅ |
 | schemastore/r* | 7 | 1 | 2 | 0 | 0 | 4 | 6 | 0 | 20 | ✅✅❌✅❌❌✅❌✅🙈🚧🦀🦀✅🦀❌✅🚧🦀❌ |
 | schemastore/s* | 33 | 6 | 2 | 0 | 0 | 7 | 8 | 0 | 56 | 🙈✅✅🙈✅❌✅✅✅✅✅✅✅✅✅✅✅✅❌✅❌❌❌❌🦀🙈🦀✅✅✅🦀🙈✅✅✅🙈🦀✅✅✅❌🦀🚧🚧🙈✅✅✅✅🦀✅🦀❌✅✅✅ |
@@ -690,7 +690,7 @@ Per group:
 | schemastore/x* | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 🦀 |
 | schemastore/y* | 0 | 0 | 1 | 0 | 0 | 3 | 0 | 0 | 4 | 🦀🦀🚧🦀 |
 | schemastore/z* | 0 | 0 | 0 | 2 | 0 | 3 | 1 | 0 | 6 | 🦀🤪🦀🤪❌🦀 |
-| **Total** | **351** | **149** | **31** | **8** | **0** | **114** | **110** | **6** | **769** |  |
+| **Total** | **348** | **149** | **33** | **7** | **0** | **117** | **111** | **6** | **771** |  |
 
 ### Failures
 
@@ -709,9 +709,9 @@ Per group:
 - `schemastore/kestra-0.18.3.json::kestra-0.18.3 (7)` — `exceeded 60 s or 8 GiB of memory; the generator process was killed`
 - `schemastore/kestra-0.19.0.json::kestra-0.19.0 (7)` — `exceeded 60 s or 8 GiB of memory; the generator process was killed`
 
-#### ❌ `generation_error` (110)
+#### ❌ `generation_error` (111)
 
-68 distinct first-line errors; most common:
+69 distinct first-line errors; most common:
 
 - **33×** `error parsing from file <schema>: cannot load schema`
 - **3×** `cannot add struct field: could not generate type with scope 'RootAuth': could not follow $ref "rc3-auth-0.0.3.json" to file "rc3-auth-0.0.3.json": cannot load s…`
@@ -771,17 +771,17 @@ Per group:
 - `schemastore/foundryvtt-system-manifest.json::JSON schema for Foundry VTT system files - system.json. (7)` — `could not merge allOf types: types list is empty`
 - `schemastore/foundryvtt-world-manifest.json::JSON schema for Foundry VTT world manifest files - world.json. (7)` — `cannot add struct field: could not generate type with scope 'RootCoreVersion': could not follow $ref "foundryvtt-base-package-manifest.json#/definitions/Version…`
 - `schemastore/gematik-test-hcpis.json::HCPIsRepository (7)` — `cannot add struct field: could not generate type with scope 'HcpiCards': could not follow $ref "gematik-test-patients.json#/definitions/Card" to file "gematik-t…`
-- … and 60 more
+- … and 61 more
 
-#### 🦀 `compile_fail` (114)
+#### 🦀 `compile_fail` (117)
 
-114 distinct first-line errors; most common:
+117 distinct first-line errors; most common:
 
 - **1×** `g_02eb024aca600b32/g_02eb024aca600b32.go:368:29: cannot use "false" (untyped string constant) as bool value in assignment`
 - **1×** `g_039f35dac13244b8/g_039f35dac13244b8.go:301:19: cannot use "8" (untyped string constant) as int value in assignment`
 - **1×** `g_0425b34b85409177/g_0425b34b85409177.go:1095:8: undefined: Root`
 - **1×** `g_05586951e3fd4c5e/g_05586951e3fd4c5e.go:530:8: undefined: Root`
-- **1×** `g_083c152d8cd0a4f3/g_083c152d8cd0a4f3.go:256:19: cannot use false (untyped bool constant) as RootTypescriptCompile value in assignment`
+- **1×** `g_0be171fb70a5e76e/g_0be171fb70a5e76e.go:492:19: cannot use false (untyped bool constant) as RootLatedef value in assignment`
 
 Per group:
 
@@ -793,7 +793,7 @@ Per group:
 - `schemastore/airlock-microgateway-3.2.json::airlock-microgateway-3.2 (7)` — `g_2c892de269fd5601/g_2c892de269fd5601.go:68:22: cannot use "true" (untyped string constant) as bool value in assignment`
 - `schemastore/any.json::any (7)` — `g_ad36a27f81cdd227/g_ad36a27f81cdd227.go:9:8: undefined: Root`
 - `schemastore/appveyor.json::JSON schema for AppVeyor CI configuration files (7)` — `g_2abf79c3dd0b0f96/g_2abf79c3dd0b0f96.go:603:8: undefined: Root`
-- `schemastore/ava.json::AVA Config Schema (7)` — `g_083c152d8cd0a4f3/g_083c152d8cd0a4f3.go:256:19: cannot use false (untyped bool constant) as RootTypescriptCompile value in assignment`
+- `schemastore/ava.json::AVA Config Schema (7)` — `g_6478c564b7a8b93f/g_6478c564b7a8b93f.go:259:19: cannot use false (untyped bool constant) as RootTypescriptCompile value in assignment`
 - `schemastore/avro-avsc.json::Avro Schema Definition (7)` — `g_d6f26b2fee99ad6d/g_d6f26b2fee99ad6d.go:571:8: undefined: Root`
 - `schemastore/aws-cdk-appconfig-featureflags-1.0.0.json::aws-cdk-appconfig-featureflags-1.0.0 (7)` — `g_6350889e7c859101/g_6350889e7c859101.go:367:8: undefined: Root`
 - `schemastore/bettercodehub.json::Better Code Hub (7)` — `g_a05eb08141921f19/g_a05eb08141921f19.go:194:40: method SupportedProgrammingLanguage.UnmarshalJSON already declared at g_a05eb08141921f19/g_a05eb08141921f19.go:…`
@@ -819,6 +819,7 @@ Per group:
 - `schemastore/ctfd.json::ctfd (2020-12)` — `g_1846c8a09712e52f/g_1846c8a09712e52f.go:854:8: undefined: Root`
 - `schemastore/dart-build.json::build.yaml files (7)` — `g_e15029dfe32b4a35/g_e15029dfe32b4a35.go:322:8: undefined: Root`
 - `schemastore/dart-test.json::dart_test.yaml (7)` — `g_524fe9a53585067f/g_524fe9a53585067f.go:98:8: undefined: Root`
+- `schemastore/docker-bake.json::Docker Bake JSON Schema (7)` — `g_398e1385d51452b2/g_398e1385d51452b2.go:205:36: undefined: RootVariableValueValidation_1`
 - `schemastore/elm.json::elm (7)` — `g_27136e5839452bd8/g_27136e5839452bd8.go:270:8: undefined: Root`
 - `schemastore/esmrc.json::Configuration files for the esm module/package in Node.js (7)` — `g_c6e6ead7508fb455/g_c6e6ead7508fb455.go:9:8: undefined: Root`
 - `schemastore/evidence-bundle.json::EvidenceBundle (2020-12)` — `g_74253f9ed4a80f20/g_74253f9ed4a80f20.go:599:24: method EvidenceType.UnmarshalJSON already declared at g_74253f9ed4a80f20/g_74253f9ed4a80f20.go:579:24`
@@ -834,18 +835,17 @@ Per group:
 - `schemastore/jreleaser-1.11.0.json::jreleaser-1.11.0 (7)` — `g_f028f4ceda558a28/g_f028f4ceda558a28.go:6829:8: undefined: Root`
 - `schemastore/jreleaser-1.6.0.json::jreleaser-1.6.0 (7)` — `g_d8434793caa60f41/g_d8434793caa60f41.go:6591:8: undefined: Root`
 - `schemastore/jreleaser-1.7.0.json::jreleaser-1.7.0 (7)` — `g_48ffdb7be9ef9019/g_48ffdb7be9ef9019.go:6672:8: undefined: Root`
-- `schemastore/jsconfig.json::JSON schema for a JavaScript project using TypeScript tooling (7)` — `g_a12f7f10f3da7ef5/g_a12f7f10f3da7ef5.go:2544:28: undefined: RootCompilerOptions_0`
-- … and 64 more
+- … and 67 more
 
-#### 🤪 `mixed` (8)
+#### 🤪 `mixed` (7)
 
-8 distinct first-line errors; most common:
+7 distinct first-line errors; most common:
 
 - **1×** `test/aurora-2.0/country.aurora.yaml: json: cannot unmarshal string into Go struct field Plain.example of type float64`
 - **1×** `test/dep-sync/custom-workspace.yaml: field  pattern match: must match ^(?!\s*$)(?!/)(?!.*(?:^|/)\.\.(?:/|$))(?!.*(?:^|/)\.git(?:/|$))[^\\:\u0000-\u001f]+$`
-- **1×** `test/docker-bake/target-attributes.json: json: cannot unmarshal object into Plain.policy.1 of type string`
 - **1×** `test/ninjs-2.0/009_rights.json: all validators failed: field name in RootAssociationsElem_0: required`
 - **1×** `test/typo3-form-config/config.yaml: json: cannot unmarshal array into Go struct field Plain.sortByKeys of type g_6ae5c3f40a464ab2.RootPersistenceManagerSortByKe…`
+- **1×** `test/typo3-rte-preset/MySitepackage.yaml: json: cannot unmarshal object into Root.editor.config.importModules.1 of type string`
 
 Per group:
 
@@ -853,8 +853,6 @@ Per group:
   - cases: test/aurora-2.0/country.aurora.yaml (rejected), negative_test/aurora-2.0/invalid-additional-api-excluded-layers-duplicate.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-additional-api-excluded-layers-empty.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-additional-property.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-excluded-operation-duplicate-layers.aurora.yaml (accepted), negative_test/aurora-2.0/invalid-excluded-operation-empty-layers.aurora.yaml (accepted), … and 10 more
 - `schemastore/dep-sync.json::dep_sync workspace manifest (7)` — `test/dep-sync/custom-workspace.yaml: field  pattern match: must match ^(?!\s*$)(?!/)(?!.*(?:^|/)\.\.(?:/|$))(?!.*(?:^|/)\.git(?:/|$))[^\\:\u0000-\u001f]+$`
   - cases: test/dep-sync/custom-workspace.yaml (rejected), negative_test/dep-sync/absolute-clone-root.yaml (accepted), negative_test/dep-sync/escaping-clone-root.yaml (accepted), negative_test/dep-sync/legacy-projects.yaml (accepted), negative_test/dep-sync/null-boolean.yaml (accepted), negative_test/dep-sync/package-glob.yaml (accepted), … and 1 more
-- `schemastore/docker-bake.json::Docker Bake JSON Schema (7)` — `test/docker-bake/target-attributes.json: json: cannot unmarshal object into Plain.policy.1 of type string`
-  - cases: test/docker-bake/target-attributes.json (rejected), negative_test/docker-bake/target-resources-unknown-key.json (accepted)
 - `schemastore/ninjs-2.0.json::IPTC ninjs - News in JSON - version 2.0 (approved at IPTC Standards Committee October 2021) (7)` — `test/ninjs-2.0/009_rights.json: all validators failed: field name in RootAssociationsElem_0: required`
   - cases: test/ninjs-2.0/009_rights.json (rejected), negative_test/ninjs-2.0/002_malformed_headline.json (accepted)
 - `schemastore/typo3-form-config.json::TYPO3 form configuration (7)` — `test/typo3-form-config/config.yaml: json: cannot unmarshal array into Go struct field Plain.sortByKeys of type g_6ae5c3f40a464ab2.RootPersistenceManagerSortByKe…`
@@ -866,9 +864,9 @@ Per group:
 - `schemastore/zeropress-theme-runtime-0.7.json::ZeroPress Theme Manifest (Runtime v0.7) (2020-12)` — `test/zeropress-theme-runtime-0.7/full-manifest.json: field  pattern match: must match ^(?!.*%(?![0-9A-Fa-f]{2}))https?:\/\/(?![^\/?#]*@)[^\s\\]+$`
   - cases: test/zeropress-theme-runtime-0.7/full-manifest.json (rejected), test/zeropress-theme-runtime-0.7/menu-depth.json (rejected), negative_test/zeropress-theme-runtime-0.7/depth-in-widget-area.json (accepted)
 
-#### 🚧 `false_reject` (31)
+#### 🚧 `false_reject` (33)
 
-31 distinct first-line errors; most common:
+33 distinct first-line errors; most common:
 
 - **1×** `test/apple-app-site-association/apple-app-site-association-new-format.json: json: cannot unmarshal string into Go struct field Plain.components.2.? of type g_cb…`
 - **1×** `test/aurora-1.1/country.aurora.yaml: json: cannot unmarshal string into Go struct field Plain.example of type float64`
@@ -902,6 +900,8 @@ Per group:
   - cases: test/helmfile/helmfile-full.json (rejected), test/helmfile/helmfile-list-of-strings.json (rejected), test/helmfile/helmfile-test.json (rejected)
 - `schemastore/hemtt-0.6.2.json::The Root Schema (7)` — `test/hemtt-0.6.2/hemtt-test.json: invalid value (expected one of []interface {}{true}): false`
   - cases: test/hemtt-0.6.2/hemtt-test.json (rejected), test/hemtt-0.6.2/hemtt-test.toml (rejected)
+- `schemastore/lerna.json::A JSON schema for lerna.json files (7)` — `test/lerna/lerna.json: json: cannot unmarshal array into Go struct field Plain.command.version.allowBranch of type string`
+  - cases: test/lerna/lerna.json (rejected)
 - `schemastore/lgtm.json::lgtm (7)` — `test/lgtm/godot.json: json: cannot unmarshal string into Go struct field Plain.build_command of type []string`
   - cases: test/lgtm/godot.json (rejected)
 - `schemastore/minecraft-biome.json::Minecraft Data Pack Biome (7)` — `test/minecraft-biome/dreadlands.json: json: cannot unmarshal array into Plain.features.0 of type string`
@@ -918,6 +918,8 @@ Per group:
   - cases: test/paper-plugin/commands.yaml (rejected), test/paper-plugin/example-1.yaml (rejected), test/paper-plugin/permissions.yaml (rejected)
 - `schemastore/pocketmine-plugin.json::pocketmine-plugin (7)` — `test/pocketmine-plugin/pocketmine-plugin.test.json: json: cannot unmarshal string into Go struct field Plain.depend of type []string`
   - cases: test/pocketmine-plugin/pocketmine-plugin.test.json (rejected)
+- `schemastore/postcssrc.json::postcssrc (7)` — `test/postcssrc/full.json: json: cannot unmarshal string into Go value of type bool`
+  - cases: test/postcssrc/full.json (rejected), test/postcssrc/map.json (rejected), test/postcssrc/sourcemap-object.json (rejected)
 - `schemastore/replit.json::Repl.it config schema (.replit) (7)` — `test/replit/replit.json: json: cannot unmarshal array into Go struct field Root.run of type string`
   - cases: test/replit/replit.json (rejected)
 - `schemastore/rust-toolchain.json::Schema for rust-toolchain.toml (7)` — `test/rust-toolchain/beta_prerelease_channel.toml: field Channel pattern match: must match ^(?!-)(?!\.\.?$)[^\s:']+$`

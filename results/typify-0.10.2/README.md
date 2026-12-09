@@ -7,7 +7,7 @@ type system can say; anything else is silently absent, and a construct it
 can't model fails at generation rather than producing a wrong type. The 0.10
 line is the rewrite on top of typespace.
 
-_generated 2026-11-30T20:53:31Z_
+_generated 2026-12-09T07:13:05Z_
 
 **152 of 540 standard groups pass (28.1%)**
 
@@ -699,13 +699,13 @@ Per group:
 
 | ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Pass rate |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 372 | 18 | 11 | 0 | 0 | 1 | 102 | 265 | 769 | 48.4% |
+| 372 | 18 | 11 | 0 | 0 | 1 | 105 | 264 | 771 | 48.2% |
 
 ### Per-case match rate
 
 | Matched | Reached run | Rate (reached) | Total cases | Rate (all) |
 |---:|---:|---:|---:|---:|
-| 1193 | 1254 | 95.1% | 3954 | 30.2% |
+| 1203 | 1264 | 95.2% | 3970 | 30.3% |
 
 ### Chart
 
@@ -722,11 +722,11 @@ Per group:
 | schemastore/i* | 3 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 5 | ✅✅❌✅🤯 |
 | schemastore/j* | 8 | 2 | 0 | 0 | 0 | 0 | 3 | 7 | 20 | ✅🤯🤯❌🤯✅✅✅✅✅❌❌🤯🤯✅✅🤯🤯🙈🙈 |
 | schemastore/k* | 3 | 0 | 0 | 0 | 0 | 0 | 6 | 4 | 13 | 🤯🤯🤯❌❌❌❌❌✅✅❌🤯✅ |
-| schemastore/l* | 12 | 1 | 0 | 0 | 0 | 0 | 7 | 1 | 21 | ✅❌❌✅✅✅✅❌❌❌✅✅❌❌🙈🤯✅✅✅✅✅ |
-| schemastore/m* | 21 | 4 | 1 | 0 | 0 | 1 | 2 | 17 | 46 | 🙈🙈🙈✅✅✅🤯🤯🤯✅✅✅🙈✅🤯🤯✅🤯✅✅🤯🤯✅🤯🤯✅🤯🤯❌✅🤯✅✅✅✅✅🤯✅✅🦀🤯❌🚧🤯🤯✅ |
-| schemastore/n* | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 7 | 15 | ✅🤯✅🤯🤯🤯🤯🤯🤯✅✅✅✅✅✅ |
+| schemastore/l* | 12 | 1 | 0 | 0 | 0 | 0 | 9 | 1 | 23 | ✅❌❌✅✅✅❌✅❌❌❌❌✅✅❌❌🙈🤯✅✅✅✅✅ |
+| schemastore/m* | 20 | 4 | 1 | 0 | 0 | 1 | 2 | 18 | 46 | 🙈🙈🙈✅✅✅🤯🤯🤯✅✅✅🙈✅🤯🤯✅🤯✅✅🤯🤯✅🤯🤯✅🤯🤯❌✅🤯✅✅✅✅🤯🤯✅✅🦀🤯❌🚧🤯🤯✅ |
+| schemastore/n* | 8 | 0 | 0 | 0 | 0 | 0 | 1 | 6 | 15 | ✅🤯✅🤯🤯🤯🤯🤯❌✅✅✅✅✅✅ |
 | schemastore/o* | 13 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 15 | ✅✅✅✅✅✅✅✅✅🤯🙈✅✅✅✅ |
-| schemastore/p* | 21 | 0 | 0 | 0 | 0 | 0 | 13 | 15 | 49 | 🤯✅✅✅✅✅✅❌🤯✅❌✅❌🤯✅✅❌✅✅❌🤯🤯🤯✅🤯✅🤯🤯❌✅❌🤯✅🤯❌🤯❌❌✅❌✅🤯❌✅✅✅🤯❌🤯 |
+| schemastore/p* | 22 | 0 | 0 | 0 | 0 | 0 | 13 | 14 | 49 | 🤯✅✅✅✅✅✅❌🤯✅❌✅❌🤯✅✅❌✅✅❌🤯🤯🤯✅✅✅🤯🤯❌✅❌🤯✅🤯❌🤯❌❌✅❌✅🤯❌✅✅✅🤯❌🤯 |
 | schemastore/q* | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 4 | ✅❌❌✅ |
 | schemastore/r* | 10 | 1 | 0 | 0 | 0 | 0 | 2 | 7 | 20 | ✅✅🤯✅🤯🤯✅🤯🤯✅🤯✅🙈✅✅❌✅❌✅🤯 |
 | schemastore/s* | 37 | 1 | 0 | 0 | 0 | 0 | 8 | 10 | 56 | ✅❌✅✅❌✅✅✅✅✅✅✅✅✅✅✅✅✅❌✅🤯🤯🤯🤯✅🙈✅✅✅❌🤯✅🤯✅🤯❌✅✅✅✅🤯❌✅✅🤯✅✅✅✅✅🤯✅❌✅❌✅ |
@@ -737,11 +737,11 @@ Per group:
 | schemastore/x* | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | ✅ |
 | schemastore/y* | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 4 | ✅🤯✅🤯 |
 | schemastore/z* | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 4 | 6 | 🤯🤯🤯❌🤯❌ |
-| **Total** | **372** | **18** | **11** | **0** | **0** | **1** | **102** | **265** | **769** |  |
+| **Total** | **372** | **18** | **11** | **0** | **0** | **1** | **105** | **264** | **771** |  |
 
 ### Failures
 
-#### 🤯 `generation_panic` (265)
+#### 🤯 `generation_panic` (264)
 
 94 distinct first-line errors; most common:
 
@@ -803,17 +803,17 @@ Per group:
 - `schemastore/bamboo-spec.json::Bamboo CI Specification (7)` — `$ref #/definitions/job/definitions/artifact is missing at <registry>/typify-impl-0.10.2/src/convert.rs:1470`
 - `schemastore/bigquery-table.json::bigquery-table (7)` — `not implemented: if/then/else schemas are not supported: {`
 - `schemastore/bitrise.json::bitrise (7)` — `external references are not supported: bitrise-step.json at <registry>/typify-impl-0.10.2/src/convert.rs:1464`
-- … and 215 more
+- … and 214 more
 
-#### ❌ `generation_error` (102)
+#### ❌ `generation_error` (105)
 
-87 distinct first-line errors; most common:
+90 distinct first-line errors; most common:
 
 - **12×** `value does not conform to the given schema`
 - **3×** `schema did not parse as schemars::schema::RootSchema: data did not match any variant of untagged enum Schema`
 - **2×** `'EnumValues' flattens the property 'subtype_0', whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map`
 - **2×** `the value '3600' does not fit the type '1385': expected a string`
-- **1×** `'AddSecrets' flattens the property 'subtype_1', whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map`
+- **1×** `'AJsonSchemaForLernaJsonFilesCommandVersionCreateRelease' flattens the property 'subtype_1', whose type does not serialize as an object; serde can flatten only …`
 
 Per group:
 
@@ -867,7 +867,7 @@ Per group:
 - `schemastore/kestra-0.18.0.json::kestra-0.18.0 (7)` — `the value '3600' does not fit the type '1385': expected a string`
 - `schemastore/kestra-0.18.1.json::kestra-0.18.1 (7)` — `the value '3600' does not fit the type '1385': expected a string`
 - `schemastore/kestra-0.18.2.json::kestra-0.18.2 (7)` — `the value '3600' does not fit the type '1389': expected a string`
-- … and 52 more
+- … and 55 more
 
 #### 🦀 `compile_fail` (1)
 

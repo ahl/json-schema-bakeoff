@@ -6,7 +6,7 @@
   "kind": "generator",
   "generator": "json-schema-to-zod",
   "homepage": "https://www.npmjs.com/package/json-schema-to-zod",
-  "generated_at": "2026-11-30T20:38:04Z",
+  "generated_at": "2026-12-09T07:12:36Z",
   "groups": [
     {
       "id": "additionalProperties.json::additionalProperties being false does not allow other properties",
@@ -26649,8 +26649,8 @@
       "file": "schemastore/ava.json",
       "tier": "schemastore",
       "group": "AVA Config Schema",
-      "hash": "c9cfbf7272c8271025d3f51be79afaac4d93b1a3e17b89eb283181b1dc5d6e98",
-      "generated_at": "2026-11-30T20:38:04Z",
+      "hash": "a244f0cbf702b6dce82e2084b6a957241106157aa31a0a475d1b849c8b152cca",
+      "generated_at": "2026-12-09T07:12:36Z",
       "bucket": "false_accept",
       "error": "accepted `negative_test/ava/require-empty-argument-array.json` though valid: false",
       "cases": [
@@ -26661,6 +26661,11 @@
         },
         {
           "description": "test/ava/require-single-module.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/ava/schema-and-ms-timeout.json",
           "valid": true,
           "outcome": "match"
         },
@@ -26691,7 +26696,7 @@
           "description": "negative_test/ava/invalid_timeout_fails.json",
           "valid": false,
           "outcome": "match",
-          "error": "ZodError: timeout: Invalid string: must match pattern /^(\\d+)(s|m)$/"
+          "error": "ZodError: timeout: Invalid string: must match pattern /^(\\d+(?:\\.\\d+)?)(ms|s|m)?$/"
         },
         {
           "description": "negative_test/ava/non-sem-ver-experiments-not-object.json",
@@ -29693,8 +29698,8 @@
       "file": "schemastore/clang-tidy.json",
       "tier": "schemastore",
       "group": "clang-tidy",
-      "hash": "81b3eb209b173b6aa48f55baeb5f98480d46e23a557ad887ff6f0aeff762cc71",
-      "generated_at": "2026-11-30T20:38:04Z",
+      "hash": "9d3cd680ba4817f63ebf0052424d9368d7d7a462fa959dae9e64cf3ca1d708f6",
+      "generated_at": "2026-12-09T07:12:36Z",
       "bucket": "pass",
       "cases": [
         {
@@ -29704,6 +29709,11 @@
         },
         {
           "description": "test/clang-tidy/dump-clang-tidy.yaml",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/clang-tidy/removed-args-and-custom-checks.yaml",
           "valid": true,
           "outcome": "match"
         }
@@ -30916,10 +30926,15 @@
       "file": "schemastore/commitlintrc.json",
       "tier": "schemastore",
       "group": "commitlintrc",
-      "hash": "9cf2acceaf5bbe687589d5fa5dff7f961d2ff9ce38923a42e2c34a424a82e4b0",
-      "generated_at": "2026-11-30T20:38:04Z",
+      "hash": "70aa5cce42c9f7755c807a11e28de69e509be4d59d8741dce3a2657d23cced87",
+      "generated_at": "2026-12-09T07:12:36Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/commitlintrc/commitlintrc-preset-prompt.json",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/commitlintrc/commitlintrc-test.json",
           "valid": true,
@@ -33383,8 +33398,8 @@
       "file": "schemastore/docker-bake.json",
       "tier": "schemastore",
       "group": "Docker Bake JSON Schema",
-      "hash": "6bc365c7076bb57ab6a5f21f8f2c72a9921cb973970cee7169791d4fe890649f",
-      "generated_at": "2026-11-30T20:38:04Z",
+      "hash": "61a64f98aeb0a09449597867871ba921d38ac2df19c6e56bad2b9a0824d92015",
+      "generated_at": "2026-12-09T07:12:36Z",
       "bucket": "false_accept",
       "error": "accepted `negative_test/docker-bake/target-description-wrong-type.json` though valid: false",
       "cases": [
@@ -33400,6 +33415,11 @@
         },
         {
           "description": "test/docker-bake/target-attributes.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/docker-bake/variables.json",
           "valid": true,
           "outcome": "match"
         },
@@ -33864,8 +33884,8 @@
       "file": "schemastore/drupal-services.json",
       "tier": "schemastore",
       "group": "JSON schema for Drupal services file",
-      "hash": "21601a5513b55fefd309199fe2bfbce9b4bca7370bb3045c343e5ad30bd27d0f",
-      "generated_at": "2026-11-30T20:38:04Z",
+      "hash": "f2ce5a2e78cafc771b201176f36af693255e9cf61f854f9733f4ebf3a12d0947",
+      "generated_at": "2026-12-09T07:12:36Z",
       "bucket": "pass",
       "cases": [
         {
@@ -33878,6 +33898,12 @@
           "valid": false,
           "outcome": "match",
           "error": "ZodError: services.Drupal\\Example\\WithModuleHandler: Invalid input: Should pass single schema. Passed 0"
+        },
+        {
+          "description": "negative_test/drupal-services/drupal-services-arguments.yml",
+          "valid": false,
+          "outcome": "match",
+          "error": "ZodError: services.test.negative.arguments_string: Invalid input: Should pass single schema. Passed 0"
         },
         {
           "description": "negative_test/drupal-services/drupal-services-autoconfigure.yml",
@@ -36556,10 +36582,15 @@
       "file": "schemastore/github-discussion.json",
       "tier": "schemastore",
       "group": "github-discussion",
-      "hash": "6e6fafde93c960333c0e6f1b7f7f611d86d9edaa8ba6db38384a85f7921a94f0",
-      "generated_at": "2026-11-30T20:38:04Z",
+      "hash": "3d8e42b2a67de4791a660f9563ed0ceba3ec2cbd0d535c9b5b065fe548d6b7dd",
+      "generated_at": "2026-12-09T07:12:36Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/github-discussion/dropdown-multiple.yaml",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/github-discussion/test.yaml",
           "valid": true,
@@ -40037,6 +40068,23 @@
       ]
     },
     {
+      "id": "schemastore/lerna.json::A JSON schema for lerna.json files",
+      "draft": "draft7",
+      "file": "schemastore/lerna.json",
+      "tier": "schemastore",
+      "group": "A JSON schema for lerna.json files",
+      "hash": "5a6ec496809a0f57094bc5c09963d1c70ffba9ac05c14f3148f5e0be1b727921",
+      "generated_at": "2026-12-09T07:12:36Z",
+      "bucket": "pass",
+      "cases": [
+        {
+          "description": "test/lerna/lerna.json",
+          "valid": true,
+          "outcome": "match"
+        }
+      ]
+    },
+    {
       "id": "schemastore/lgtm.json::lgtm",
       "draft": "draft7",
       "file": "schemastore/lgtm.json",
@@ -40164,6 +40212,28 @@
         },
         {
           "description": "test/linkinator-config/skip-array-config.json",
+          "valid": true,
+          "outcome": "match"
+        }
+      ]
+    },
+    {
+      "id": "schemastore/lintstagedrc.schema.json::lintstagedrc.schema",
+      "draft": "draft7",
+      "file": "schemastore/lintstagedrc.schema.json",
+      "tier": "schemastore",
+      "group": "lintstagedrc.schema",
+      "hash": "78027ec084aeda8e5565648d7515a4fcac8063473a9af4d9a3f7baf9af64d422",
+      "generated_at": "2026-12-09T07:12:36Z",
+      "bucket": "pass",
+      "cases": [
+        {
+          "description": "test/lintstagedrc.schema/advanced.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/lintstagedrc.schema/basic.json",
           "valid": true,
           "outcome": "match"
         }
@@ -41114,10 +41184,15 @@
       "file": "schemastore/markdown-link-check.json",
       "tier": "schemastore",
       "group": "markdown-link-check",
-      "hash": "89dd496b28999d474c2323a1ce33f57f28a4037a5d3ad9c73e3c68b7da3d8938",
-      "generated_at": "2026-11-30T20:38:04Z",
+      "hash": "409c5240e342a237be1d29679a8d74c017a81f496af2d985d4a3190acceeae35",
+      "generated_at": "2026-12-09T07:12:36Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/markdown-link-check/global-and-options.json",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/markdown-link-check/markdown-link-check.json",
           "valid": true,
@@ -41921,8 +41996,8 @@
       "file": "schemastore/mocharc.json",
       "tier": "schemastore",
       "group": "Mocha JS Configuration File Schema",
-      "hash": "3c39641e8c4812b0aa24271fff6a1d7d1706f146e7befc3c02e4d9dd37123056",
-      "generated_at": "2026-11-30T20:38:04Z",
+      "hash": "cbb0065d51203347769b40fb4dff56af77b949ffd047be1d3d7d85ee7289ae69",
+      "generated_at": "2026-12-09T07:12:36Z",
       "bucket": "false_accept",
       "error": "accepted `negative_test/mocharc/mocha-12-options.json` though valid: false",
       "cases": [
@@ -41933,6 +42008,11 @@
         },
         {
           "description": "test/mocharc/mocha-timeout-disabled.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/mocharc/mocharc-aliases.json",
           "valid": true,
           "outcome": "match"
         },
@@ -42577,15 +42657,21 @@
       "file": "schemastore/nodemon.json",
       "tier": "schemastore",
       "group": "JSON Schema for Nodemon Config",
-      "hash": "fc9cfdb1dcb495dbcc4c8ab10fda9d1f6bb315beb3f39c8eb404b6224d3eade3",
-      "generated_at": "2026-11-30T20:38:04Z",
+      "hash": "c604461679cb408b7c292dbecc77e33fb150cb4d930905a5bf7a095ea271a41c",
+      "generated_at": "2026-12-09T07:12:36Z",
       "bucket": "false_reject",
-      "error": "test/nodemon/nodemon.json: ZodError: ignore: Invalid input: Should pass single schema. Passed 2; watch: Invalid input: Should pass single schema. Passed 2",
+      "error": "test/nodemon/nodemon-env-events.json: ZodError: watch: Invalid input: Should pass single schema. Passed 2",
       "cases": [
         {
           "description": "test/nodemon/nodemon-alt-types.json",
           "valid": true,
           "outcome": "match"
+        },
+        {
+          "description": "test/nodemon/nodemon-env-events.json",
+          "valid": true,
+          "outcome": "false_reject",
+          "error": "ZodError: watch: Invalid input: Should pass single schema. Passed 2"
         },
         {
           "description": "test/nodemon/nodemon.json",
@@ -42688,12 +42774,17 @@
       "file": "schemastore/nycrc.json",
       "tier": "schemastore",
       "group": "nycrc",
-      "hash": "d1089c13ee7f6c93a0621ecdaad68733c5bd0f463786e7876c761eed4d0bd657",
-      "generated_at": "2026-11-30T20:38:04Z",
+      "hash": "1cb12f05daa39142d487697543f107a3791cd4486ae087616d559e27b1970428",
+      "generated_at": "2026-12-09T07:12:36Z",
       "bucket": "pass",
       "cases": [
         {
           "description": "test/nycrc/nycrc.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/nycrc/thresholds.json",
           "valid": true,
           "outcome": "match"
         }
@@ -43141,8 +43232,8 @@
       "file": "schemastore/package.json",
       "tier": "schemastore",
       "group": "JSON schema for NPM package.json files",
-      "hash": "dfb06d375570252d61cd6b4b8ec25df44e1ef4c3720a18841b3d1a1d72531364",
-      "generated_at": "2026-11-30T20:38:04Z",
+      "hash": "bf819e7cf96d8bdc924f62a27624e6dd5950f0052e56ee2c0358725c50a3edbd",
+      "generated_at": "2026-12-09T07:12:36Z",
       "bucket": "mixed",
       "error": "test/package/custom-condition-names.json: ZodError: exports: Invalid input: Should pass single schema. Passed 3",
       "cases": [
@@ -44089,8 +44180,8 @@
       "file": "schemastore/pnpm-workspace.json",
       "tier": "schemastore",
       "group": "pnpm Workspace Specification",
-      "hash": "dbe6f231466fe9e4b125e9e1bcf4b4d2958c1d0b93eae58a5bf4f6bcfebc809b",
-      "generated_at": "2026-11-30T20:38:04Z",
+      "hash": "d47855fbd3fee340ae868699942040ee2877483e4296d30a141f99e31b2f1e9d",
+      "generated_at": "2026-12-09T07:12:36Z",
       "bucket": "mixed",
       "error": "test/pnpm-workspace/pnpm-workspace.yaml: ZodError: include.../pnpm-settings.yml: Invalid input: Key matching regex /../pnpm-settings.yml/ must match schema; include../pnpm-policy.yaml: Invalid input: Key matching regex /./pnpm-policy.yaml/ must match schema; virtualStoreType: Invalid input: Should pass single schema. Passed 2",
       "cases": [
@@ -44463,8 +44554,8 @@
       "file": "schemastore/postcssrc.json",
       "tier": "schemastore",
       "group": "postcssrc",
-      "hash": "b0b19ae4087379b68681e34ee06c764d9088e634d45752bbe93b96b03ed30c7c",
-      "generated_at": "2026-11-30T20:38:04Z",
+      "hash": "c6be213d5f516000a76b61966cbb3c2b5c683eb2b5a4690b2ce0b6540045e85d",
+      "generated_at": "2026-12-09T07:12:36Z",
       "bucket": "pass",
       "cases": [
         {
@@ -44484,6 +44575,11 @@
         },
         {
           "description": "test/postcssrc/plugins.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/postcssrc/sourcemap-object.json",
           "valid": true,
           "outcome": "match"
         },
@@ -44642,11 +44738,16 @@
       "file": "schemastore/pre-commit-config.json",
       "tier": "schemastore",
       "group": "JSON schema for .pre-commit-config.yaml",
-      "hash": "9d5793969c146e927a4466b0c14aa8fe0dd7a59c7aaa798fb79f0258dc4e4564",
-      "generated_at": "2026-11-30T20:38:04Z",
+      "hash": "9e94fd0d3bd24e5844c223ce19f8f94bc13a376bae7d47b4a99a3b01e8eec992",
+      "generated_at": "2026-12-09T07:12:36Z",
       "bucket": "false_accept",
       "error": "accepted `negative_test/pre-commit-config/invalid-meta-id.json` though valid: false",
       "cases": [
+        {
+          "description": "test/pre-commit-config/hook-serial-and-fail-fast.yaml",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/pre-commit-config/pre-commit-config-test.json",
           "valid": true,
@@ -47493,11 +47594,17 @@
       "file": "schemastore/semantic-release.json",
       "tier": "schemastore",
       "group": "semantic-release Schema",
-      "hash": "62b2dfabeb37d9f397699743051ca22940a30fd4a71e7d84291be4875da37d4b",
-      "generated_at": "2026-11-30T20:38:04Z",
+      "hash": "68031e95c4eb12c60adbe9d77eb697b0a796e4c2534e36dc58453421fd045773",
+      "generated_at": "2026-12-09T07:12:36Z",
       "bucket": "false_reject",
-      "error": "test/semantic-release/example1.json: ZodError: branches: Invalid input: Should pass single schema. Passed 2",
+      "error": "test/semantic-release/channel-false-and-preset.json: ZodError: branches: Invalid input: Should pass single schema. Passed 2",
       "cases": [
+        {
+          "description": "test/semantic-release/channel-false-and-preset.json",
+          "valid": true,
+          "outcome": "false_reject",
+          "error": "ZodError: branches: Invalid input: Should pass single schema. Passed 2"
+        },
         {
           "description": "test/semantic-release/example1.json",
           "valid": true,

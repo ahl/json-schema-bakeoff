@@ -6,7 +6,7 @@
   "kind": "validator",
   "generator": "ajv",
   "homepage": "https://ajv.js.org",
-  "generated_at": "2026-11-30T20:22:39Z",
+  "generated_at": "2026-12-09T07:12:12Z",
   "groups": [
     {
       "id": "additionalProperties.json::additionalProperties being false does not allow other properties",
@@ -26773,8 +26773,8 @@
       "file": "schemastore/ava.json",
       "tier": "schemastore",
       "group": "AVA Config Schema",
-      "hash": "c27a32c2264c0b36814d09d34bc4e0ab08c95e5fb101fb703fa452595d6bdb95",
-      "generated_at": "2026-11-30T19:41:12Z",
+      "hash": "fa3c4ee8f2adb0976ee224771a7f11805cac2deab37e14cde0ae2443fac0aa21",
+      "generated_at": "2026-12-09T07:12:12Z",
       "bucket": "pass",
       "cases": [
         {
@@ -26784,6 +26784,11 @@
         },
         {
           "description": "test/ava/require-single-module.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/ava/schema-and-ms-timeout.json",
           "valid": true,
           "outcome": "match"
         },
@@ -26814,7 +26819,7 @@
           "description": "negative_test/ava/invalid_timeout_fails.json",
           "valid": false,
           "outcome": "match",
-          "error": "data/timeout must be number, data/timeout must match pattern \"^(\\d+)(s|m)$\", data/timeout must match a schema in anyOf"
+          "error": "data/timeout must be number, data/timeout must match pattern \"^(\\d+(?:\\.\\d+)?)(ms|s|m)?$\", data/timeout must match a schema in anyOf"
         },
         {
           "description": "negative_test/ava/non-sem-ver-experiments-not-object.json",
@@ -29869,8 +29874,8 @@
       "file": "schemastore/clang-tidy.json",
       "tier": "schemastore",
       "group": "clang-tidy",
-      "hash": "7d1feff8ea5485ea8fe3e2a3f28148b83f66645e297327cbf436df0bbf70d998",
-      "generated_at": "2026-11-30T19:41:12Z",
+      "hash": "4d0e39a8af0f13eb35e05a774158ce6b14f3bdca905d2a84dded0ef4645b85f9",
+      "generated_at": "2026-12-09T07:12:12Z",
       "bucket": "pass",
       "cases": [
         {
@@ -29880,6 +29885,11 @@
         },
         {
           "description": "test/clang-tidy/dump-clang-tidy.yaml",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/clang-tidy/removed-args-and-custom-checks.yaml",
           "valid": true,
           "outcome": "match"
         }
@@ -31111,10 +31121,15 @@
       "file": "schemastore/commitlintrc.json",
       "tier": "schemastore",
       "group": "commitlintrc",
-      "hash": "e7db023427c3f5842e1e434ed32da7118d8da1050e1f97413ce1098f1480591a",
-      "generated_at": "2026-11-30T19:41:12Z",
+      "hash": "289da91d91b35225d7a72aa9b3e74f5b195a01d9e5160ae8c6bac3749f469169",
+      "generated_at": "2026-12-09T07:12:12Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/commitlintrc/commitlintrc-preset-prompt.json",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/commitlintrc/commitlintrc-test.json",
           "valid": true,
@@ -33794,8 +33809,8 @@
       "file": "schemastore/docker-bake.json",
       "tier": "schemastore",
       "group": "Docker Bake JSON Schema",
-      "hash": "5896c46afcff5dfb2889788ab51c7746431bee5e6fdb653b7d16b8609f4bc51a",
-      "generated_at": "2026-11-30T19:41:12Z",
+      "hash": "5d08ffa950670423480390722a6003dd7e8e7b3d4234e92f35b8b486164487bc",
+      "generated_at": "2026-12-09T07:12:12Z",
       "bucket": "pass",
       "cases": [
         {
@@ -33810,6 +33825,11 @@
         },
         {
           "description": "test/docker-bake/target-attributes.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/docker-bake/variables.json",
           "valid": true,
           "outcome": "match"
         },
@@ -34268,8 +34288,8 @@
       "file": "schemastore/drupal-services.json",
       "tier": "schemastore",
       "group": "JSON schema for Drupal services file",
-      "hash": "13b8aa2e110bb5ac69fe0214e1c8ce1e6fbb781bb8d1bb34b7d46b0c6f0aa691",
-      "generated_at": "2026-11-30T19:41:12Z",
+      "hash": "125c849825e42d027fc43d8bcfba18dbfab7427546d3e55f95a47a02eaf53b4a",
+      "generated_at": "2026-12-09T07:12:12Z",
       "bucket": "pass",
       "cases": [
         {
@@ -34281,25 +34301,31 @@
           "description": "negative_test/drupal-services/drupal-services-alias.yml",
           "valid": false,
           "outcome": "match",
-          "error": "data/services/Drupal\\Example\\WithModuleHandler must match pattern \"^@\", data/services/Drupal\\Example\\WithModuleHandler must be object, data/services/Drupal\\Example\\WithModuleHandler must match exactly one schema in oneOf"
+          "error": "data/services/Drupal\\Example\\WithModuleHandler must match pattern \"^@\", data/services/Drupal\\Example\\WithModuleHandler must be null, data/services/Drupal\\Example\\WithModuleHandler must be object, data/services/Drupal\\Example\\WithModuleHandler must match exactly one schema in oneOf"
+        },
+        {
+          "description": "negative_test/drupal-services/drupal-services-arguments.yml",
+          "valid": false,
+          "outcome": "match",
+          "error": "data/services/test.negative.arguments_string must be string, data/services/test.negative.arguments_string must be null, data/services/test.negative.arguments_string/arguments must be array, data/services/test.negative.arguments_string/arguments must be object, data/services/test.negative.arguments_string/arguments must match exactly one schema in oneOf, data/services/test.negative.arguments_string must match exactly one schema in oneOf"
         },
         {
           "description": "negative_test/drupal-services/drupal-services-autoconfigure.yml",
           "valid": false,
           "outcome": "match",
-          "error": "data/services/Drupal\\Test\\Negative\\WithAutoconfigure\\Integer must be string, data/services/Drupal\\Test\\Negative\\WithAutoconfigure\\Integer/autoconfigure must be boolean, data/services/Drupal\\Test\\Negative\\WithAutoconfigure\\Integer must match exactly one schema in oneOf"
+          "error": "data/services/Drupal\\Test\\Negative\\WithAutoconfigure\\Integer must be string, data/services/Drupal\\Test\\Negative\\WithAutoconfigure\\Integer must be null, data/services/Drupal\\Test\\Negative\\WithAutoconfigure\\Integer/autoconfigure must be boolean, data/services/Drupal\\Test\\Negative\\WithAutoconfigure\\Integer must match exactly one schema in oneOf"
         },
         {
           "description": "negative_test/drupal-services/drupal-services-autowire.yml",
           "valid": false,
           "outcome": "match",
-          "error": "data/services/test.negative.with.autowiring.integer must be string, data/services/test.negative.with.autowiring.integer/autowire must be boolean, data/services/test.negative.with.autowiring.integer must match exactly one schema in oneOf"
+          "error": "data/services/test.negative.with.autowiring.integer must be string, data/services/test.negative.with.autowiring.integer must be null, data/services/test.negative.with.autowiring.integer/autowire must be boolean, data/services/test.negative.with.autowiring.integer must match exactly one schema in oneOf"
         },
         {
           "description": "negative_test/drupal-services/drupal-services-decoration.yml",
           "valid": false,
           "outcome": "match",
-          "error": "data/services/test.negative.decoration_inner_name_wrong_type must be string, data/services/test.negative.decoration_inner_name_wrong_type/decoration_inner_name must be string, data/services/test.negative.decoration_inner_name_wrong_type must match exactly one schema in oneOf"
+          "error": "data/services/test.negative.decoration_inner_name_wrong_type must be string, data/services/test.negative.decoration_inner_name_wrong_type must be null, data/services/test.negative.decoration_inner_name_wrong_type/decoration_inner_name must be string, data/services/test.negative.decoration_inner_name_wrong_type must match exactly one schema in oneOf"
         }
       ]
     },
@@ -36954,10 +36980,15 @@
       "file": "schemastore/github-discussion.json",
       "tier": "schemastore",
       "group": "github-discussion",
-      "hash": "541124ed68136265c5e145e57ea683091c79d377467eaf7efaf35eac463cf672",
-      "generated_at": "2026-11-30T19:41:12Z",
+      "hash": "433d59e6b68a41614107f48648906870f591804459d66056e374e64d32e06dc3",
+      "generated_at": "2026-12-09T07:12:12Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/github-discussion/dropdown-multiple.yaml",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/github-discussion/test.yaml",
           "valid": true,
@@ -40425,6 +40456,23 @@
       ]
     },
     {
+      "id": "schemastore/lerna.json::A JSON schema for lerna.json files",
+      "draft": "draft7",
+      "file": "schemastore/lerna.json",
+      "tier": "schemastore",
+      "group": "A JSON schema for lerna.json files",
+      "hash": "dae88fb61ec0f1778d1f2942123cfde4eb9db40de4ccc62fec0c99907bac1293",
+      "generated_at": "2026-12-09T07:12:12Z",
+      "bucket": "pass",
+      "cases": [
+        {
+          "description": "test/lerna/lerna.json",
+          "valid": true,
+          "outcome": "match"
+        }
+      ]
+    },
+    {
       "id": "schemastore/lgtm.json::lgtm",
       "draft": "draft7",
       "file": "schemastore/lgtm.json",
@@ -40552,6 +40600,28 @@
         },
         {
           "description": "test/linkinator-config/skip-array-config.json",
+          "valid": true,
+          "outcome": "match"
+        }
+      ]
+    },
+    {
+      "id": "schemastore/lintstagedrc.schema.json::lintstagedrc.schema",
+      "draft": "draft7",
+      "file": "schemastore/lintstagedrc.schema.json",
+      "tier": "schemastore",
+      "group": "lintstagedrc.schema",
+      "hash": "b30b3a443c503cc90507f8ca0686b343d6cecde78704550faf865f70e1efaa76",
+      "generated_at": "2026-12-09T07:12:12Z",
+      "bucket": "pass",
+      "cases": [
+        {
+          "description": "test/lintstagedrc.schema/advanced.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/lintstagedrc.schema/basic.json",
           "valid": true,
           "outcome": "match"
         }
@@ -41504,10 +41574,15 @@
       "file": "schemastore/markdown-link-check.json",
       "tier": "schemastore",
       "group": "markdown-link-check",
-      "hash": "4dc4e40f223fa297c0a706f845750865c92e360d865b26ca5ac6b92f64d6486d",
-      "generated_at": "2026-11-30T19:41:12Z",
+      "hash": "4f92493174db8629b21d33b801aa99e8a84efafdde50aebf9d39b2ebd8bc37e3",
+      "generated_at": "2026-12-09T07:12:12Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/markdown-link-check/global-and-options.json",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/markdown-link-check/markdown-link-check.json",
           "valid": true,
@@ -42319,8 +42394,8 @@
       "file": "schemastore/mocharc.json",
       "tier": "schemastore",
       "group": "Mocha JS Configuration File Schema",
-      "hash": "f288236b50f915b3a741d95a28d5596c7374007e81e3cd457cf3ce26d3a1b3ac",
-      "generated_at": "2026-11-30T19:41:12Z",
+      "hash": "73f02ef5fed584f9afe6cac1642a889fc194c4350839602a34864062608a246d",
+      "generated_at": "2026-12-09T07:12:12Z",
       "bucket": "pass",
       "cases": [
         {
@@ -42330,6 +42405,11 @@
         },
         {
           "description": "test/mocharc/mocha-timeout-disabled.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/mocharc/mocharc-aliases.json",
           "valid": true,
           "outcome": "match"
         },
@@ -42979,12 +43059,17 @@
       "file": "schemastore/nodemon.json",
       "tier": "schemastore",
       "group": "JSON Schema for Nodemon Config",
-      "hash": "584db2a6f07c8d159feac1a518299b91568b53cf40688f0d3ae8c68effcf6032",
-      "generated_at": "2026-11-30T19:41:12Z",
+      "hash": "5f8033e348b79cead225fa6f1e9872adc6e73a89f1574ee971a4946cbd72b4e0",
+      "generated_at": "2026-12-09T07:12:12Z",
       "bucket": "pass",
       "cases": [
         {
           "description": "test/nodemon/nodemon-alt-types.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/nodemon/nodemon-env-events.json",
           "valid": true,
           "outcome": "match"
         },
@@ -43086,12 +43171,17 @@
       "file": "schemastore/nycrc.json",
       "tier": "schemastore",
       "group": "nycrc",
-      "hash": "9e13cd04d5de1ec8bc1fa22446b6fc3fc2a9b7593ffc9337e271a6d367a1c396",
-      "generated_at": "2026-11-30T19:41:12Z",
+      "hash": "4f97470e82ff87de4eac9e06c3bf041844593cccf876415d9ce6c3b3e3b3eb4a",
+      "generated_at": "2026-12-09T07:12:12Z",
       "bucket": "pass",
       "cases": [
         {
           "description": "test/nycrc/nycrc.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/nycrc/thresholds.json",
           "valid": true,
           "outcome": "match"
         }
@@ -43532,8 +43622,8 @@
       "file": "schemastore/package.json",
       "tier": "schemastore",
       "group": "JSON schema for NPM package.json files",
-      "hash": "0760254c244cebc735dd4c5ab3c14580be9bbcfcf8a5cfe0f0533c80c1b29ab4",
-      "generated_at": "2026-11-30T19:41:12Z",
+      "hash": "62039bf01118a2407fde7f7f920e708113cade71ccf5672484d77ccbc8015e51",
+      "generated_at": "2026-12-09T07:12:12Z",
       "bucket": "pass",
       "cases": [
         {
@@ -44470,8 +44560,8 @@
       "file": "schemastore/pnpm-workspace.json",
       "tier": "schemastore",
       "group": "pnpm Workspace Specification",
-      "hash": "a22e5ee84cc7cf47de10efa83da3425083875886e85225cd64c4782b50cc1ad9",
-      "generated_at": "2026-11-30T19:41:12Z",
+      "hash": "b3908636237844f3639faf13b690c6e6657ceb452792908d89d876729e07037a",
+      "generated_at": "2026-12-09T07:12:12Z",
       "bucket": "pass",
       "cases": [
         {
@@ -44856,8 +44946,8 @@
       "file": "schemastore/postcssrc.json",
       "tier": "schemastore",
       "group": "postcssrc",
-      "hash": "c0d3c5650bf86958da22a5751f6c300671040c3bfa65bb7981311b281ee4e311",
-      "generated_at": "2026-11-30T19:41:12Z",
+      "hash": "d5be4b3ea7e0b5fe469417b2b132cda951194d9377721c35053529961e6bd280",
+      "generated_at": "2026-12-09T07:12:12Z",
       "bucket": "pass",
       "cases": [
         {
@@ -44877,6 +44967,11 @@
         },
         {
           "description": "test/postcssrc/plugins.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/postcssrc/sourcemap-object.json",
           "valid": true,
           "outcome": "match"
         },
@@ -45042,10 +45137,15 @@
       "file": "schemastore/pre-commit-config.json",
       "tier": "schemastore",
       "group": "JSON schema for .pre-commit-config.yaml",
-      "hash": "da28f3d9cd211a05372de929f8aabe1fe93950db36b5c392d19d06c62a2dd90a",
-      "generated_at": "2026-11-30T19:41:12Z",
+      "hash": "fa9ec6ef7826fc01e8e20f3b55dc0e322bd710a3a13feae0c22c9ff2cb8076bf",
+      "generated_at": "2026-12-09T07:12:12Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/pre-commit-config/hook-serial-and-fail-fast.yaml",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/pre-commit-config/pre-commit-config-test.json",
           "valid": true,
@@ -47894,10 +47994,15 @@
       "file": "schemastore/semantic-release.json",
       "tier": "schemastore",
       "group": "semantic-release Schema",
-      "hash": "0c90a2ae6f76524d1545a84fba7f0a2af9680058a24a541dbedd7224a3cf872c",
-      "generated_at": "2026-11-30T19:41:12Z",
+      "hash": "9c87ae9018b90c6a2e9cb79a35c39afc235ded3d86e30edf0693d45cb540d1de",
+      "generated_at": "2026-12-09T07:12:12Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/semantic-release/channel-false-and-preset.json",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/semantic-release/example1.json",
           "valid": true,

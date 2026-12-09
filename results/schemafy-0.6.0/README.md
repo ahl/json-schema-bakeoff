@@ -7,7 +7,7 @@ get out of the way. It models structure only, so validation keywords vanish
 and anything that isn't a plain object graph panics. The last release
 (0.6.0) is from October 2021.
 
-_generated 2026-12-01T04:53:56Z_
+_generated 2026-12-09T07:12:58Z_
 
 **126 of 540 standard groups pass (23.3%)**
 
@@ -763,13 +763,13 @@ Per group:
 
 | ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Pass rate |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 348 | 107 | 11 | 3 | 0 | 151 | 81 | 68 | 769 | 45.3% |
+| 348 | 107 | 10 | 3 | 0 | 152 | 81 | 70 | 771 | 45.1% |
 
 ### Per-case match rate
 
 | Matched | Reached run | Rate (reached) | Total cases | Rate (all) |
 |---:|---:|---:|---:|---:|
-| 1415 | 1858 | 76.2% | 3954 | 35.8% |
+| 1418 | 1864 | 76.1% | 3970 | 35.7% |
 
 ### Chart
 
@@ -786,8 +786,8 @@ Per group:
 | schemastore/i* | 2 | 1 | 0 | 0 | 0 | 2 | 0 | 0 | 5 | ✅🦀✅🙈🦀 |
 | schemastore/j* | 11 | 1 | 0 | 0 | 0 | 3 | 2 | 3 | 20 | ✅✅🤯🦀❌✅✅✅✅✅🤯❌✅✅✅✅🦀🤯🙈🦀 |
 | schemastore/k* | 2 | 2 | 0 | 0 | 0 | 4 | 5 | 0 | 13 | 🦀🦀🦀❌❌❌❌❌🙈✅✅🦀🙈 |
-| schemastore/l* | 10 | 7 | 0 | 0 | 0 | 3 | 0 | 1 | 21 | ✅✅✅✅🙈🦀✅🤯✅✅✅🙈✅🙈🙈🦀✅🙈🙈🙈🦀 |
-| schemastore/m* | 23 | 5 | 1 | 0 | 0 | 6 | 4 | 7 | 46 | 🙈🦀🦀✅✅🤯✅✅🦀✅✅✅❌✅🦀❌✅🤯✅✅🤯✅✅✅🦀✅🤯🤯✅✅🦀✅✅✅🙈🚧❌🙈✅❌🙈🙈✅🤯🤯✅ |
+| schemastore/l* | 10 | 7 | 0 | 0 | 0 | 3 | 0 | 3 | 23 | ✅✅✅✅🙈🦀🤯✅🤯✅✅🤯✅🙈✅🙈🙈🦀✅🙈🙈🙈🦀 |
+| schemastore/m* | 23 | 5 | 0 | 0 | 0 | 7 | 4 | 7 | 46 | 🙈🦀🦀✅✅🤯✅✅🦀✅✅✅❌✅🦀❌✅🤯✅✅🤯✅✅✅🦀✅🤯🤯✅✅🦀✅✅✅🙈🦀❌🙈✅❌🙈🙈✅🤯🤯✅ |
 | schemastore/n* | 13 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 15 | ✅🦀✅✅✅✅✅🙈✅✅✅✅✅✅✅ |
 | schemastore/o* | 10 | 4 | 0 | 0 | 0 | 1 | 0 | 0 | 15 | ✅✅✅✅🙈🙈🦀✅✅🙈🙈✅✅✅✅ |
 | schemastore/p* | 20 | 9 | 0 | 0 | 0 | 11 | 4 | 5 | 49 | 🦀❌✅🙈🦀🙈✅✅🤯✅🤯✅🙈🦀✅🦀✅✅✅🦀🤯🦀🙈✅✅✅🙈🦀✅❌✅🦀✅🤯🙈🤯✅✅✅✅✅🦀🙈🦀🙈🙈🦀❌❌ |
@@ -801,17 +801,17 @@ Per group:
 | schemastore/x* | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 🤯 |
 | schemastore/y* | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 2 | 4 | 🦀🤯✅🤯 |
 | schemastore/z* | 1 | 2 | 0 | 0 | 0 | 2 | 0 | 1 | 6 | ✅🦀🙈🤯🦀🙈 |
-| **Total** | **348** | **107** | **11** | **3** | **0** | **151** | **81** | **68** | **769** |  |
+| **Total** | **348** | **107** | **10** | **3** | **0** | **152** | **81** | **70** | **771** |  |
 
 ### Failures
 
-#### 🤯 `generation_panic` (68)
+#### 🤯 `generation_panic` (70)
 
 29 distinct first-line errors; most common:
 
 - **17×** `generation did not finish within 60s`
+- **11×** `index out of bounds: the len is 0 but the index is 0 at <registry>/schemafy_lib-0.6.0/src/lib.rs:440`
 - **11×** `stack overflow: schemafy overflowed its 256 MiB stack (exit status: 134)`
-- **9×** `index out of bounds: the len is 0 but the index is 0 at <registry>/schemafy_lib-0.6.0/src/lib.rs:440`
 - **3×** `Expected definition: 'schema-org-thing.json' schema-org-thing.json at <registry>/schemafy_lib-0.6.0/src/lib.rs:410`
 - **2×** `Expected string for enum got '0' at <registry>/schemafy_lib-0.6.0/src/lib.rs:696`
 
@@ -852,7 +852,9 @@ Per group:
 - `schemastore/jekyll.json::jekyll config schema (7)` — `index out of bounds: the len is 0 but the index is 0 at <registry>/schemafy_lib-0.6.0/src/lib.rs:440`
 - `schemastore/jsconfig.json::JSON schema for a JavaScript project using TypeScript tooling (7)` — `Ident is not allowed to be empty; use Option<Ident> at <registry>/schemafy_lib-0.6.0/src/lib.rs:595`
 - `schemastore/jsonld.json::Schema for JSON-LD (7)` — `index out of bounds: the len is 0 but the index is 0 at <registry>/schemafy_lib-0.6.0/src/lib.rs:440`
+- `schemastore/lerna.json::A JSON schema for lerna.json files (7)` — `index out of bounds: the len is 0 but the index is 0 at <registry>/schemafy_lib-0.6.0/src/lib.rs:440`
 - `schemastore/libman.json::JSON schema for client-side library config files (7)` — `generation did not finish within 60s`
+- `schemastore/lintstagedrc.schema.json::lintstagedrc.schema (7)` — `index out of bounds: the len is 0 but the index is 0 at <registry>/schemafy_lib-0.6.0/src/lib.rs:440`
 - `schemastore/maru-tasks.json::maru-tasks (2020-12)` — `Expected definition: '#/$defs/TasksFile' $defs at <registry>/schemafy_lib-0.6.0/src/lib.rs:410`
 - `schemastore/minecraft-custom-main-menu-mod.json::Minecraft Custom Main Menu Mod Schema (7)` — `generation did not finish within 60s`
 - `schemastore/minecraft-dimension.json::Minecraft Data Pack Dimension (7)` — `generation did not finish within 60s`
@@ -865,9 +867,7 @@ Per group:
 - `schemastore/pnpm-workspace.json::pnpm Workspace Specification (7)` — `Expected string for enum got 'false' at <registry>/schemafy_lib-0.6.0/src/lib.rs:696`
 - `schemastore/project.json::JSON schema for .NET Core project.json files (7)` — `Expected definition: '#/definitions/buildOptions/properties/compile' properties at <registry>/schemafy_lib-0.6.0/src/lib.rs:410`
 - `schemastore/prometheus.json::Prometheus (7)` — `generation did not finish within 60s`
-- `schemastore/scarb.json::TomlManifest (2020-12)` — `Expected definition: '#/$defs/TomlCairo' $defs at <registry>/schemafy_lib-0.6.0/src/lib.rs:410`
-- `schemastore/schema-org-action.json::JSON schema for schema.org / Action (7)` — `Expected definition: 'schema-org-thing.json' schema-org-thing.json at <registry>/schemafy_lib-0.6.0/src/lib.rs:410`
-- … and 18 more
+- … and 20 more
 
 #### ❌ `generation_error` (81)
 
@@ -933,9 +933,9 @@ Per group:
 - `schemastore/jfrog-pipelines.json::jfrog-pipelines (7)` — `schema did not parse as schemafy_lib::Schema: invalid type: boolean 'true', expected struct Schema`
 - … and 31 more
 
-#### 🦀 `compile_fail` (151)
+#### 🦀 `compile_fail` (152)
 
-73 distinct first-line errors; most common:
+74 distinct first-line errors; most common:
 
 - **45×** `error[E0425]: cannot find type 'GenericValueDef' in this scope`
 - **9×** `error[E0428]: the name 'Root' is defined multiple times`
@@ -995,7 +995,7 @@ Per group:
 - `schemastore/enonic-xp-cms-8.0.0-B4.json::enonic-xp-cms-8.0.0-B4 (2020-12)` — `error[E0425]: cannot find type 'GenericValueDef' in this scope`
 - `schemastore/enonic-xp-cms-8.0.0-B5.json::enonic-xp-cms-8.0.0-B5 (2020-12)` — `error[E0425]: cannot find type 'GenericValueDef' in this scope`
 - `schemastore/enonic-xp-cms-8.0.0.json::enonic-xp-cms-8.0.0 (2020-12)` — `error[E0425]: cannot find type 'GenericValueDef' in this scope`
-- … and 101 more
+- … and 102 more
 
 #### 🤪 `mixed` (3)
 
@@ -1006,9 +1006,9 @@ Per group:
 - `schemastore/typo3-set-settings-definitions.json::TYPO3 site set settings definitions (7)` — `test/typo3-set-settings-definitions/settings.definitions.yaml: invalid type: null, expected struct Category`
   - cases: test/typo3-set-settings-definitions/settings.definitions.yaml (rejected), negative_test/typo3-set-settings-definitions/setting-missing-default.yaml (accepted)
 
-#### 🚧 `false_reject` (11)
+#### 🚧 `false_reject` (10)
 
-11 distinct first-line errors; most common:
+10 distinct first-line errors; most common:
 
 - **1×** `test/babelrc/babel-7-13-options.json: invalid type: map, expected a string`
 - **1×** `test/docfx/aspnetcore.json: invalid type: map, expected a string`
@@ -1034,8 +1034,6 @@ Per group:
   - cases: test/expo-56.0.0/app.json (rejected)
 - `schemastore/expo-57.0.0.json::JSON schema for Expo SDK 57 app manifest (7)` — `test/expo-57.0.0/app.json: invalid type: string "expo-router", expected a sequence`
   - cases: test/expo-57.0.0/app.json (rejected)
-- `schemastore/mocharc.json::Mocha JS Configuration File Schema (7)` — `test/mocharc/mocharc.test.json: invalid type: string "test/**/*.spec.js", expected a sequence`
-  - cases: test/mocharc/mocharc.test.json (rejected)
 - `schemastore/thunderbird-extension.json::Thunderbird MailExtension manifest (7)` — `test/thunderbird-extension/sample-mv2.json: invalid type: string "compose.png", expected struct Icon`
   - cases: test/thunderbird-extension/sample-mv2.json (rejected)
 - `schemastore/webextension.json::JSON schema for WebExtensions manifest files (7)` — `test/webextension/mdn-example-annotate-page.json: invalid type: string "icons/star.png", expected struct Icon`
@@ -1122,7 +1120,7 @@ Per group:
 - `schemastore/docker-bake.json::Docker Bake JSON Schema (7)` — `accepted 'negative_test/docker-bake/target-network-unknown-mode.json' though valid: false`
   - cases: negative_test/docker-bake/target-network-unknown-mode.json (accepted), negative_test/docker-bake/target-resources-unknown-key.json (accepted)
 - `schemastore/drupal-services.json::JSON schema for Drupal services file (7)` — `accepted 'negative_test/drupal-services/drupal-services-alias.yml' though valid: false`
-  - cases: negative_test/drupal-services/drupal-services-alias.yml (accepted)
+  - cases: negative_test/drupal-services/drupal-services-alias.yml (accepted), negative_test/drupal-services/drupal-services-arguments.yml (accepted), negative_test/drupal-services/drupal-services-autoconfigure.yml (accepted), negative_test/drupal-services/drupal-services-autowire.yml (accepted), negative_test/drupal-services/drupal-services-decoration.yml (accepted)
 - `schemastore/dust.json::Dust configuration (7)` — `accepted 'negative_test/dust/negative-integer.toml' though valid: false`
   - cases: negative_test/dust/negative-integer.toml (accepted)
 - `schemastore/enonic-xp-style-8.0.0-B4.json::enonic-xp-style-8.0.0-B4 (2020-12)` — `accepted 'negative_test/enonic-xp-style-8.0.0-B4/invalid-style-descriptor.yaml' though valid: false`

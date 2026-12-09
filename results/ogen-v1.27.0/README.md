@@ -7,7 +7,7 @@ with the schema as a component (3.1 schema objects are JSON Schema 2020-12,
 so nothing is translated), and the check calls both `Decode` and
 `Validate`.
 
-_generated 2026-12-05T16:43:44Z_
+_generated 2026-12-09T07:12:42Z_
 
 **119 of 540 standard groups pass (22.0%)**
 
@@ -657,13 +657,13 @@ Per group:
 
 | ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Pass rate |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 279 | 18 | 2 | 0 | 0 | 26 | 444 | 0 | 769 | 36.3% |
+| 278 | 18 | 2 | 0 | 0 | 26 | 447 | 0 | 771 | 36.1% |
 
 ### Per-case match rate
 
 | Matched | Reached run | Rate (reached) | Total cases | Rate (all) |
 |---:|---:|---:|---:|---:|
-| 833 | 926 | 90.0% | 3954 | 21.1% |
+| 839 | 932 | 90.0% | 3970 | 21.1% |
 
 ### Chart
 
@@ -680,9 +680,9 @@ Per group:
 | schemastore/i* | 3 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 5 | ✅✅❌✅❌ |
 | schemastore/j* | 3 | 0 | 0 | 0 | 0 | 0 | 17 | 0 | 20 | ❌❌❌❌❌✅❌❌❌❌❌❌❌❌✅❌❌❌✅❌ |
 | schemastore/k* | 1 | 1 | 0 | 0 | 0 | 0 | 11 | 0 | 13 | ❌❌❌❌❌❌❌❌🙈✅❌❌❌ |
-| schemastore/l* | 9 | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 21 | ✅❌❌❌❌✅❌❌❌❌✅✅❌❌✅✅✅✅❌✅❌ |
+| schemastore/l* | 9 | 0 | 0 | 0 | 0 | 0 | 14 | 0 | 23 | ✅❌❌❌❌✅❌❌❌❌❌❌✅✅❌❌✅✅✅✅❌✅❌ |
 | schemastore/m* | 22 | 0 | 0 | 0 | 0 | 3 | 21 | 0 | 46 | ❌✅✅❌✅🦀🦀🦀❌❌❌✅❌✅❌✅✅❌✅✅✅✅✅✅❌✅✅✅❌✅❌✅✅❌❌✅❌✅✅❌❌❌❌❌❌❌ |
-| schemastore/n* | 5 | 0 | 0 | 0 | 0 | 0 | 10 | 0 | 15 | ❌❌❌❌❌❌❌❌❌❌✅✅✅✅✅ |
+| schemastore/n* | 4 | 0 | 0 | 0 | 0 | 0 | 11 | 0 | 15 | ❌❌❌❌❌❌❌❌❌❌✅✅✅✅❌ |
 | schemastore/o* | 9 | 2 | 0 | 0 | 0 | 1 | 3 | 0 | 15 | ✅✅❌✅🙈🙈✅✅🦀❌❌✅✅✅✅ |
 | schemastore/p* | 17 | 1 | 0 | 0 | 0 | 2 | 29 | 0 | 49 | ❌❌❌✅✅✅✅❌✅🦀❌✅❌❌🦀✅❌❌✅❌❌✅❌❌✅✅🙈❌❌❌❌❌✅❌❌❌✅✅✅❌✅❌❌✅❌❌❌❌❌ |
 | schemastore/q* | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 4 | ✅❌❌✅ |
@@ -695,13 +695,13 @@ Per group:
 | schemastore/x* | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | ❌ |
 | schemastore/y* | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 | 4 | ❌🦀✅🙈 |
 | schemastore/z* | 1 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 6 | ✅❌❌❌❌❌ |
-| **Total** | **279** | **18** | **2** | **0** | **0** | **26** | **444** | **0** | **769** |  |
+| **Total** | **278** | **18** | **2** | **0** | **0** | **26** | **447** | **0** | **771** |  |
 
 ### Failures
 
-#### ❌ `generation_error` (444)
+#### ❌ `generation_error` (447)
 
-294 distinct first-line errors; most common:
+297 distinct first-line errors; most common:
 
 - **30×** `make ir: operations: path "/": post: requestBody: contents: media: "application/json": generate schema: field form: item: FormItemsDef: oneOf: collect variants:…`
 - **15×** `make ir: operations: path "/": post: requestBody: contents: media: "application/json": generate schema: field analytics: field items: item: RootAnalyticsItemsIt…`
@@ -761,7 +761,7 @@ Per group:
 - `schemastore/aiproj-1.5.json::aiproj (7)` — `make ir: operations: path "/": post: requestBody: contents: media: "application/json": generate schema: field BlackBoxSettings: field Authentication: RootBlackB…`
 - `schemastore/aiproj-1.6.json::aiproj (7)` — `make ir: operations: path "/": post: requestBody: contents: media: "application/json": generate schema: field BlackBoxSettings: field Authentication: RootBlackB…`
 - `schemastore/aiproj-1.7.json::aiproj (7)` — `make ir: operations: path "/": post: requestBody: contents: media: "application/json": generate schema: field BlackBoxSettings: field Authentication: RootBlackB…`
-- … and 394 more
+- … and 397 more
 
 #### 🦀 `compile_fail` (26)
 

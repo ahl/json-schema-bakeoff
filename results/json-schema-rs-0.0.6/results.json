@@ -6,7 +6,7 @@
   "kind": "generator",
   "generator": "json-schema-rs-0.0",
   "homepage": "https://crates.io/crates/json-schema-rs",
-  "generated_at": "2026-12-03T18:04:22Z",
+  "generated_at": "2026-12-09T07:12:20Z",
   "groups": [
     {
       "id": "additionalProperties.json::additionalProperties being false does not allow other properties",
@@ -26510,10 +26510,10 @@
       "file": "schemastore/ava.json",
       "tier": "schemastore",
       "group": "AVA Config Schema",
-      "hash": "85e949b5defc23aab016c839f56c471f6088df58af002d9990675473c3ac8d24",
-      "generated_at": "2026-12-03T18:04:22Z",
+      "hash": "dfca47499be2d3cedf1bf10575701ee8ad028962be47adba01a54de26279b532",
+      "generated_at": "2026-12-09T07:12:20Z",
       "bucket": "compile_fail",
-      "error": "error[E0585]: found a documentation comment that doesn't document anything\n  --> src/g_0d8126e5575e3fd7.rs:31:5\n   |\n26 | pub struct Configuration {\n   |            ------------- while parsing this struct\n...\n31 |     /// AVA searches your entire project for `*.j... Paths are relative to your project directory\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^...^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = help: doc comments must come before what they document, if a comment was intended use `//`\nerror: unexpected end of input, expected identifier\n  --> src/g_0d8126e5575e3fd7.rs:32:1\n   |\n32 | }\n   | ^",
+      "error": "error[E0585]: found a documentation comment that doesn't document anything\n  --> src/g_f354a72f7e06354b.rs:31:5\n   |\n26 | pub struct Configuration {\n   |            ------------- while parsing this struct\n...\n31 |     /// AVA searches your entire project for `*.j... Paths are relative to your project directory\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^...^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = help: doc comments must come before what they document, if a comment was intended use `//`\nerror: unexpected end of input, expected identifier\n  --> src/g_f354a72f7e06354b.rs:32:1\n   |\n32 | }\n   | ^",
       "cases": [
         {
           "description": "test/ava/ava.config.json",
@@ -26522,6 +26522,11 @@
         },
         {
           "description": "test/ava/require-single-module.json",
+          "valid": true,
+          "outcome": "not_run"
+        },
+        {
+          "description": "test/ava/schema-and-ms-timeout.json",
           "valid": true,
           "outcome": "not_run"
         },
@@ -29571,10 +29576,10 @@
       "file": "schemastore/clang-tidy.json",
       "tier": "schemastore",
       "group": "clang-tidy",
-      "hash": "8c797793da735d0310c73a1242776dc7c3efbf69b093eca403b7510d6ce054f2",
-      "generated_at": "2026-12-03T18:04:22Z",
+      "hash": "75caecd83bcc05715781187db392923900d06d234e99830e006c5d41d7f0f0e0",
+      "generated_at": "2026-12-09T07:12:20Z",
       "bucket": "compile_fail",
-      "error": "error[E0425]: cannot find type `ValueAnyOf` in this scope\n  --> src/g_9c782ae8d72c940a.rs:51:23\n   |\n51 |     pub value: Option<ValueAnyOf>,\n   |                       ^^^^^^^^^^ not found in this scope",
+      "error": "error[E0425]: cannot find type `ValueAnyOf` in this scope\n  --> src/g_40d8fbcd99a9df4f.rs:64:23\n   |\n64 |     pub value: Option<ValueAnyOf>,\n   |                       ^^^^^^^^^^ not found in this scope",
       "cases": [
         {
           "description": "test/clang-tidy/clang-tidy-grpc.yaml",
@@ -29583,6 +29588,11 @@
         },
         {
           "description": "test/clang-tidy/dump-clang-tidy.yaml",
+          "valid": true,
+          "outcome": "not_run"
+        },
+        {
+          "description": "test/clang-tidy/removed-args-and-custom-checks.yaml",
           "valid": true,
           "outcome": "not_run"
         }
@@ -30794,11 +30804,16 @@
       "file": "schemastore/commitlintrc.json",
       "tier": "schemastore",
       "group": "commitlintrc",
-      "hash": "d5be66344f288dd2c940b71a09f02a6f0dd1eb1150a7500ad718c0f9dac636fc",
-      "generated_at": "2026-12-03T18:04:22Z",
+      "hash": "481ccd2b342caf57a0dfeb03aa71db974654a135c8a911a21eca1f2e94230238",
+      "generated_at": "2026-12-09T07:12:20Z",
       "bucket": "generation_error",
       "error": "invalid JSON Schema: invalid type: map, expected a string",
       "cases": [
+        {
+          "description": "test/commitlintrc/commitlintrc-preset-prompt.json",
+          "valid": true,
+          "outcome": "not_run"
+        },
         {
           "description": "test/commitlintrc/commitlintrc-test.json",
           "valid": true,
@@ -33238,10 +33253,10 @@
       "file": "schemastore/docker-bake.json",
       "tier": "schemastore",
       "group": "Docker Bake JSON Schema",
-      "hash": "2748dbd4a17dd091c2a57688745ef0fa3ac1a8804a98f403249b0d0f5b752e46",
-      "generated_at": "2026-12-03T18:04:22Z",
+      "hash": "6e0bae9f20481cad09ee75d597743d0c72782a5a86413788724e1b0208d38029",
+      "generated_at": "2026-12-09T07:12:20Z",
       "bucket": "compile_fail",
-      "error": "error[E0585]: found a documentation comment that doesn't document anything\n  --> src/g_cc437cf4cf1919ca.rs:26:5\n   |\n17 | pub struct DockerBakeJsonSchema {\n   |            -------------------- while parsing this struct\n...\n26 |     /// You can override variable defaults set in the Bake file using environment variables.\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = help: doc comments must come before what they document, if a comment was intended use `//`\nerror: unexpected end of input, expected identifier\n  --> src/g_cc437cf4cf1919ca.rs:27:1\n   |\n27 | }\n   | ^",
+      "error": "error[E0585]: found a documentation comment that doesn't document anything\n  --> src/g_2f1c4553c4a2e44a.rs:26:5\n   |\n17 | pub struct DockerBakeJsonSchema {\n   |            -------------------- while parsing this struct\n...\n26 |     /// You can override variable defaults set in the Bake file using environment variables.\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = help: doc comments must come before what they document, if a comment was intended use `//`\nerror: unexpected end of input, expected identifier\n  --> src/g_2f1c4553c4a2e44a.rs:27:1\n   |\n27 | }\n   | ^",
       "cases": [
         {
           "description": "test/docker-bake/basic.json",
@@ -33255,6 +33270,11 @@
         },
         {
           "description": "test/docker-bake/target-attributes.json",
+          "valid": true,
+          "outcome": "not_run"
+        },
+        {
+          "description": "test/docker-bake/variables.json",
           "valid": true,
           "outcome": "not_run"
         },
@@ -33728,8 +33748,8 @@
       "file": "schemastore/drupal-services.json",
       "tier": "schemastore",
       "group": "JSON schema for Drupal services file",
-      "hash": "99f8b409c327e4cb52add50f6e751bd3728dc6922785617ace9cc575e4aabcee",
-      "generated_at": "2026-12-03T18:04:22Z",
+      "hash": "c04c24d8e8f03b8e27c300646fd815a2489b38b6c48d4def1517c5361186789e",
+      "generated_at": "2026-12-09T07:12:20Z",
       "bucket": "false_reject",
       "error": "test/drupal-services/drupal-services.yml: unknown field `parameters`, there are no fields",
       "cases": [
@@ -33741,6 +33761,12 @@
         },
         {
           "description": "negative_test/drupal-services/drupal-services-alias.yml",
+          "valid": false,
+          "outcome": "match",
+          "error": "unknown field `services`, there are no fields"
+        },
+        {
+          "description": "negative_test/drupal-services/drupal-services-arguments.yml",
           "valid": false,
           "outcome": "match",
           "error": "unknown field `services`, there are no fields"
@@ -36431,11 +36457,16 @@
       "file": "schemastore/github-discussion.json",
       "tier": "schemastore",
       "group": "github-discussion",
-      "hash": "34ba9233461bf9376d281a7bf495e22412b297e8ee2e84da294340be8e179fdf",
-      "generated_at": "2026-12-03T18:04:22Z",
+      "hash": "eac333b3f181f48337b3f3a034e6e7ba125e765342f1586f80c9a8d535e4ccb2",
+      "generated_at": "2026-12-09T07:12:20Z",
       "bucket": "compile_fail",
-      "error": "error[E0277]: the trait bound `LabelsOneOf: ToJsonSchema` is not satisfied\n  --> src/g_fefdae62815ab1e1.rs:52:24\n   |\n52 |     pub labels: Option<LabelsOneOf>,\n   |                        ^^^^^^^^^^^ unsatisfied trait bound\n   |\nhelp: the trait `ToJsonSchema` is not implemented for `LabelsOneOf`\n  --> src/g_fefdae62815ab1e1.rs:20:1\n   |\n20 | pub enum LabelsOneOf {\n   | ^^^^^^^^^^^^^^^^^^^^",
+      "error": "error[E0277]: the trait bound `Value: ToJsonSchema` is not satisfied\n  --> src/g_c6dd6d9f0f12202f.rs:35:25\n   |\n35 |     pub options: Option<Vec<serde_json::Value>>,\n   |                         ^^^^^^^^^^^^^^^^^^^^^^ the trait `ToJsonSchema` is not implemented for `Value`\n   |\n   = note: required for `Vec<Value>` to implement `ToJsonSchema`\nerror[E0277]: the trait bound `LabelsOneOf: ToJsonSchema` is not satisfied\n  --> src/g_c6dd6d9f0f12202f.rs:67:24\n   |\n67 |     pub labels: Option<LabelsOneOf>,\n   |                        ^^^^^^^^^^^ unsatisfied trait bound\n   |\nhelp: the trait `ToJsonSchema` is not implemented for `LabelsOneOf`\n  --> src/g_c6dd6d9f0f12202f.rs:20:1\n   |\n20 | pub enum LabelsOneOf {\n   | ^^^^^^^^^^^^^^^^^^^^",
       "cases": [
+        {
+          "description": "test/github-discussion/dropdown-multiple.yaml",
+          "valid": true,
+          "outcome": "not_run"
+        },
         {
           "description": "test/github-discussion/test.yaml",
           "valid": true,
@@ -39825,6 +39856,24 @@
       ]
     },
     {
+      "id": "schemastore/lerna.json::A JSON schema for lerna.json files",
+      "draft": "draft7",
+      "file": "schemastore/lerna.json",
+      "tier": "schemastore",
+      "group": "A JSON schema for lerna.json files",
+      "hash": "1ed744c6a69fe115e75991b3a1fe9b8f43433ce1cf23b1bfda601ce53e3ffd2f",
+      "generated_at": "2026-12-09T07:12:20Z",
+      "bucket": "compile_fail",
+      "error": "error[E0428]: the name `ForcePublishAnyOf` is defined multiple times\n  --> src/g_8b3fc19801eadbeb.rs:38:1\n   |\n 6 | pub enum ForcePublishAnyOf {\n   | -------------------------- previous definition of the type `ForcePublishAnyOf` here\n...\n38 | pub enum ForcePublishAnyOf {\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^ `ForcePublishAnyOf` redefined here\n   |\n   = note: `ForcePublishAnyOf` must be defined only once in the type namespace of this module",
+      "cases": [
+        {
+          "description": "test/lerna/lerna.json",
+          "valid": true,
+          "outcome": "not_run"
+        }
+      ]
+    },
+    {
       "id": "schemastore/lgtm.json::lgtm",
       "draft": "draft7",
       "file": "schemastore/lgtm.json",
@@ -39958,6 +40007,31 @@
           "description": "test/linkinator-config/skip-array-config.json",
           "valid": true,
           "outcome": "not_run"
+        }
+      ]
+    },
+    {
+      "id": "schemastore/lintstagedrc.schema.json::lintstagedrc.schema",
+      "draft": "draft7",
+      "file": "schemastore/lintstagedrc.schema.json",
+      "tier": "schemastore",
+      "group": "lintstagedrc.schema",
+      "hash": "cb10c5a56dc4dd43b7aa4be043b04de28b2eb3f3087c64116f22decac462095c",
+      "generated_at": "2026-12-09T07:12:20Z",
+      "bucket": "false_reject",
+      "error": "test/lintstagedrc.schema/advanced.json: invalid value: map, expected map with a single key",
+      "cases": [
+        {
+          "description": "test/lintstagedrc.schema/advanced.json",
+          "valid": true,
+          "outcome": "false_reject",
+          "error": "invalid value: map, expected map with a single key"
+        },
+        {
+          "description": "test/lintstagedrc.schema/basic.json",
+          "valid": true,
+          "outcome": "false_reject",
+          "error": "invalid value: map, expected map with a single key"
         }
       ]
     },
@@ -40887,11 +40961,16 @@
       "file": "schemastore/markdown-link-check.json",
       "tier": "schemastore",
       "group": "markdown-link-check",
-      "hash": "cad4efef3d33cefc0d7e770f1ea25c8f1baff0cc4f99a3513b0b43e8ea0b76d8",
-      "generated_at": "2026-12-03T18:04:22Z",
+      "hash": "b52eb2f0db48f8805ed3bd84147b5f6f9ca93f088a1eb26f1fb326d2345a4717",
+      "generated_at": "2026-12-09T07:12:20Z",
       "bucket": "false_reject",
       "error": "test/markdown-link-check/markdown-link-check.json: unknown field `headers`, expected `urls`",
       "cases": [
+        {
+          "description": "test/markdown-link-check/global-and-options.json",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/markdown-link-check/markdown-link-check.json",
           "valid": true,
@@ -41711,10 +41790,10 @@
       "file": "schemastore/mocharc.json",
       "tier": "schemastore",
       "group": "Mocha JS Configuration File Schema",
-      "hash": "2409533e828a8aee8da66a6add8058c4acc29d11270c7e83585932115dab629a",
-      "generated_at": "2026-12-03T18:04:22Z",
-      "bucket": "compile_fail",
-      "error": "error[E0428]: the name `StringArrayAnyOf` is defined multiple times\n  --> src/g_4ed6d4b5462e51d9.rs:12:1\n   |\n 6 | pub enum StringArrayAnyOf {\n   | ------------------------- previous definition of the type `StringArrayAnyOf` here\n...\n12 | pub enum StringArrayAnyOf {\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^ `StringArrayAnyOf` redefined here\n   |\n   = note: `StringArrayAnyOf` must be defined only once in the type namespace of this module\nerror[E0428]: the name `StringArrayAnyOf` is defined multiple times\n  --> src/g_4ed6d4b5462e51d9.rs:25:1\n   |\n 6 | pub enum StringArrayAnyOf {\n   | ------------------------- previous definition of the type `StringArrayAnyOf` here\n...\n25 | pub enum StringArrayAnyOf {\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^ `StringArrayAnyOf` redefined here\n   |\n   = note: `StringArrayAnyOf` must be defined only once in the type namespace of this module\nerror[E0428]: the name `StringArrayAnyOf` is defined multiple times\n  --> src/g_4ed6d4b5462e51d9.rs:37:1\n   |\n 6 | pub enum StringArrayAnyOf {\n   | ------------------------- previous definition of the type `StringArrayAnyOf` here\n...\n37 | pub enum StringArrayAnyOf {\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^ `StringArrayAnyOf` redefined here\n   |\n   = note: `StringArrayAnyOf` must be defined only once in the type namespace of this module",
+      "hash": "8c7aaa05f6dcffd6dab108550a57b19bb80064d8b7f823daaca9d3daecc33a2c",
+      "generated_at": "2026-12-09T07:12:20Z",
+      "bucket": "generation_error",
+      "error": "schema at index 0: could not resolve $ref \"#/properties/timeout\": UnsupportedFragment { ref_str: \"#/properties/timeout\" }",
       "cases": [
         {
           "description": "test/mocharc/mocha-12-options.json",
@@ -41723,6 +41802,11 @@
         },
         {
           "description": "test/mocharc/mocha-timeout-disabled.json",
+          "valid": true,
+          "outcome": "not_run"
+        },
+        {
+          "description": "test/mocharc/mocharc-aliases.json",
           "valid": true,
           "outcome": "not_run"
         },
@@ -42372,13 +42456,18 @@
       "file": "schemastore/nodemon.json",
       "tier": "schemastore",
       "group": "JSON Schema for Nodemon Config",
-      "hash": "b31a59bb5bcebb7c7e69557b060fdb62c4bf09da8d0da8696aaacda428a59a6d",
-      "generated_at": "2026-12-03T18:04:22Z",
+      "hash": "7a3f0e270c7a1cb4cb1fe5a5f1d1bd31ae0899a959596cebb812145355f4a80b",
+      "generated_at": "2026-12-09T07:12:20Z",
       "bucket": "compile_fail",
-      "error": "error[E0425]: cannot find type `SignalAnyOf` in this scope\n   --> src/g_86ce0eeb50fe2910.rs:104:24\n    |\n104 |     pub signal: Option<SignalAnyOf>,\n    |                        ^^^^^^^^^^^ not found in this scope",
+      "error": "error[E0585]: found a documentation comment that doesn't document anything\n   --> src/g_f82501b25c6376cd.rs:139:5\n    |\n 74 | pub struct JsonSchemaForNodemonConfig {\n    |            -------------------------- while parsing this struct\n...\n139 |     /// Chokidar watcher configuration options\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    |\n    = help: doc comments must come before what they document, if a comment was intended use `//`\nerror: unexpected end of input, expected identifier\n   --> src/g_f82501b25c6376cd.rs:140:1\n    |\n140 | }\n    | ^",
       "cases": [
         {
           "description": "test/nodemon/nodemon-alt-types.json",
+          "valid": true,
+          "outcome": "not_run"
+        },
+        {
+          "description": "test/nodemon/nodemon-env-events.json",
           "valid": true,
           "outcome": "not_run"
         },
@@ -42485,14 +42574,20 @@
       "file": "schemastore/nycrc.json",
       "tier": "schemastore",
       "group": "nycrc",
-      "hash": "a3c0321b0e23caccdf4829a472c8ee20c428afd8ce1c077a6279edfb511fe81a",
-      "generated_at": "2026-12-03T18:04:22Z",
-      "bucket": "pass",
+      "hash": "6464f8f134ca05da923c8084d7aeae175429eedd92c9e9f0768812302fc16c8b",
+      "generated_at": "2026-12-09T07:12:20Z",
+      "bucket": "compile_fail",
+      "error": "error[E0308]: mismatched types\n   --> src/g_90ff723d9fb7df35.rs:38:50\n    |\n 38 | fn default_root_branches() -> Option<f32> { Some(0) }\n    |                                             ---- ^ expected `f32`, found integer\n    |                                             |\n    |                                             arguments to this enum variant are incorrect\n    |\nhelp: the type constructed contains `{integer}` due to the type of the argument passed\n   --> src/g_90ff723d9fb7df35.rs:38:45\n    |\n 38 | fn default_root_branches() -> Option<f32> { Some(0) }\n    |                                             ^^^^^-^\n    |                                                  |\n    |                                                  this argument influences the type of `Some`\nnote: tuple variant defined here\n   --> <toolchain>/lib/rustlib/src/rust/library/core/src/option.rs:606:5\n    |\n606 |     Some(#[stable(feature = \"rust1\", since = \"1.0.0\")] T),\n    |     ^^^^\nhelp: use a float literal\n    |\n 38 | fn default_root_branches() -> Option<f32> { Some(0.0) }\n    |                                                   ++\nerror[E0308]: mismatched types\n   --> src/g_90ff723d9fb7df35.rs:50:51\n    |\n 50 | fn default_root_functions() -> Option<f32> { Some(0) }\n    |                                              ---- ^ expected `f32`, found integer\n    |                                              |\n    |                                              arguments to this enum variant are incorrect\n    |\nhelp: the type constructed contains `{integer}` due to the type of the argument passed\n   --> src/g_90ff723d9fb7df35.rs:50:46\n    |\n 50 | fn default_root_functions() -> Option<f32> { Some(0) }\n    |                                              ^^^^^-^\n    |                                                   |\n    |                                                   this argument influences the type of `Some`\nnote: tuple variant defined here\n   --> <toolchain>/lib/rustlib/src/rust/library/core/src/option.rs:606:5\n    |\n606 |     Some(#[stable(feature = \"rust1\", since = \"1.0.0\")] T),\n    |     ^^^^\nhelp: use a float literal\n    |\n 50 | fn default_root_functions() -> Option<f32> { Some(0.0) }\n    |                                                    ++\nerror[E0308]: mismatched types\n   --> src/g_90ff723d9fb7df35.rs:54:47\n    |\n 54 | fn default_root_lines() -> Option<f32> { Some(90) }\n    |                                          ---- ^^ expected `f32`, found integer\n    |                                          |\n    |                                          arguments to this enum variant are incorrect\n    |\nhelp: the type constructed contains `{integer}` due to the type of the argument passed\n   --> src/g_90ff723d9fb7df35.rs:54:42\n    |\n 54 | fn default_root_lines() -> Option<f32> { Some(90) }\n    |                                          ^^^^^--^\n    |                                               |\n    |                                               this argument influences the type of `Some`\nnote: tuple variant defined here\n   --> <toolchain>/lib/rustlib/src/rust/library/core/src/option.rs:606:5\n    |\n606 |     Some(#[stable(feature = \"rust1\", since = \"1.0.0\")] T),\n    |     ^^^^\nhelp: use a float literal\n    |\n 54 | fn default_root_lines() -> Option<f32> { Some(90.0) }\n    |                                                 ++",
       "cases": [
         {
           "description": "test/nycrc/nycrc.json",
           "valid": true,
-          "outcome": "match"
+          "outcome": "not_run"
+        },
+        {
+          "description": "test/nycrc/thresholds.json",
+          "valid": true,
+          "outcome": "not_run"
         }
       ]
     },
@@ -42929,8 +43024,8 @@
       "file": "schemastore/package.json",
       "tier": "schemastore",
       "group": "JSON schema for NPM package.json files",
-      "hash": "12af5a6a7eaf877af369e7f9f1b730eedf8f3832ed42256f33072455a095910e",
-      "generated_at": "2026-12-03T18:04:22Z",
+      "hash": "f17ab37342e71125bf755b27fbc6c512aa31619c69e1171b9d988108e0a37964",
+      "generated_at": "2026-12-09T07:12:20Z",
       "bucket": "generation_error",
       "error": "schema at index 0: could not resolve $ref \"ava.json\": UnsupportedRef { ref_str: \"ava.json\" }",
       "cases": [
@@ -43849,8 +43944,8 @@
       "file": "schemastore/pnpm-workspace.json",
       "tier": "schemastore",
       "group": "pnpm Workspace Specification",
-      "hash": "f2e0a538f6eb70a698dcca2ce6229cfb7880723ae6d385c111ee35bdaf0a872f",
-      "generated_at": "2026-12-03T18:04:22Z",
+      "hash": "5c6bb171490dad4c13825db68c1ddea65f71a1193f5c997390b028d14783a8b6",
+      "generated_at": "2026-12-09T07:12:20Z",
       "bucket": "generation_panic",
       "error": "enum name for string enum at <registry>/json-schema-rs-0.0.6/src/code_gen/rust_backend.rs:2226",
       "cases": [
@@ -44201,10 +44296,10 @@
       "file": "schemastore/postcssrc.json",
       "tier": "schemastore",
       "group": "postcssrc",
-      "hash": "29b2f74f7303d534253d9a1a47e53e65306b2796d92963fd3abf69e86973f298",
-      "generated_at": "2026-12-03T18:04:22Z",
+      "hash": "aaf67fb8fc14a3219ae8a4378bc456f12c2160b876fbb3b738ea07ddcfcb467a",
+      "generated_at": "2026-12-09T07:12:20Z",
       "bucket": "compile_fail",
-      "error": "error[E0277]: the trait bound `ParserOneOf: ToJsonSchema` is not satisfied\n  --> src/g_bc41a4827b814345.rs:38:24\n   |\n38 |     pub parser: Option<ParserOneOf>,\n   |                        ^^^^^^^^^^^ unsatisfied trait bound\n   |\nhelp: the trait `ToJsonSchema` is not implemented for `ParserOneOf`\n  --> src/g_bc41a4827b814345.rs:24:1\n   |\n24 | pub enum ParserOneOf {\n   | ^^^^^^^^^^^^^^^^^^^^\nerror[E0277]: the trait bound `PluginsOneOf: ToJsonSchema` is not satisfied\n  --> src/g_bc41a4827b814345.rs:39:25\n   |\n39 |     pub plugins: Option<PluginsOneOf>,\n   |                         ^^^^^^^^^^^^ unsatisfied trait bound\n   |\nhelp: the trait `ToJsonSchema` is not implemented for `PluginsOneOf`\n  --> src/g_bc41a4827b814345.rs:18:1\n   |\n18 | pub enum PluginsOneOf {\n   | ^^^^^^^^^^^^^^^^^^^^^\nerror[E0277]: the trait bound `StringifierOneOf: ToJsonSchema` is not satisfied\n  --> src/g_bc41a4827b814345.rs:41:29\n   |\n41 |     pub stringifier: Option<StringifierOneOf>,\n   |                             ^^^^^^^^^^^^^^^^ unsatisfied trait bound\n   |\nhelp: the trait `ToJsonSchema` is not implemented for `StringifierOneOf`\n  --> src/g_bc41a4827b814345.rs:12:1\n   |\n12 | pub enum StringifierOneOf {\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "error": "error[E0277]: the trait bound `AnnotationAnyOf: ToJsonSchema` is not satisfied\n  --> src/g_bff443c9f23ec5c3.rs:54:28\n   |\n54 |     pub annotation: Option<AnnotationAnyOf>,\n   |                            ^^^^^^^^^^^^^^^ unsatisfied trait bound\n   |\nhelp: the trait `ToJsonSchema` is not implemented for `AnnotationAnyOf`\n  --> src/g_bff443c9f23ec5c3.rs:20:1\n   |\n20 | pub enum AnnotationAnyOf {\n   | ^^^^^^^^^^^^^^^^^^^^^^^^\nerror[E0277]: the trait bound `PrevAnyOf: ToJsonSchema` is not satisfied\n  --> src/g_bff443c9f23ec5c3.rs:60:22\n   |\n60 |     pub prev: Option<PrevAnyOf>,\n   |                      ^^^^^^^^^ unsatisfied trait bound\n   |\nhelp: the trait `ToJsonSchema` is not implemented for `PrevAnyOf`\n  --> src/g_bff443c9f23ec5c3.rs:13:1\n   |\n13 | pub enum PrevAnyOf {\n   | ^^^^^^^^^^^^^^^^^^\nerror[E0277]: the trait bound `MapAnyOf: ToJsonSchema` is not satisfied\n  --> src/g_bff443c9f23ec5c3.rs:75:21\n   |\n75 |     pub map: Option<MapAnyOf>,\n   |                     ^^^^^^^^ unsatisfied trait bound\n   |\nhelp: the trait `ToJsonSchema` is not implemented for `MapAnyOf`\n  --> src/g_bff443c9f23ec5c3.rs:6:1\n   |\n 6 | pub enum MapAnyOf {\n   | ^^^^^^^^^^^^^^^^^",
       "cases": [
         {
           "description": "test/postcssrc/full.json",
@@ -44223,6 +44318,11 @@
         },
         {
           "description": "test/postcssrc/plugins.json",
+          "valid": true,
+          "outcome": "not_run"
+        },
+        {
+          "description": "test/postcssrc/sourcemap-object.json",
           "valid": true,
           "outcome": "not_run"
         },
@@ -44380,11 +44480,16 @@
       "file": "schemastore/pre-commit-config.json",
       "tier": "schemastore",
       "group": "JSON schema for .pre-commit-config.yaml",
-      "hash": "0d7c9eb305fc751686a2326e431ec78f95f23941f3568a85c864a9b497298b3c",
-      "generated_at": "2026-12-03T18:04:22Z",
+      "hash": "c405633d28d8efe09f7452d75733e856def424694464e36b05bccf1f374a38f4",
+      "generated_at": "2026-12-09T07:12:20Z",
       "bucket": "generation_error",
       "error": "schema at index 0: could not resolve $ref \"pre-commit-hooks.json#/definitions/stages\": UnsupportedRef { ref_str: \"pre-commit-hooks.json#/definitions/stages\" }",
       "cases": [
+        {
+          "description": "test/pre-commit-config/hook-serial-and-fail-fast.yaml",
+          "valid": true,
+          "outcome": "not_run"
+        },
         {
           "description": "test/pre-commit-config/pre-commit-config-test.json",
           "valid": true,
@@ -47185,11 +47290,16 @@
       "file": "schemastore/semantic-release.json",
       "tier": "schemastore",
       "group": "semantic-release Schema",
-      "hash": "2f7c9b55a6de726bf844f64a4d681e9b140efce87b699e19b8d1b4cbae949d80",
-      "generated_at": "2026-12-03T18:04:22Z",
+      "hash": "2317440acf0f010fa0621d2fb0ae61c31a74e7db4bb29b462f8a8aaf03b0f953",
+      "generated_at": "2026-12-09T07:12:20Z",
       "bucket": "compile_fail",
-      "error": "error[E0277]: the trait bound `PrereleaseOneOf: ToJsonSchema` is not satisfied\n  --> src/g_6f6033460e55324e.rs:29:28\n   |\n29 |     pub prerelease: Option<PrereleaseOneOf>,\n   |                            ^^^^^^^^^^^^^^^ unsatisfied trait bound\n   |\nhelp: the trait `ToJsonSchema` is not implemented for `PrereleaseOneOf`\n  --> src/g_6f6033460e55324e.rs:19:1\n   |\n19 | pub enum PrereleaseOneOf {\n   | ^^^^^^^^^^^^^^^^^^^^^^^^\nerror[E0277]: the trait bound `BranchesOneOf: ToJsonSchema` is not satisfied\n  --> src/g_6f6033460e55324e.rs:42:26\n   |\n42 |     pub branches: Option<BranchesOneOf>,\n   |                          ^^^^^^^^^^^^^ unsatisfied trait bound\n   |\nhelp: the trait `ToJsonSchema` is not implemented for `BranchesOneOf`\n  --> src/g_6f6033460e55324e.rs:12:1\n   |\n12 | pub enum BranchesOneOf {\n   | ^^^^^^^^^^^^^^^^^^^^^^\nerror[E0277]: the trait bound `ExtendsOneOf: ToJsonSchema` is not satisfied\n  --> src/g_6f6033460e55324e.rs:50:25\n   |\n50 |     pub extends: Option<ExtendsOneOf>,\n   |                         ^^^^^^^^^^^^ unsatisfied trait bound\n   |\nhelp: the trait `ToJsonSchema` is not implemented for `ExtendsOneOf`\n  --> src/g_6f6033460e55324e.rs:6:1\n   |\n 6 | pub enum ExtendsOneOf {\n   | ^^^^^^^^^^^^^^^^^^^^^",
+      "error": "error[E0277]: the trait bound `ChannelOneOf: ToJsonSchema` is not satisfied\n  --> src/g_e6b864aef046a1b1.rs:33:25\n   |\n33 |     pub channel: Option<ChannelOneOf>,\n   |                         ^^^^^^^^^^^^ unsatisfied trait bound\n   |\nhelp: the trait `ToJsonSchema` is not implemented for `ChannelOneOf`\n  --> src/g_e6b864aef046a1b1.rs:25:1\n   |\n25 | pub enum ChannelOneOf {\n   | ^^^^^^^^^^^^^^^^^^^^^\nerror[E0277]: the trait bound `PrereleaseOneOf: ToJsonSchema` is not satisfied\n  --> src/g_e6b864aef046a1b1.rs:35:28\n   |\n35 |     pub prerelease: Option<PrereleaseOneOf>,\n   |                            ^^^^^^^^^^^^^^^ unsatisfied trait bound\n   |\nhelp: the trait `ToJsonSchema` is not implemented for `PrereleaseOneOf`\n  --> src/g_e6b864aef046a1b1.rs:19:1\n   |\n19 | pub enum PrereleaseOneOf {\n   | ^^^^^^^^^^^^^^^^^^^^^^^^\nerror[E0277]: the trait bound `BranchesOneOf: ToJsonSchema` is not satisfied\n  --> src/g_e6b864aef046a1b1.rs:50:26\n   |\n50 |     pub branches: Option<BranchesOneOf>,\n   |                          ^^^^^^^^^^^^^ unsatisfied trait bound\n   |\nhelp: the trait `ToJsonSchema` is not implemented for `BranchesOneOf`\n  --> src/g_e6b864aef046a1b1.rs:12:1\n   |\n12 | pub enum BranchesOneOf {\n   | ^^^^^^^^^^^^^^^^^^^^^^",
       "cases": [
+        {
+          "description": "test/semantic-release/channel-false-and-preset.json",
+          "valid": true,
+          "outcome": "not_run"
+        },
         {
           "description": "test/semantic-release/example1.json",
           "valid": true,

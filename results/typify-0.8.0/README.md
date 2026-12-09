@@ -3,7 +3,7 @@
 The last typify release before the typespace rewrite. Same design center as
 0.10; it's here so the rewrite has something to be measured against.
 
-_generated 2026-12-01T02:57:44Z_
+_generated 2026-12-09T07:13:09Z_
 
 **133 of 540 standard groups pass (24.6%)**
 
@@ -735,13 +735,13 @@ Per group:
 
 | ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Pass rate |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 368 | 27 | 24 | 3 | 0 | 21 | 60 | 266 | 769 | 47.9% |
+| 368 | 27 | 26 | 3 | 0 | 21 | 61 | 265 | 771 | 47.7% |
 
 ### Per-case match rate
 
 | Matched | Reached run | Rate (reached) | Total cases | Rate (all) |
 |---:|---:|---:|---:|---:|
-| 1253 | 1364 | 91.9% | 3954 | 31.7% |
+| 1265 | 1378 | 91.8% | 3970 | 31.9% |
 
 ### Chart
 
@@ -758,11 +758,11 @@ Per group:
 | schemastore/i* | 3 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 5 | ✅✅❌✅🤯 |
 | schemastore/j* | 8 | 2 | 0 | 0 | 0 | 0 | 3 | 7 | 20 | ✅🤯🤯❌🤯✅✅✅✅✅❌❌🤯🤯✅✅🤯🤯🙈🙈 |
 | schemastore/k* | 1 | 2 | 0 | 0 | 0 | 0 | 5 | 5 | 13 | 🤯🤯🤯❌❌❌❌❌🙈✅🤯🤯🙈 |
-| schemastore/l* | 12 | 1 | 0 | 0 | 0 | 0 | 7 | 1 | 21 | ✅❌❌✅✅✅✅❌❌❌✅✅❌❌🙈🤯✅✅✅✅✅ |
-| schemastore/m* | 21 | 4 | 2 | 0 | 0 | 1 | 1 | 17 | 46 | 🙈🙈🙈✅✅✅🤯🤯🤯✅🦀✅🙈✅🤯🤯✅🤯✅✅🤯🤯✅🤯🤯✅🤯🤯🚧✅🤯✅✅✅✅✅🤯✅✅✅🤯❌🚧🤯🤯✅ |
-| schemastore/n* | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 7 | 15 | ✅🤯✅🤯🤯🤯🤯🤯🤯✅✅✅✅✅✅ |
+| schemastore/l* | 12 | 1 | 1 | 0 | 0 | 0 | 8 | 1 | 23 | ✅❌❌✅✅✅🚧✅❌❌❌❌✅✅❌❌🙈🤯✅✅✅✅✅ |
+| schemastore/m* | 20 | 4 | 2 | 0 | 0 | 1 | 1 | 18 | 46 | 🙈🙈🙈✅✅✅🤯🤯🤯✅🦀✅🙈✅🤯🤯✅🤯✅✅🤯🤯✅🤯🤯✅🤯🤯🚧✅🤯✅✅✅✅🤯🤯✅✅✅🤯❌🚧🤯🤯✅ |
+| schemastore/n* | 8 | 0 | 1 | 0 | 0 | 0 | 0 | 6 | 15 | ✅🤯✅🤯🤯🤯🤯🤯🚧✅✅✅✅✅✅ |
 | schemastore/o* | 11 | 3 | 0 | 0 | 0 | 0 | 0 | 1 | 15 | ✅✅✅✅🙈🙈✅✅✅🤯🙈✅✅✅✅ |
-| schemastore/p* | 21 | 0 | 2 | 0 | 0 | 3 | 8 | 15 | 49 | 🤯✅✅✅✅✅✅❌🤯✅🦀✅❌🤯✅✅❌✅✅❌🤯🤯🤯✅🤯✅🤯🤯❌✅❌🤯✅🤯❌🤯🦀🦀✅🚧✅🤯🚧✅✅✅🤯❌🤯 |
+| schemastore/p* | 22 | 0 | 2 | 0 | 0 | 3 | 8 | 14 | 49 | 🤯✅✅✅✅✅✅❌🤯✅🦀✅❌🤯✅✅❌✅✅❌🤯🤯🤯✅✅✅🤯🤯❌✅❌🤯✅🤯❌🤯🦀🦀✅🚧✅🤯🚧✅✅✅🤯❌🤯 |
 | schemastore/q* | 2 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 4 | ✅❌🚧✅ |
 | schemastore/r* | 10 | 2 | 1 | 0 | 0 | 0 | 0 | 7 | 20 | ✅✅🤯✅🤯🤯✅🤯🤯🙈🤯✅🙈✅✅✅✅🚧✅🤯 |
 | schemastore/s* | 40 | 1 | 2 | 0 | 0 | 1 | 4 | 8 | 56 | ✅✅✅✅🚧✅✅✅✅✅✅✅✅✅✅✅✅✅🚧✅🤯🤯🤯🤯✅🙈✅✅✅🦀🤯✅🤯✅❌❌✅✅✅✅🤯❌✅✅🤯✅✅✅✅✅✅✅❌✅✅✅ |
@@ -773,11 +773,11 @@ Per group:
 | schemastore/x* | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 🤯 |
 | schemastore/y* | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 4 | ✅🤯✅🤯 |
 | schemastore/z* | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 4 | 6 | 🤯🤯🤯🚧🤯🚧 |
-| **Total** | **368** | **27** | **24** | **3** | **0** | **21** | **60** | **266** | **769** |  |
+| **Total** | **368** | **27** | **26** | **3** | **0** | **21** | **61** | **265** | **771** |  |
 
 ### Failures
 
-#### 🤯 `generation_panic` (266)
+#### 🤯 `generation_panic` (265)
 
 94 distinct first-line errors; most common:
 
@@ -839,13 +839,13 @@ Per group:
 - `schemastore/bamboo-spec.json::Bamboo CI Specification (7)` — `$ref #/definitions/job/definitions/artifact is missing at <registry>/typify-impl-0.8.0/src/convert.rs:1363`
 - `schemastore/bigquery-table.json::bigquery-table (7)` — `not implemented: if/then/else schemas are not supported: {`
 - `schemastore/bitrise.json::bitrise (7)` — `external references are not supported: bitrise-step.json at <registry>/typify-impl-0.8.0/src/convert.rs:1357`
-- … and 216 more
+- … and 215 more
 
-#### ❌ `generation_error` (60)
+#### ❌ `generation_error` (61)
 
 16 distinct first-line errors; most common:
 
-- **43×** `value does not conform to the given schema`
+- **44×** `value does not conform to the given schema`
 - **3×** `schema did not parse as schemars::schema::RootSchema: data did not match any variant of untagged enum Schema`
 - **1×** `invalid schema for DeployedCliPluginItem_Variant1: unhandled array validation ArrayValidation {`
 - **1×** `invalid schema for FileMapping_libraries: unhandled array validation ArrayValidation {`
@@ -893,6 +893,7 @@ Per group:
 - `schemastore/libman.json::JSON schema for client-side library config files (7)` — `invalid schema for FileMapping_libraries: unhandled array validation ArrayValidation {`
 - `schemastore/license-report-config.json::JSON schema for license report tool configuration file (2020-12)` — `value does not conform to the given schema`
 - `schemastore/linkinator-config.json::JSON schema for Linkinator (7)` — `value does not conform to the given schema`
+- `schemastore/lintstagedrc.schema.json::lintstagedrc.schema (7)` — `value does not conform to the given schema`
 - `schemastore/liquibase-3.2.json::liquibase-3.2 (7)` — `value does not conform to the given schema`
 - `schemastore/liquibase.json::liquibase (7)` — `value does not conform to the given schema`
 - `schemastore/monika-config-schema.json::monika-config-schema (7)` — `value does not conform to the given schema`
@@ -902,8 +903,7 @@ Per group:
 - `schemastore/pm2-ecosystem.json::PM2 ecosystem config file (7)` — `value does not conform to the given schema`
 - `schemastore/pre-commit-hooks.json::pre-commit-hooks (7)` — `value does not conform to the given schema`
 - `schemastore/prettierrc.json::Schema for .prettierrc (7)` — `value does not conform to the given schema`
-- `schemastore/prometheus-alertmanager.json::prometheus-alertmanager (7)` — `invalid schema for RouteGroupBySubtype0: unhandled array validation ArrayValidation {`
-- … and 10 more
+- … and 11 more
 
 #### 🦀 `compile_fail` (21)
 
@@ -948,9 +948,9 @@ Per group:
 - `schemastore/typo3-form-definition.json::TYPO3 form definition (7)` — `test/typo3-form-definition/contact.form.yaml: data did not match any variant of untagged enum Typo3FormDefinitionFinishers`
   - cases: test/typo3-form-definition/contact.form.yaml (rejected), negative_test/typo3-form-definition/type-wrong-case.yaml (accepted)
 
-#### 🚧 `false_reject` (24)
+#### 🚧 `false_reject` (26)
 
-24 distinct first-line errors; most common:
+26 distinct first-line errors; most common:
 
 - **1×** `test/aspire-8.0/AzureContainerApps.json: data did not match any variant of untagged enum RootResourcesValue`
 - **1×** `test/azure-devops-extension-manifest-1.0/azure-devops-extension-manifest-sample.json: missing field 'path'`
@@ -980,10 +980,14 @@ Per group:
   - cases: test/emmet/emmet.json (rejected)
 - `schemastore/glamour-style.json::Glamour style (7)` — `test/glamour-style/glamour-style.json: unknown field '_metadata', expected one of 'block_quote', 'code', 'code_block', 'definition_description', 'definition_lis…`
   - cases: test/glamour-style/glamour-style.json (rejected)
+- `schemastore/lerna.json::A JSON schema for lerna.json files (7)` — `test/lerna/lerna.json: invalid type: string "github", expected struct AJsonSchemaForLernaJsonFilesCommandVersionCreateRelease`
+  - cases: test/lerna/lerna.json (rejected)
 - `schemastore/minecraft-tag.json::Minecraft Data Pack Tag (7)` — `test/minecraft-tag/default.json: data did not match any variant of untagged enum MinecraftDataPackTagValuesItem`
   - cases: test/minecraft-tag/default.json (rejected)
 - `schemastore/mprocs-0.6.4.json::mprocs Configuration Schema (7)` — `test/mprocs-0.6.4/0004.yml: data did not match any variant of untagged enum ProcessConfiguration`
   - cases: test/mprocs-0.6.4/0004.yml (rejected)
+- `schemastore/nodemon.json::JSON Schema for Nodemon Config (7)` — `test/nodemon/nodemon-env-events.json: invalid type: string "SIGUSR2", expected struct TerminationSignals`
+  - cases: test/nodemon/nodemon-env-events.json (rejected)
 - `schemastore/proxies.json::JSON schema for Azure Functions Proxies proxies.json files (7)` — `test/proxies/RequestResponseOverrides.json: unknown field 'backend.request.headers.myname', expected one of 'backend.request.headers.<HeaderName>', 'backend.req…`
   - cases: test/proxies/RequestResponseOverrides.json (rejected), test/proxies/ResponseBodyAsArray.json (rejected)
 - `schemastore/pubspec.json::Pubspec (7)` — `test/pubspec/asset_transformer.yaml: invalid type: string "none", expected struct PubspecPublishTo`

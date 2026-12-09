@@ -6,7 +6,7 @@
   "kind": "generator",
   "generator": "ogen",
   "homepage": "https://ogen.dev",
-  "generated_at": "2026-12-05T16:43:44Z",
+  "generated_at": "2026-12-09T07:12:42Z",
   "groups": [
     {
       "id": "additionalProperties.json::additionalProperties being false does not allow other properties",
@@ -26391,8 +26391,8 @@
       "file": "schemastore/ava.json",
       "tier": "schemastore",
       "group": "AVA Config Schema",
-      "hash": "6c893f95759fdec91ddff4973a7628099be49343ead29f6b5af68820889a01ec",
-      "generated_at": "2026-12-05T16:43:44Z",
+      "hash": "6e3087bb5728ef67c7f073bbaca351d0464d50849dce262b1036b10a2a46c330",
+      "generated_at": "2026-12-09T07:12:42Z",
       "bucket": "generation_error",
       "error": "make ir: operations: path \"/\": post: requestBody: contents: media: \"application/json\": generate schema: field extensions: complex defaults not implemented",
       "cases": [
@@ -26403,6 +26403,11 @@
         },
         {
           "description": "test/ava/require-single-module.json",
+          "valid": true,
+          "outcome": "not_run"
+        },
+        {
+          "description": "test/ava/schema-and-ms-timeout.json",
           "valid": true,
           "outcome": "not_run"
         },
@@ -29428,10 +29433,10 @@
       "file": "schemastore/clang-tidy.json",
       "tier": "schemastore",
       "group": "clang-tidy",
-      "hash": "86f2b0245e2f156412c68ad80b029a4828550c1610ae19c2441ee8aea05312ed",
-      "generated_at": "2026-12-05T16:43:44Z",
+      "hash": "7389a9111ea20369e5cb97f0545d4d4bd8159285a07e8877fbe433dfd2665428",
+      "generated_at": "2026-12-09T07:12:42Z",
       "bucket": "generation_error",
-      "error": "make ir: operations: path \"/\": post: requestBody: contents: media: \"application/json\": generate schema: field FormatStyle: RootFormatStyle: oneOf: oneOf RootFormatStyle: variant RootFormatStyle0: no unique fields, unable to parse without discriminator: discriminator inference not implemented",
+      "error": "make ir: operations: path \"/\": post: requestBody: contents: media: \"application/json\": generate schema: field FormatStyle: RootFormatStyle: oneOf: collect variants: RootFormatStyle: sum types with same names not implemented",
       "cases": [
         {
           "description": "test/clang-tidy/clang-tidy-grpc.yaml",
@@ -29440,6 +29445,11 @@
         },
         {
           "description": "test/clang-tidy/dump-clang-tidy.yaml",
+          "valid": true,
+          "outcome": "not_run"
+        },
+        {
+          "description": "test/clang-tidy/removed-args-and-custom-checks.yaml",
           "valid": true,
           "outcome": "not_run"
         }
@@ -30633,10 +30643,15 @@
       "file": "schemastore/commitlintrc.json",
       "tier": "schemastore",
       "group": "commitlintrc",
-      "hash": "3e0658c42166ca1b428bcdd622fbd5915e6b48a3fb57370cbe62e88ff1e8a097",
-      "generated_at": "2026-12-05T16:43:44Z",
+      "hash": "e0f9d8a63060804490fb2185a2157e4470b7253014b8e0305950300ceb6b5ef4",
+      "generated_at": "2026-12-09T07:12:42Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/commitlintrc/commitlintrc-preset-prompt.json",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/commitlintrc/commitlintrc-test.json",
           "valid": true,
@@ -33065,8 +33080,8 @@
       "file": "schemastore/docker-bake.json",
       "tier": "schemastore",
       "group": "Docker Bake JSON Schema",
-      "hash": "36e6af0a9a409e7ada8ffef185bff1e6e3bcdef338fd953cfa089585d330521d",
-      "generated_at": "2026-12-05T16:43:44Z",
+      "hash": "7da984c1feab9319ef662f1e97888b55a1cb33a3a324fe05cf71b4d48f881ca9",
+      "generated_at": "2026-12-09T07:12:42Z",
       "bucket": "pass",
       "cases": [
         {
@@ -33081,6 +33096,11 @@
         },
         {
           "description": "test/docker-bake/target-attributes.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/docker-bake/variables.json",
           "valid": true,
           "outcome": "match"
         },
@@ -33542,8 +33562,8 @@
       "file": "schemastore/drupal-services.json",
       "tier": "schemastore",
       "group": "JSON schema for Drupal services file",
-      "hash": "3a81c1950f2d3f63822e8701d2fe4b9808f4fb9fe29e248caa17789b31cedb18",
-      "generated_at": "2026-12-05T16:43:44Z",
+      "hash": "52f9f74ca2b9101d692958de350ad5e4eaf44b8aaa944b0cac53b14afcf7ff8b",
+      "generated_at": "2026-12-09T07:12:42Z",
       "bucket": "pass",
       "cases": [
         {
@@ -33558,22 +33578,28 @@
           "error": "invalid: services (invalid: Drupal\\Example\\WithModuleHandler (string: no regex match: ^@))"
         },
         {
+          "description": "negative_test/drupal-services/drupal-services-arguments.yml",
+          "valid": false,
+          "outcome": "match",
+          "error": "decode Root: callback: decode field \"services\": decode RootServices: callback: decode field \"test.negative.arguments_string\": decode RootServicesItem2: callback: decode field \"arguments\": unexpected json type \"string\""
+        },
+        {
           "description": "negative_test/drupal-services/drupal-services-autoconfigure.yml",
           "valid": false,
           "outcome": "match",
-          "error": "decode Root: callback: decode field \"services\": decode RootServices: callback: decode field \"Drupal\\\\Test\\\\Negative\\\\WithAutoconfigure\\\\Integer\": decode RootServicesItem1: callback: decode field \"autoconfigure\": unexpected byte 49 '1' at 83"
+          "error": "decode Root: callback: decode field \"services\": decode RootServices: callback: decode field \"Drupal\\\\Test\\\\Negative\\\\WithAutoconfigure\\\\Integer\": decode RootServicesItem2: callback: decode field \"autoconfigure\": unexpected byte 49 '1' at 83"
         },
         {
           "description": "negative_test/drupal-services/drupal-services-autowire.yml",
           "valid": false,
           "outcome": "match",
-          "error": "decode Root: callback: decode field \"services\": decode RootServices: callback: decode field \"test.negative.with.autowiring.integer\": decode RootServicesItem1: callback: decode field \"autowire\": unexpected byte 49 '1' at 65"
+          "error": "decode Root: callback: decode field \"services\": decode RootServices: callback: decode field \"test.negative.with.autowiring.integer\": decode RootServicesItem2: callback: decode field \"autowire\": unexpected byte 49 '1' at 65"
         },
         {
           "description": "negative_test/drupal-services/drupal-services-decoration.yml",
           "valid": false,
           "outcome": "match",
-          "error": "decode Root: callback: decode field \"services\": decode RootServices: callback: decode field \"test.negative.decoration_inner_name_wrong_type\": decode RootServicesItem1: callback: decode field \"decoration_inner_name\": unexpected byte 91 '[' at 171"
+          "error": "decode Root: callback: decode field \"services\": decode RootServices: callback: decode field \"test.negative.decoration_inner_name_wrong_type\": decode RootServicesItem2: callback: decode field \"decoration_inner_name\": unexpected byte 91 '[' at 171"
         }
       ]
     },
@@ -36244,10 +36270,15 @@
       "file": "schemastore/github-discussion.json",
       "tier": "schemastore",
       "group": "github-discussion",
-      "hash": "3d28feb1f76dd5c9949cc2743d8ba0f6a2269a6685e8dad62f96d53dd605b04a",
-      "generated_at": "2026-12-05T16:43:44Z",
+      "hash": "339b79f3f0ba596746da0b7ad692490ce4473b9829a25eb0a0c871cff353257e",
+      "generated_at": "2026-12-09T07:12:42Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/github-discussion/dropdown-multiple.yaml",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/github-discussion/test.yaml",
           "valid": true,
@@ -39673,6 +39704,24 @@
       ]
     },
     {
+      "id": "schemastore/lerna.json::A JSON schema for lerna.json files",
+      "draft": "draft7",
+      "file": "schemastore/lerna.json",
+      "tier": "schemastore",
+      "group": "A JSON schema for lerna.json files",
+      "hash": "7bd046a13510814637e0ba1b56619dbeafc8b8b50d351d010387c936901a166d",
+      "generated_at": "2026-12-09T07:12:42Z",
+      "bucket": "generation_error",
+      "error": "make ir: operations: path \"/\": post: requestBody: contents: media: \"application/json\": generate schema: field command: field version: field createRelease: RootCommandVersionCreateRelease: anyOf: complex anyOf not implemented",
+      "cases": [
+        {
+          "description": "test/lerna/lerna.json",
+          "valid": true,
+          "outcome": "not_run"
+        }
+      ]
+    },
+    {
       "id": "schemastore/lgtm.json::lgtm",
       "draft": "draft7",
       "file": "schemastore/lgtm.json",
@@ -39804,6 +39853,29 @@
         },
         {
           "description": "test/linkinator-config/skip-array-config.json",
+          "valid": true,
+          "outcome": "not_run"
+        }
+      ]
+    },
+    {
+      "id": "schemastore/lintstagedrc.schema.json::lintstagedrc.schema",
+      "draft": "draft7",
+      "file": "schemastore/lintstagedrc.schema.json",
+      "tier": "schemastore",
+      "group": "lintstagedrc.schema",
+      "hash": "f3adf91993ae3120e673da7016407cbfd0c34b17208139d456ba6a952d93e96d",
+      "generated_at": "2026-12-09T07:12:42Z",
+      "bucket": "generation_error",
+      "error": "make ir: operations: path \"/\": post: requestBody: contents: media: \"application/json\": generate schema: Root: anyOf: complex anyOf not implemented",
+      "cases": [
+        {
+          "description": "test/lintstagedrc.schema/advanced.json",
+          "valid": true,
+          "outcome": "not_run"
+        },
+        {
+          "description": "test/lintstagedrc.schema/basic.json",
           "valid": true,
           "outcome": "not_run"
         }
@@ -40740,10 +40812,15 @@
       "file": "schemastore/markdown-link-check.json",
       "tier": "schemastore",
       "group": "markdown-link-check",
-      "hash": "35bd1b6568153a43505cade0d30b3fc27830d81db8abdf9656262cd8b59ffc72",
-      "generated_at": "2026-12-05T16:43:44Z",
+      "hash": "e189a05cf55304b5d6f39326e733fe75747182209b063ec663889913da391545",
+      "generated_at": "2026-12-09T07:12:42Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/markdown-link-check/global-and-options.json",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/markdown-link-check/markdown-link-check.json",
           "valid": true,
@@ -41551,8 +41628,8 @@
       "file": "schemastore/mocharc.json",
       "tier": "schemastore",
       "group": "Mocha JS Configuration File Schema",
-      "hash": "8d779358643a8fc8ee8c50e9e06c409c98f54b6ad57da4413334001260999a24",
-      "generated_at": "2026-12-05T16:43:44Z",
+      "hash": "0b8885816f98ab88a7ce92f6d5bebf16227676d2109efbca1f6d9050d65ef7d7",
+      "generated_at": "2026-12-09T07:12:42Z",
       "bucket": "pass",
       "cases": [
         {
@@ -41562,6 +41639,11 @@
         },
         {
           "description": "test/mocharc/mocha-timeout-disabled.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/mocharc/mocharc-aliases.json",
           "valid": true,
           "outcome": "match"
         },
@@ -42207,13 +42289,18 @@
       "file": "schemastore/nodemon.json",
       "tier": "schemastore",
       "group": "JSON Schema for Nodemon Config",
-      "hash": "f92791e0329b7d0000fa87cded1c89a7864aaf87e610398ea6da8997e4f7a6fe",
-      "generated_at": "2026-12-05T16:43:44Z",
+      "hash": "0acbb98de221b5283a228c6401e84461e20ea90f9e84e70a799bb7f177bb47e5",
+      "generated_at": "2026-12-09T07:12:42Z",
       "bucket": "generation_error",
-      "error": "make ir: operations: path \"/\": post: requestBody: contents: media: \"application/json\": generate schema: field signal: TerminationSignals: anyOf: collect variants: TerminationSignals: sum types with same names not implemented",
+      "error": "make ir: operations: path \"/\": post: requestBody: contents: media: \"application/json\": generate schema: field delay: complex defaults not implemented",
       "cases": [
         {
           "description": "test/nodemon/nodemon-alt-types.json",
+          "valid": true,
+          "outcome": "not_run"
+        },
+        {
+          "description": "test/nodemon/nodemon-env-events.json",
           "valid": true,
           "outcome": "not_run"
         },
@@ -42316,14 +42403,20 @@
       "file": "schemastore/nycrc.json",
       "tier": "schemastore",
       "group": "nycrc",
-      "hash": "46ec4942653e9475a5456adb68106184906c50d4aa756f0c2611ab04520cce01",
-      "generated_at": "2026-12-05T16:43:44Z",
-      "bucket": "pass",
+      "hash": "e4b2cabc17de6871e2d36ed70e4f8f0e9b1dcba1c832c372592f67a8cbf00acf",
+      "generated_at": "2026-12-09T07:12:42Z",
+      "bucket": "generation_error",
+      "error": "make ir: operations: path \"/\": post: requestBody: contents: media: \"application/json\": generate schema: field extension: complex defaults not implemented",
       "cases": [
         {
           "description": "test/nycrc/nycrc.json",
           "valid": true,
-          "outcome": "match"
+          "outcome": "not_run"
+        },
+        {
+          "description": "test/nycrc/thresholds.json",
+          "valid": true,
+          "outcome": "not_run"
         }
       ]
     },
@@ -42753,8 +42846,8 @@
       "file": "schemastore/package.json",
       "tier": "schemastore",
       "group": "JSON schema for NPM package.json files",
-      "hash": "1e0dd5eb3b4f2455c5a282e7f0081f52115230f3fa4ad229dca31a6be26001db",
-      "generated_at": "2026-12-05T16:43:44Z",
+      "hash": "150c08d35bad39b6ba0399ae08d3508d0eca2157057d6ab4ebff381a386eecbd",
+      "generated_at": "2026-12-09T07:12:42Z",
       "bucket": "generation_error",
       "error": "callback: multiple types are not supported: [string, object]",
       "cases": [
@@ -43673,10 +43766,10 @@
       "file": "schemastore/pnpm-workspace.json",
       "tier": "schemastore",
       "group": "pnpm Workspace Specification",
-      "hash": "c242c61f6a02ba902a50c3d45988e30adcc2aa4f9f57f3995a660df2a99f9947",
-      "generated_at": "2026-12-05T16:43:44Z",
+      "hash": "baf87ccab3c9a754c518c72a18ada32fae5633636ddba14b469dc3b5116f7bf2",
+      "generated_at": "2026-12-09T07:12:42Z",
       "bucket": "generation_error",
-      "error": "make ir: operations: path \"/\": post: requestBody: contents: media: \"application/json\": generate schema: field include: pattern schema [0] \"^\\\\.\\\\.?/.*\\\\.(ya?ml)$\": RootIncludePattern0Item: oneOf: oneOf RootIncludePattern0Item: variant IncludedSettings: no unique fields, unable to parse without discriminator: discriminator inference not implemented",
+      "error": "make ir: operations: path \"/\": post: requestBody: contents: media: \"application/json\": generate schema: field catalog: RootCatalog: anyOf: complex anyOf not implemented",
       "cases": [
         {
           "description": "test/pnpm-workspace/pnpm-workspace.yaml",
@@ -44024,8 +44117,8 @@
       "file": "schemastore/postcssrc.json",
       "tier": "schemastore",
       "group": "postcssrc",
-      "hash": "36591b0cf43eecc07d512cfc7796e11c76d88c9f42d1b8bc9b32909d4d45496d",
-      "generated_at": "2026-12-05T16:43:44Z",
+      "hash": "4cfc556fcfe96b815e766d2aa0e700958949cd071396565c9506f6fdd9a38488",
+      "generated_at": "2026-12-09T07:12:42Z",
       "bucket": "pass",
       "cases": [
         {
@@ -44045,6 +44138,11 @@
         },
         {
           "description": "test/postcssrc/plugins.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/postcssrc/sourcemap-object.json",
           "valid": true,
           "outcome": "match"
         },
@@ -44204,11 +44302,16 @@
       "file": "schemastore/pre-commit-config.json",
       "tier": "schemastore",
       "group": "JSON schema for .pre-commit-config.yaml",
-      "hash": "780b652ca4035d4fa705b4de39b0f1d6f50c5e8a5b253ba57707b42545977010",
-      "generated_at": "2026-12-05T16:43:44Z",
+      "hash": "290d975fd4c4e2cd98e64b0fd486c72978596735176cc4377d5dfdae5987e7a4",
+      "generated_at": "2026-12-09T07:12:42Z",
       "bucket": "generation_error",
       "error": "parse spec: at 1:1: parse components: schemas: \"Root\": resolve \"#/components/schemas/Root\": property \"default_stages\": $ref: resolve \"pre-commit-hooks.json#/definitions/stages\": get \"jsonschema://dummy/pre-commit-hooks.json\": unsupported scheme \"jsonschema\"",
       "cases": [
+        {
+          "description": "test/pre-commit-config/hook-serial-and-fail-fast.yaml",
+          "valid": true,
+          "outcome": "not_run"
+        },
         {
           "description": "test/pre-commit-config/pre-commit-config-test.json",
           "valid": true,
@@ -46999,11 +47102,16 @@
       "file": "schemastore/semantic-release.json",
       "tier": "schemastore",
       "group": "semantic-release Schema",
-      "hash": "a691bf1bb7fa3244c409f3147dcb1d803279622c9ae68b3a60792c5f7c2dc731",
-      "generated_at": "2026-12-05T16:43:44Z",
+      "hash": "a7637c9ca2d800e6ce121d843934ca51cdad29f39dad336c2a0b4512bb18724b",
+      "generated_at": "2026-12-09T07:12:42Z",
       "bucket": "generation_error",
       "error": "make ir: operations: path \"/\": post: requestBody: contents: media: \"application/json\": generate schema: field branches: complex defaults not implemented",
       "cases": [
+        {
+          "description": "test/semantic-release/channel-false-and-preset.json",
+          "valid": true,
+          "outcome": "not_run"
+        },
         {
           "description": "test/semantic-release/example1.json",
           "valid": true,

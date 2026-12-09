@@ -6,7 +6,7 @@ shape is out of scope, so bounds, lengths, patterns, `const`, and `oneOf`
 exclusivity sail through. TypeScript adds a runtime type check; Go leans on
 encoding/json's leniency.
 
-_generated 2026-11-30T21:03:28Z_
+_generated 2026-12-09T07:12:52Z_
 
 **232 of 540 standard groups pass (43.0%)**
 
@@ -748,13 +748,13 @@ Per group:
 
 | ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Pass rate |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 510 | 114 | 93 | 5 | 0 | 24 | 15 | 8 | 769 | 66.3% |
+| 511 | 114 | 93 | 4 | 0 | 26 | 15 | 8 | 771 | 66.3% |
 
 ### Per-case match rate
 
 | Matched | Reached run | Rate (reached) | Total cases | Rate (all) |
 |---:|---:|---:|---:|---:|
-| 2579 | 3340 | 77.2% | 3954 | 65.2% |
+| 2579 | 3336 | 77.3% | 3970 | 65.0% |
 
 ### Chart
 
@@ -771,11 +771,11 @@ Per group:
 | schemastore/i* | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | ✅🙈✅✅🙈 |
 | schemastore/j* | 14 | 3 | 0 | 0 | 0 | 2 | 0 | 1 | 20 | ✅🦀✅✅🙈✅✅✅✅✅✅✅✅✅✅✅🤯🦀🙈🙈 |
 | schemastore/k* | 12 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | ✅✅✅✅✅✅✅✅✅✅✅✅🙈 |
-| schemastore/l* | 16 | 4 | 0 | 1 | 0 | 0 | 0 | 0 | 21 | ✅✅✅✅✅✅✅✅✅✅✅🙈✅🙈🙈✅✅🙈✅✅🤪 |
+| schemastore/l* | 17 | 4 | 0 | 1 | 0 | 1 | 0 | 0 | 23 | ✅✅✅✅✅✅✅✅✅✅✅🦀✅🙈✅🙈🙈✅✅🙈✅✅🤪 |
 | schemastore/m* | 32 | 7 | 4 | 0 | 0 | 2 | 1 | 0 | 46 | 🙈🙈🙈🚧✅✅✅✅✅🦀🦀✅🙈🚧✅✅✅🚧✅✅✅✅✅✅✅✅✅✅✅✅🙈✅✅✅✅✅✅✅✅❌🙈🙈✅🚧✅✅ |
 | schemastore/n* | 11 | 1 | 3 | 0 | 0 | 0 | 0 | 0 | 15 | ✅🙈✅🚧✅🚧🚧✅✅✅✅✅✅✅✅ |
 | schemastore/o* | 13 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 15 | ✅✅✅✅✅✅✅✅✅🚧🙈✅✅✅✅ |
-| schemastore/p* | 27 | 8 | 3 | 2 | 0 | 6 | 3 | 0 | 49 | ❌✅✅✅✅🙈✅✅✅✅🦀✅🦀🦀✅✅✅✅✅✅🤪✅🙈🦀✅✅🙈🙈✅❌✅🙈✅✅🙈🤪🚧🚧✅🚧✅🙈🙈✅🦀🦀✅✅❌ |
+| schemastore/p* | 27 | 8 | 3 | 1 | 0 | 7 | 3 | 0 | 49 | ❌✅✅✅✅🙈✅✅✅✅🦀✅🦀🦀✅✅✅✅✅✅🦀✅🙈🦀✅✅🙈🙈✅❌✅🙈✅✅🙈🤪🚧🚧✅🚧✅🙈🙈✅🦀🦀✅✅❌ |
 | schemastore/q* | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 4 | ✅🙈🤯✅ |
 | schemastore/r* | 16 | 3 | 0 | 0 | 0 | 0 | 0 | 1 | 20 | ✅✅✅✅✅✅✅✅✅✅✅🤯🙈✅🙈✅✅🙈✅✅ |
 | schemastore/s* | 44 | 4 | 2 | 0 | 0 | 3 | 3 | 0 | 56 | ✅✅✅🙈✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅❌🦀🦀🦀✅🙈✅✅✅❌✅✅✅🚧✅🙈✅✅✅✅✅✅✅✅🙈✅✅✅✅✅✅🚧❌✅✅✅ |
@@ -786,7 +786,7 @@ Per group:
 | schemastore/x* | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | ✅ |
 | schemastore/y* | 1 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 4 | 🙈🚧✅🙈 |
 | schemastore/z* | 2 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | ✅🙈🙈🙈🙈✅ |
-| **Total** | **510** | **114** | **93** | **5** | **0** | **24** | **15** | **8** | **769** |  |
+| **Total** | **511** | **114** | **93** | **4** | **0** | **26** | **15** | **8** | **771** |  |
 
 ### Failures
 
@@ -835,9 +835,9 @@ Per group:
 - `schemastore/uxp-manifest-5.json::Adobe UXP plug-in manifest (7)` — `IRNoEmptyUnions: Trying to make an empty union - do you have an impossible type in your schema?`
 - `schemastore/vector.json::vector (2019-09)` — `SchemaFalseNotSupported: Schema "false" is not supported at Root#definitions/vector::sinks::nats::config::NatsSinkConfig/properties/jetstream/properties/headers…`
 
-#### 🦀 `compile_fail` (24)
+#### 🦀 `compile_fail` (26)
 
-24 distinct first-line errors; most common:
+26 distinct first-line errors; most common:
 
 - **1×** `g_15911847eb23c9bb.ts(11,5): error TS2411: Property 'options' of type 'Options' is not assignable to 'string' index type 'Target'.`
 - **1×** `g_2077ec92207b4d91.ts(50,5): error TS2411: Property 'id' of type 'unknown' is not assignable to 'string' index type 'Attribute'.`
@@ -858,11 +858,13 @@ Per group:
 - `schemastore/hugo.json::Hugo static site generator config file schema (7)` — `g_b10aa3369c2286dd.ts(643,5): error TS2411: Property '_merge' of type 'MergeType' is not assignable to 'string' index type 'CacheOption'.`
 - `schemastore/jdt.json::JSON schema for JSON Document Transforms (7)` — `g_cd1b4e88ae3f4ef7.ts(14,5): error TS2411: Property '"@jdt.merge"' of type 'PurpleJdtMerge[] | FluffyJdtMerge' is not assignable to 'string' index type 'JSONSch…`
 - `schemastore/jsonld.json::Schema for JSON-LD (7)` — `g_ab09c5717ca7d03c.ts(21,5): error TS2411: Property '"@base"' of type 'string' is not assignable to 'string' index type 'CommonValue'.`
+- `schemastore/lintstagedrc.schema.json::lintstagedrc.schema (7)` — `g_c3d0b77a30f13bc3.ts(16,5): error TS2411: Property 'chunkSize' of type 'string | number | unknown[]' is not assignable to 'string' index type 'string | unknown…`
 - `schemastore/metricshub-connector.json::metricshub-connector (7)` — `g_fc989510d72d3201.ts(815,5): error TS2411: Property 'logical_disk' of type 'LogicalDisk' is not assignable to 'string' index type 'Monitor'.`
 - `schemastore/metricshub.json::metricshub (7)` — `g_26ac47a4fc175b09.ts(124,5): error TS2411: Property '"otel.exporter.otlp.metrics.append_resource_attributes"' of type 'boolean' is not assignable to 'string' i…`
 - `schemastore/partial-pixi.json::'[tool.pixi]' for 'pyproject.toml' (7)` — `g_dcb5fb6ce91c3ca0.ts(161,5): error TS2411: Property 'extras' of type 'string | string[] | ExtrasPinSubpackageSpec' is not assignable to 'string' index type 'st…`
 - `schemastore/pdm.json::JSON schema for PDM Python package manager configuration. https://pdm-project.org/latest/reference/configuration/ (7)` — `g_99eb80ddd64b516a.ts(55,5): error TS2411: Property 'ignore_stored_index' of type 'boolean' is not assignable to 'string' index type 'PypiDef'.`
 - `schemastore/pep-723.json::pep-723 (7)` — `g_9f11169630f670af.ts(37,5): error TS2411: Property 'uv' of type 'CombinedOptions' is not assignable to 'string' index type '{ [key: string]: unknown; }'.`
+- `schemastore/pnpm-workspace.json::pnpm Workspace Specification (7)` — `g_c2233be9facc224d.ts(1218,5): error TS2411: Property 'entries' of type 'string | { [key: string]: string; }' is not assignable to 'string' index type 'string'.`
 - `schemastore/popxf-corr-1.0.json::popxf-corr-1.0 (7)` — `g_2b9cb52aa8e907b7.ts(11,5): error TS2411: Property '$schema' of type '"https://json.schemastore.org/popxf-corr-1.0.json"' is not assignable to 'string' index t…`
 - `schemastore/pull-request-labeler-5.json::Pull Request Labeler (7)` — `g_7b7ca2992a43ad1e.ts(14,5): error TS2411: Property '"changed-files-labels-limit"' of type 'string | number' is not assignable to 'string' index type 'Label[]'.`
 - `schemastore/pull-request-labeler.json::Pull Request Labeler (7)` — `g_a3bc9b9847f72049.ts(14,5): error TS2411: Property '"changed-files-labels-limit"' of type 'string | number' is not assignable to 'string' index type 'Label[]'.`
@@ -872,14 +874,12 @@ Per group:
 - `schemastore/tfpowershell-resource.json::Terraform PowerShell provider resource manifest (7)` — `g_2077ec92207b4d91.ts(50,5): error TS2411: Property 'id' of type 'unknown' is not assignable to 'string' index type 'Attribute'.`
 - `schemastore/tox.json::tox configuration (7)` — `g_c6110dc81a5adcaa.ts(177,5): error TS2411: Property 'default' of type 'string | (string | SubsReplaceEnv)[] | PurpleFactorDict' is not assignable to 'string' i…`
 
-#### 🤪 `mixed` (5)
+#### 🤪 `mixed` (4)
 
 - `schemastore/github-action.json::github-action (7)` — `test/github-action/composite-run-steps.json: Invalid value for key "inputs" on Root. Expected an optional object but got {"who-to-greet":{"default":"World","des…`
   - cases: test/github-action/composite-run-steps.json (rejected), test/github-action/docker.json (rejected), test/github-action/javascript.json (rejected), negative_test/github-action/composite-output-missing-value.json (accepted), negative_test/github-action/javascript-output-with-value.json (accepted)
 - `schemastore/luaurc.json::luaurc (7)` — `test/luaurc/luaurc.json: Invalid value for key "aliases" on Root. Expected an optional object but got {"packages":"./packages"}`
   - cases: test/luaurc/luaurc.json (rejected), negative_test/luaurc/invalid-global.json (accepted)
-- `schemastore/pnpm-workspace.json::pnpm Workspace Specification (7)` — `test/pnpm-workspace/pnpm-workspace.yaml: Invalid value for key "include" on Root. Expected an optional object but got {"../pnpm-settings.yml":"*","./config/rele…`
-  - cases: test/pnpm-workspace/pnpm-workspace.yaml (rejected), negative_test/pnpm-workspace/virtual-store-type-env-empty.yaml (accepted), negative_test/pnpm-workspace/virtual-store-type-env-unbraced.yaml (accepted), negative_test/pnpm-workspace/virtual-store-type-unknown.yaml (accepted)
 - `schemastore/prometheus.json::Prometheus (7)` — `test/prometheus/prometheus.json: Cannot read properties of null (reading 'literal')`
   - cases: test/prometheus/prometheus.json (rejected), negative_test/prometheus/retention-percentage-negative.yaml (accepted), negative_test/prometheus/retention-percentage-over-max.yaml (accepted)
 - `schemastore/vhwdebugger-binding-schema.json::Vector CANoe Hardware Debugger Binding Configuration Schema (7)` — `test/vhwdebugger-binding-schema/success.1.0.vhwdebugger-binding.yaml: Invalid value for key "DefaultValues" on DebuggerConfigurations. Expected boolean but got …`

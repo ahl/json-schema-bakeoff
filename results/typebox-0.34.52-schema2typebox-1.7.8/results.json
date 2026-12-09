@@ -6,7 +6,7 @@
   "kind": "generator",
   "generator": "typebox",
   "homepage": "https://github.com/sinclairzx81/typebox",
-  "generated_at": "2026-11-30T20:42:29Z",
+  "generated_at": "2026-12-09T07:13:00Z",
   "groups": [
     {
       "id": "additionalProperties.json::additionalProperties being false does not allow other properties",
@@ -26687,8 +26687,8 @@
       "file": "schemastore/ava.json",
       "tier": "schemastore",
       "group": "AVA Config Schema",
-      "hash": "6b0d9198aa794c3508644c8ec2ccafebbe160cb9cf6df5ee7a955222d215aa36",
-      "generated_at": "2026-11-30T20:42:29Z",
+      "hash": "ad51a30624b45b4b75e9849b3b913c93266c19372f9292d76cd29944ceb853d1",
+      "generated_at": "2026-12-09T07:13:00Z",
       "bucket": "pass",
       "cases": [
         {
@@ -26698,6 +26698,11 @@
         },
         {
           "description": "test/ava/require-single-module.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/ava/schema-and-ms-timeout.json",
           "valid": true,
           "outcome": "match"
         },
@@ -29768,10 +29773,10 @@
       "file": "schemastore/clang-tidy.json",
       "tier": "schemastore",
       "group": "clang-tidy",
-      "hash": "7b4f7344faafb69fe3be30032a449340de7daa297b8fb83c5ef166f1cc499881",
-      "generated_at": "2026-11-30T20:42:29Z",
+      "hash": "5f10bad6b377b7bc554454390efc196ce72f85bbcfc5f217e7bcff8e305993c3",
+      "generated_at": "2026-12-09T07:13:00Z",
       "bucket": "compile_fail",
-      "error": "g_453b02e103063594.ts(157,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.",
+      "error": "g_7269b275c71513b9.ts(184,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.",
       "cases": [
         {
           "description": "test/clang-tidy/clang-tidy-grpc.yaml",
@@ -29780,6 +29785,11 @@
         },
         {
           "description": "test/clang-tidy/dump-clang-tidy.yaml",
+          "valid": true,
+          "outcome": "not_run"
+        },
+        {
+          "description": "test/clang-tidy/removed-args-and-custom-checks.yaml",
           "valid": true,
           "outcome": "not_run"
         }
@@ -30989,11 +30999,16 @@
       "file": "schemastore/commitlintrc.json",
       "tier": "schemastore",
       "group": "commitlintrc",
-      "hash": "89a11f74f2082a9a6cc7ffb8c9d1ef4d56db9b1feed12d92b3650f3372603941",
-      "generated_at": "2026-11-30T20:42:29Z",
+      "hash": "5b425732c71c37637fb3a69ed4e121b718ca6f5f2d1f3a625a435dd45aef633d",
+      "generated_at": "2026-12-09T07:13:00Z",
       "bucket": "generation_error",
-      "error": "Error: Unsupported schema. Did not match any type of the parsers. Schema was: {\"$id\":\"https://json.schemastore.org/commitlintrc.json\",\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"definitions\":{\"rule\":{\"oneOf\":[{\"additionalItems\":false,\"description\":\"A rule\",\"items\":[{\"description\":\"Level: 0 disables the rule. For 1 it will be considered a warning, for 2 an error\",\"enum\":[0,1,2],\"type\":\"number\"},{\"description\":\"Applicable: always|never: never inverts the rule\",\"enum\":[\"always\",\"never\"],\"type\":\"string\"},{\"description\":\"Value: the value for this rule\"}],\"maxItems\":3,\"minItems\":1,\"type\":\"array\"}]}},\"properties\":{\"defaultIgnores\":{\"description\":\"Whether commitlint uses the default ignore rules\",\"type\":\"boolean\"},\"extends\":{\"description\":\"Resolvable ids to commitlint configurations to extend\",\"oneOf\":[{\"items\":{\"type\":\"string\"},\"type\":\"array\"},{\"type\":\"string\"}]},\"formatter\":{\"description\":\"Resolvable id to package, from node_modules, which formats the output\",\"type\":\"string\"},\"helpUrl\":{\"description\":\"Custom URL to show upon failure\",\"type\":\"string\"},\"ignores\":{\"description\":\"Additional commits to ignore, defined by ignore matchers\",\"items\":{},\"type\":\"array\"},\"parserPreset\":{\"description\":\"Resolvable id to conventional-changelog parser preset to import and use\",\"oneOf\":[{\"type\":\"string\"},{\"additionalProperties\":false,\"properties\":{\"name\":{\"type\":\"string\"},\"parserOpts\":{},\"path\":{\"type\":\"string\"}},\"type\":\"object\"}]},\"plugins\":{\"description\":\"Resolvable ids of commitlint plugins from node_modules\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"rules\":{\"additionalProperties\":{\"oneOf\":[{\"additionalItems\":false,\"description\":\"A rule\",\"items\":[{\"description\":\"Level: 0 disables the rule. For 1 it will be considered a warning, for 2 an error\",\"enum\":[0,1,2],\"type\":\"number\"},{\"description\":\"Applicable: always|never: never inverts the rule\",\"enum\":[\"always\",\"never\"],\"type\":\"string\"},{\"description\":\"Value: the value for this rule\"}],\"maxItems\":3,\"minItems\":1,\"type\":\"array\"}]},\"description\":\"Rules to check against\",\"propertyNames\":{\"type\":\"string\"},\"type\":\"object\"}}}",
+      "error": "Error: Unsupported schema. Did not match any type of the parsers. Schema was: {\"$id\":\"https://json.schemastore.org/commitlintrc.json\",\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"definitions\":{\"rule\":{\"oneOf\":[{\"additionalItems\":false,\"description\":\"A rule\",\"items\":[{\"description\":\"Level: 0 disables the rule. For 1 it will be considered a warning, for 2 an error\",\"enum\":[0,1,2],\"type\":\"number\"},{\"description\":\"Applicable: always|never: never inverts the rule\",\"enum\":[\"always\",\"never\"],\"type\":\"string\"},{\"description\":\"Value: the value for this rule\"}],\"maxItems\":3,\"minItems\":1,\"type\":\"array\"}]}},\"properties\":{\"$schema\":{\"type\":\"string\"},\"defaultIgnores\":{\"description\":\"Whether commitlint uses the default ignore rules\",\"type\":\"boolean\"},\"extends\":{\"description\":\"Resolvable ids to commitlint configurations to extend\",\"oneOf\":[{\"items\":{\"type\":\"string\"},\"type\":\"array\"},{\"type\":\"string\"}]},\"formatter\":{\"description\":\"Resolvable id to package, from node_modules, which formats the output\",\"type\":\"string\"},\"helpUrl\":{\"description\":\"Custom URL to show upon failure\",\"type\":\"string\"},\"ignores\":{\"description\":\"Additional commits to ignore, defined by ignore matchers\",\"items\":{},\"type\":\"array\"},\"parserPreset\":{\"description\":\"Resolvable id to conventional-changelog parser preset to import and use\",\"oneOf\":[{\"type\":\"string\"},{\"additionalProperties\":false,\"properties\":{\"name\":{\"type\":\"string\"},\"parser\":{},\"parserOpts\":{},\"path\":{\"type\":\"string\"},\"presetConfig\":{}},\"type\":\"object\"}]},\"plugins\":{\"description\":\"Resolvable ids or inline plugin objects for commitlint plugins\",\"items\":{\"oneOf\":[{\"type\":\"string\"},{\"properties\":{\"rules\":{\"type\":\"object\"}},\"required\":[\"rules\"],\"type\":\"object\"}]},\"type\":\"array\"},\"prompt\":{\"description\":\"Interactive prompt configuration used by @commitlint/prompt and @commitlint/cz-commitlint\",\"properties\":{\"messages\":{\"additionalProperties\":{\"type\":\"string\"},\"type\":\"object\"},\"questions\":{\"additionalProperties\":{\"properties\":{\"description\":{\"type\":\"string\"},\"emojiInHeader\":{\"type\":\"boolean\"},\"enum\":{\"additionalProperties\":{\"properties\":{\"description\":{\"type\":\"string\"},\"emoji\":{\"type\":\"string\"},\"title\":{\"type\":\"string\"}},\"type\":\"object\"},\"type\":\"object\"},\"messages\":{\"additionalProperties\":{\"type\":\"string\"},\"type\":\"object\"}},\"type\":\"object\"},\"type\":\"object\"},\"settings\":{\"properties\":{\"enableMultipleScopes\":{\"type\":\"boolean\"},\"scopeEnumSeparator\":{\"type\":\"string\"},\"useExclamationMark\":{\"type\":\"boolean\"}},\"type\":\"object\"}},\"type\":\"object\"},\"rules\":{\"additionalProperties\":{\"oneOf\":[{\"additionalItems\":false,\"description\":\"A rule\",\"items\":[{\"description\":\"Level: 0 disables the rule. For 1 it will be considered a warning, for 2 an error\",\"enum\":[0,1,2],\"type\":\"number\"},{\"description\":\"Applicable: always|never: never inverts the rule\",\"enum\":[\"always\",\"never\"],\"type\":\"string\"},{\"description\":\"Value: the value for this rule\"}],\"maxItems\":3,\"minItems\":1,\"type\":\"array\"}]},\"description\":\"Rules to check against\",\"propertyNames\":{\"type\":\"string\"},\"type\":\"object\"}}}",
       "cases": [
+        {
+          "description": "test/commitlintrc/commitlintrc-preset-prompt.json",
+          "valid": true,
+          "outcome": "not_run"
+        },
         {
           "description": "test/commitlintrc/commitlintrc-test.json",
           "valid": true,
@@ -33450,8 +33465,8 @@
       "file": "schemastore/docker-bake.json",
       "tier": "schemastore",
       "group": "Docker Bake JSON Schema",
-      "hash": "304b0aba1401e827e48452869dc3797be7be9f461f094cde369620b58eab01f6",
-      "generated_at": "2026-11-30T20:42:29Z",
+      "hash": "f223199f2c42f583180baaad57de27b97c91f0523cc75b32717ebd17baceb382",
+      "generated_at": "2026-12-09T07:13:00Z",
       "bucket": "pass",
       "cases": [
         {
@@ -33466,6 +33481,11 @@
         },
         {
           "description": "test/docker-bake/target-attributes.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/docker-bake/variables.json",
           "valid": true,
           "outcome": "match"
         },
@@ -33933,20 +33953,27 @@
       "file": "schemastore/drupal-services.json",
       "tier": "schemastore",
       "group": "JSON schema for Drupal services file",
-      "hash": "ef7656b6b8514205832e6030874903ac51f22f6f6029603bc296741786d0ae51",
-      "generated_at": "2026-11-30T20:42:29Z",
-      "bucket": "pass",
+      "hash": "f2260415b396a42271279caeaf0bd7429f07e919e7d369f6629331ae9ff77c41",
+      "generated_at": "2026-12-09T07:13:00Z",
+      "bucket": "mixed",
+      "error": "test/drupal-services/drupal-services.yml: Expected kind 'ExtendedOneOf' at /services/example.with_module_handler",
       "cases": [
         {
           "description": "test/drupal-services/drupal-services.yml",
           "valid": true,
-          "outcome": "match"
+          "outcome": "false_reject",
+          "error": "Expected kind 'ExtendedOneOf' at /services/example.with_module_handler"
         },
         {
           "description": "negative_test/drupal-services/drupal-services-alias.yml",
           "valid": false,
           "outcome": "match",
           "error": "Expected kind 'ExtendedOneOf' at /services/Drupal\\Example\\WithModuleHandler"
+        },
+        {
+          "description": "negative_test/drupal-services/drupal-services-arguments.yml",
+          "valid": false,
+          "outcome": "false_accept"
         },
         {
           "description": "negative_test/drupal-services/drupal-services-autoconfigure.yml",
@@ -36634,10 +36661,15 @@
       "file": "schemastore/github-discussion.json",
       "tier": "schemastore",
       "group": "github-discussion",
-      "hash": "524a9461e078fc356d61df2da5c9f16155c6b8e5b50db7545e9d3e0aa5508379",
-      "generated_at": "2026-11-30T20:42:29Z",
+      "hash": "9cb2438011dd96a83e1d3c992459c6450beae7cedf9eab13a570c7ad32d758bf",
+      "generated_at": "2026-12-09T07:13:00Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/github-discussion/dropdown-multiple.yaml",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/github-discussion/test.yaml",
           "valid": true,
@@ -40079,6 +40111,23 @@
       ]
     },
     {
+      "id": "schemastore/lerna.json::A JSON schema for lerna.json files",
+      "draft": "draft7",
+      "file": "schemastore/lerna.json",
+      "tier": "schemastore",
+      "group": "A JSON schema for lerna.json files",
+      "hash": "79b584e049560a5809d8fd2843d6413bc46eeac0689dc3537bdb268148e340ec",
+      "generated_at": "2026-12-09T07:13:00Z",
+      "bucket": "pass",
+      "cases": [
+        {
+          "description": "test/lerna/lerna.json",
+          "valid": true,
+          "outcome": "match"
+        }
+      ]
+    },
+    {
       "id": "schemastore/lgtm.json::lgtm",
       "draft": "draft7",
       "file": "schemastore/lgtm.json",
@@ -40209,6 +40258,29 @@
           "description": "test/linkinator-config/skip-array-config.json",
           "valid": true,
           "outcome": "match"
+        }
+      ]
+    },
+    {
+      "id": "schemastore/lintstagedrc.schema.json::lintstagedrc.schema",
+      "draft": "draft7",
+      "file": "schemastore/lintstagedrc.schema.json",
+      "tier": "schemastore",
+      "group": "lintstagedrc.schema",
+      "hash": "e5978a305b1113105e17ba1f8d95a6c2fed089c1a5fbd416ca1b4ea9b54fc6ae",
+      "generated_at": "2026-12-09T07:13:00Z",
+      "bucket": "generation_error",
+      "error": "Error: Unsupported schema. Did not match any type of the parsers. Schema was: {\"additionalProperties\":false,\"properties\":{\"$schema\":{\"type\":\"string\"},\"chunkSize\":{\"description\":\"Max allowed chunk size based on number of files for glob pattern. This option is only applicable on Windows based systems to avoid command length limitations\",\"minimum\":1,\"type\":\"number\"},\"concurrent\":{\"anyOf\":[{\"type\":\"boolean\"},{\"minimum\":1,\"type\":\"integer\"}],\"default\":true,\"description\":\"Controls if linters are run simultaneously for each glob pattern, or limits the maximum number of concurrent tasks.\"},\"globOptions\":{\"description\":\"micromatch options to customize how glob patterns match files.\",\"additionalProperties\":false,\"properties\":{\"dot\":{\"default\":true,\"type\":\"boolean\"},\"matchBase\":{\"default\":true,\"type\":\"boolean\"}},\"type\":\"object\"},\"ignore\":{\"default\":[\"**/docs/**/*.js\"],\"description\":\"array of glob patterns to entirely ignore from any task.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"linters\":{\"description\":\"keys (String) are glob patterns, values (Array<String> | String) are commands to execute.\",\"additionalProperties\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"array\"}]},\"type\":\"object\"},\"relative\":{\"default\":false,\"description\":\"If true it will give the relative path from your package.json directory to your linter arguments.\",\"type\":\"boolean\"},\"renderer\":{\"anyOf\":[{\"enum\":[\"update\",\"verbose\",\"default\",\"simple\",\"silent\",\"test\"],\"type\":\"string\"},{\"type\":\"string\"}],\"default\":\"update\"},\"subTaskConcurrency\":{\"default\":1,\"description\":\"Controls concurrency for processing chunks generated for each linter. This option is only applicable on Windows. Execution is not concurrent by default.\",\"minimum\":1,\"type\":\"integer\"}}}",
+      "cases": [
+        {
+          "description": "test/lintstagedrc.schema/advanced.json",
+          "valid": true,
+          "outcome": "not_run"
+        },
+        {
+          "description": "test/lintstagedrc.schema/basic.json",
+          "valid": true,
+          "outcome": "not_run"
         }
       ]
     },
@@ -41144,10 +41216,15 @@
       "file": "schemastore/markdown-link-check.json",
       "tier": "schemastore",
       "group": "markdown-link-check",
-      "hash": "82bed7b35bd34c3836d40e3ed089fa54e52a4c447c3e6805e517a982d3aeb271",
-      "generated_at": "2026-11-30T20:42:29Z",
+      "hash": "5d0b4f556ce550c74791a93235161e2b612e47bc64f401defabc401bd57957aa",
+      "generated_at": "2026-12-09T07:13:00Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/markdown-link-check/global-and-options.json",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/markdown-link-check/markdown-link-check.json",
           "valid": true,
@@ -41958,10 +42035,10 @@
       "file": "schemastore/mocharc.json",
       "tier": "schemastore",
       "group": "Mocha JS Configuration File Schema",
-      "hash": "fc27aed1e3c09a8b8d8d00778a958095f978075ccfda8b8c2cc9a395b7051747",
-      "generated_at": "2026-11-30T20:42:29Z",
+      "hash": "f8f01da8cf3a7504a7c09523bfcb15628e17787b9e510d316cb8949f6c7f0817",
+      "generated_at": "2026-12-09T07:13:00Z",
       "bucket": "compile_fail",
-      "error": "g_8aa2088a8234d9f9.ts(117,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.",
+      "error": "g_0d75bb8e3b47c317.ts(170,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.",
       "cases": [
         {
           "description": "test/mocharc/mocha-12-options.json",
@@ -41970,6 +42047,11 @@
         },
         {
           "description": "test/mocharc/mocha-timeout-disabled.json",
+          "valid": true,
+          "outcome": "not_run"
+        },
+        {
+          "description": "test/mocharc/mocharc-aliases.json",
           "valid": true,
           "outcome": "not_run"
         },
@@ -42614,12 +42696,17 @@
       "file": "schemastore/nodemon.json",
       "tier": "schemastore",
       "group": "JSON Schema for Nodemon Config",
-      "hash": "75b48c01774fc5bcd5b5f0b00426286c35740e919c633705628b61ea4aed2b04",
-      "generated_at": "2026-11-30T20:42:29Z",
+      "hash": "f3a612005c13be985f5867bd33824b11fdea23b20e20da9e59fbc323eb22ad66",
+      "generated_at": "2026-12-09T07:13:00Z",
       "bucket": "pass",
       "cases": [
         {
           "description": "test/nodemon/nodemon-alt-types.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/nodemon/nodemon-env-events.json",
           "valid": true,
           "outcome": "match"
         },
@@ -42722,12 +42809,17 @@
       "file": "schemastore/nycrc.json",
       "tier": "schemastore",
       "group": "nycrc",
-      "hash": "e3f0fe31bd0dbc67bfdcc134f6b098773c0b30fe8aa1aef826215efc6d1f830d",
-      "generated_at": "2026-11-30T20:42:29Z",
+      "hash": "312ef392ee8600cb2121c3ce30b70b6028bcea93fa12dc5c7a5e622a00e60c78",
+      "generated_at": "2026-12-09T07:13:00Z",
       "bucket": "pass",
       "cases": [
         {
           "description": "test/nycrc/nycrc.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/nycrc/thresholds.json",
           "valid": true,
           "outcome": "match"
         }
@@ -43160,8 +43252,8 @@
       "file": "schemastore/package.json",
       "tier": "schemastore",
       "group": "JSON schema for NPM package.json files",
-      "hash": "f7a530924b4fcef2f5c7bf5742e2a2cbc30e33f0cec3d6b6ecdee75627367a58",
-      "generated_at": "2026-11-30T20:42:29Z",
+      "hash": "f2d95f5e37d118e3bb16506f256810927182800e6b735d4ecfa7b54044c3e074",
+      "generated_at": "2026-12-09T07:13:00Z",
       "bucket": "generation_error",
       "error": "ResolverError: Error reading \"<repo>/generators/typebox/ava.json\": the bakeoff forbids filesystem access",
       "cases": [
@@ -44067,10 +44159,10 @@
       "file": "schemastore/pnpm-workspace.json",
       "tier": "schemastore",
       "group": "pnpm Workspace Specification",
-      "hash": "f841c165514282c5b6e1473e43036da6b2854488bd5ff4901093d8f4d2e81030",
-      "generated_at": "2026-11-30T20:42:29Z",
+      "hash": "fb22f35330cd098fb96228707b4daa999ad90c868ebd8dd4708c4c9bc0be2d70",
+      "generated_at": "2026-12-09T07:13:00Z",
       "bucket": "compile_fail",
-      "error": "g_c45100fbf76336bd.ts(1126,42): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.\ng_c45100fbf76336bd.ts(1181,42): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.",
+      "error": "g_087f8b323f5b7fa2.ts(1164,42): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.\ng_087f8b323f5b7fa2.ts(1219,42): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.",
       "cases": [
         {
           "description": "test/pnpm-workspace/pnpm-workspace.yaml",
@@ -44418,16 +44510,14 @@
       "file": "schemastore/postcssrc.json",
       "tier": "schemastore",
       "group": "postcssrc",
-      "hash": "e0a2dcf888f8703be95a7c79c78f2aab1e0df72877f1405a6a6af46ec99a148b",
-      "generated_at": "2026-11-30T20:42:29Z",
-      "bucket": "false_reject",
-      "error": "test/postcssrc/full.json: Expected kind 'ExtendedOneOf' at /plugins",
+      "hash": "669cb93497da67db1ff564e91f1223194c96507d5ec47d2152a12d86fdc639bb",
+      "generated_at": "2026-12-09T07:13:00Z",
+      "bucket": "pass",
       "cases": [
         {
           "description": "test/postcssrc/full.json",
           "valid": true,
-          "outcome": "false_reject",
-          "error": "Expected kind 'ExtendedOneOf' at /plugins"
+          "outcome": "match"
         },
         {
           "description": "test/postcssrc/map.json",
@@ -44442,8 +44532,12 @@
         {
           "description": "test/postcssrc/plugins.json",
           "valid": true,
-          "outcome": "false_reject",
-          "error": "Expected kind 'ExtendedOneOf' at /plugins"
+          "outcome": "match"
+        },
+        {
+          "description": "test/postcssrc/sourcemap-object.json",
+          "valid": true,
+          "outcome": "match"
         },
         {
           "description": "test/postcssrc/stringifier.json",
@@ -44598,11 +44692,16 @@
       "file": "schemastore/pre-commit-config.json",
       "tier": "schemastore",
       "group": "JSON schema for .pre-commit-config.yaml",
-      "hash": "5d29ccf895b18b0f1e9b66d1cebcb034a119078414c10420b8e0044179eaa5fb",
-      "generated_at": "2026-11-30T20:42:29Z",
+      "hash": "bf735e3c4a7b5d34dcba2f10cbdc784bae46cfc6bd7232d1e44eb56629f65fd1",
+      "generated_at": "2026-12-09T07:13:00Z",
       "bucket": "generation_error",
       "error": "ResolverError: Error reading \"<repo>/generators/typebox/pre-commit-hooks.json\": the bakeoff forbids filesystem access",
       "cases": [
+        {
+          "description": "test/pre-commit-config/hook-serial-and-fail-fast.yaml",
+          "valid": true,
+          "outcome": "not_run"
+        },
         {
           "description": "test/pre-commit-config/pre-commit-config-test.json",
           "valid": true,
@@ -47414,11 +47513,16 @@
       "file": "schemastore/semantic-release.json",
       "tier": "schemastore",
       "group": "semantic-release Schema",
-      "hash": "13090d77182372badcb7c40290e2e251b91a0942d0677dcec486b5af68eada98",
-      "generated_at": "2026-11-30T20:42:29Z",
+      "hash": "87330919cfd233555e832bf8b6c77d4c136d52d063a831227f36cedfcbd579cc",
+      "generated_at": "2026-12-09T07:13:00Z",
       "bucket": "compile_fail",
-      "error": "g_d852018eaa23c4df.ts(112,40): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.",
+      "error": "g_a6dc175526062cd9.ts(126,40): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.",
       "cases": [
+        {
+          "description": "test/semantic-release/channel-false-and-preset.json",
+          "valid": true,
+          "outcome": "not_run"
+        },
         {
           "description": "test/semantic-release/example1.json",
           "valid": true,

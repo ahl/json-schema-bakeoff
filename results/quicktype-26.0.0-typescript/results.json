@@ -6,7 +6,7 @@
   "kind": "generator",
   "generator": "quicktype",
   "homepage": "https://quicktype.io",
-  "generated_at": "2026-11-30T21:03:28Z",
+  "generated_at": "2026-12-09T07:12:52Z",
   "groups": [
     {
       "id": "additionalProperties.json::additionalProperties being false does not allow other properties",
@@ -26706,8 +26706,8 @@
       "file": "schemastore/ava.json",
       "tier": "schemastore",
       "group": "AVA Config Schema",
-      "hash": "e3288d2152a756a91c8f9bf83b59d9984f9175ab0469e0a857164420f3577222",
-      "generated_at": "2026-11-30T21:03:28Z",
+      "hash": "73b63fcb5e4a1f05bef6fc2376954d25cccb5028a452a3da78d33215ef55dad2",
+      "generated_at": "2026-12-09T07:12:52Z",
       "bucket": "false_accept",
       "error": "accepted `negative_test/ava/concurrency-negative.json` though valid: false",
       "cases": [
@@ -26718,6 +26718,11 @@
         },
         {
           "description": "test/ava/require-single-module.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/ava/schema-and-ms-timeout.json",
           "valid": true,
           "outcome": "match"
         },
@@ -29809,8 +29814,8 @@
       "file": "schemastore/clang-tidy.json",
       "tier": "schemastore",
       "group": "clang-tidy",
-      "hash": "4b6079e6f868580f5c233349d01f38400f71512e3470ea23b166f8ed49a4e464",
-      "generated_at": "2026-11-30T21:03:28Z",
+      "hash": "6e5f7933f68a62bd98b0be330922d44444c388c3a939288ed7d3d5a3c4e94795",
+      "generated_at": "2026-12-09T07:12:52Z",
       "bucket": "pass",
       "cases": [
         {
@@ -29820,6 +29825,11 @@
         },
         {
           "description": "test/clang-tidy/dump-clang-tidy.yaml",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/clang-tidy/removed-args-and-custom-checks.yaml",
           "valid": true,
           "outcome": "match"
         }
@@ -31039,10 +31049,15 @@
       "file": "schemastore/commitlintrc.json",
       "tier": "schemastore",
       "group": "commitlintrc",
-      "hash": "af8a13217c4561ca718b299f382c233c35a5cb8f9e4256789efccdcc760a2258",
-      "generated_at": "2026-11-30T21:03:28Z",
+      "hash": "8bc0cf3c1fe74130d28a051431589cd40536f0965b228a52bb46d20dc87237ef",
+      "generated_at": "2026-12-09T07:12:52Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/commitlintrc/commitlintrc-preset-prompt.json",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/commitlintrc/commitlintrc-test.json",
           "valid": true,
@@ -33556,8 +33571,8 @@
       "file": "schemastore/docker-bake.json",
       "tier": "schemastore",
       "group": "Docker Bake JSON Schema",
-      "hash": "99e2bc383e046904e738424e108df61c9cdf0650266d08fe5d4d447d628cfc0f",
-      "generated_at": "2026-11-30T21:03:28Z",
+      "hash": "b1a033aed104f0e2203bc31c4f249e4fa095c53cf509f398cf138a7a23751781",
+      "generated_at": "2026-12-09T07:12:52Z",
       "bucket": "pass",
       "cases": [
         {
@@ -33572,6 +33587,11 @@
         },
         {
           "description": "test/docker-bake/target-attributes.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/docker-bake/variables.json",
           "valid": true,
           "outcome": "match"
         },
@@ -34035,8 +34055,8 @@
       "file": "schemastore/drupal-services.json",
       "tier": "schemastore",
       "group": "JSON schema for Drupal services file",
-      "hash": "483ca9b8761b594d01ffd673331ee50932fb352b5aa4981ac0ddb4df5c3dbc1b",
-      "generated_at": "2026-11-30T21:03:28Z",
+      "hash": "15dbd425bef169152ac1c4a216897f47f5073a931f8b77d59328583f9e3e1485",
+      "generated_at": "2026-12-09T07:12:52Z",
       "bucket": "false_accept",
       "error": "accepted `negative_test/drupal-services/drupal-services-alias.yml` though valid: false",
       "cases": [
@@ -34049,6 +34069,12 @@
           "description": "negative_test/drupal-services/drupal-services-alias.yml",
           "valid": false,
           "outcome": "false_accept"
+        },
+        {
+          "description": "negative_test/drupal-services/drupal-services-arguments.yml",
+          "valid": false,
+          "outcome": "match",
+          "error": "Invalid value for key \"services\" on Root. Expected an optional object but got {\"test.negative.arguments_string\":{\"arguments\":\"@module_handler\",\"class\":\"Drupal\\\\test\\\\Invalid\"}}"
         },
         {
           "description": "negative_test/drupal-services/drupal-services-autoconfigure.yml",
@@ -36742,10 +36768,15 @@
       "file": "schemastore/github-discussion.json",
       "tier": "schemastore",
       "group": "github-discussion",
-      "hash": "57952f9acee555c3c61fdf740832dc143b66b5375d53c015d6daf28bc9a9c640",
-      "generated_at": "2026-11-30T21:03:28Z",
+      "hash": "f3c3ff3738bb1a1e9ea7983c5d25f859fa51c5ccfd6f9793e57c4abb862172fb",
+      "generated_at": "2026-12-09T07:12:52Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/github-discussion/dropdown-multiple.yaml",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/github-discussion/test.yaml",
           "valid": true,
@@ -40194,6 +40225,23 @@
       ]
     },
     {
+      "id": "schemastore/lerna.json::A JSON schema for lerna.json files",
+      "draft": "draft7",
+      "file": "schemastore/lerna.json",
+      "tier": "schemastore",
+      "group": "A JSON schema for lerna.json files",
+      "hash": "4a8e68cace7f804fc9bb67db6bb894e77fb1183a1569fff56d8271ef801919ba",
+      "generated_at": "2026-12-09T07:12:52Z",
+      "bucket": "pass",
+      "cases": [
+        {
+          "description": "test/lerna/lerna.json",
+          "valid": true,
+          "outcome": "match"
+        }
+      ]
+    },
+    {
       "id": "schemastore/lgtm.json::lgtm",
       "draft": "draft7",
       "file": "schemastore/lgtm.json",
@@ -40323,6 +40371,29 @@
           "description": "test/linkinator-config/skip-array-config.json",
           "valid": true,
           "outcome": "match"
+        }
+      ]
+    },
+    {
+      "id": "schemastore/lintstagedrc.schema.json::lintstagedrc.schema",
+      "draft": "draft7",
+      "file": "schemastore/lintstagedrc.schema.json",
+      "tier": "schemastore",
+      "group": "lintstagedrc.schema",
+      "hash": "486aa78b014d5efa92221b5c04f8403a1fa19e3899d15e25cc53ac9f82237eff",
+      "generated_at": "2026-12-09T07:12:52Z",
+      "bucket": "compile_fail",
+      "error": "g_c3d0b77a30f13bc3.ts(16,5): error TS2411: Property 'chunkSize' of type 'string | number | unknown[]' is not assignable to 'string' index type 'string | unknown[]'.\ng_c3d0b77a30f13bc3.ts(21,5): error TS2411: Property 'concurrent' of type 'string | number | boolean | unknown[]' is not assignable to 'string' index type 'string | unknown[]'.\ng_c3d0b77a30f13bc3.ts(25,5): error TS2411: Property 'globOptions' of type 'string | unknown[] | GlobOptions' is not assignable to 'string' index type 'string | unknown[]'.\ng_c3d0b77a30f13bc3.ts(33,5): error TS2411: Property 'linters' of type 'string | unknown[] | { [key: string]: string | unknown[]; }' is not assignable to 'string' index type 'string | unknown[]'.\ng_c3d0b77a30f13bc3.ts(38,5): error TS2411: Property 'relative' of type 'string | boolean | unknown[]' is not assignable to 'string' index type 'string | unknown[]'.\ng_c3d0b77a30f13bc3.ts(44,5): error TS2411: Property 'subTaskConcurrency' of type 'string | number | unknown[]' is not assignable to 'string' index type 'string | unknown[]'.",
+      "cases": [
+        {
+          "description": "test/lintstagedrc.schema/advanced.json",
+          "valid": true,
+          "outcome": "not_run"
+        },
+        {
+          "description": "test/lintstagedrc.schema/basic.json",
+          "valid": true,
+          "outcome": "not_run"
         }
       ]
     },
@@ -41282,10 +41353,15 @@
       "file": "schemastore/markdown-link-check.json",
       "tier": "schemastore",
       "group": "markdown-link-check",
-      "hash": "10b1de100ece9a34b6a7624a44c8cf1e702449daa640ac7d4311ecc23fb6e522",
-      "generated_at": "2026-11-30T21:03:28Z",
+      "hash": "3dfa101a296ea014e7c4fe01fcaf8c2d16da742f6649227c532a29711fcdc3c9",
+      "generated_at": "2026-12-09T07:12:52Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/markdown-link-check/global-and-options.json",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/markdown-link-check/markdown-link-check.json",
           "valid": true,
@@ -42096,8 +42172,8 @@
       "file": "schemastore/mocharc.json",
       "tier": "schemastore",
       "group": "Mocha JS Configuration File Schema",
-      "hash": "a1101b760bf9cc109daa26c00c7498d822b35f671a21b415ca3c9241d08c12ad",
-      "generated_at": "2026-11-30T21:03:28Z",
+      "hash": "1da5878c0be506b8ca7a3000414c529070a29ad68cbf01696c8efc797a69ad79",
+      "generated_at": "2026-12-09T07:12:52Z",
       "bucket": "pass",
       "cases": [
         {
@@ -42107,6 +42183,11 @@
         },
         {
           "description": "test/mocharc/mocha-timeout-disabled.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/mocharc/mocharc-aliases.json",
           "valid": true,
           "outcome": "match"
         },
@@ -42767,12 +42848,17 @@
       "file": "schemastore/nodemon.json",
       "tier": "schemastore",
       "group": "JSON Schema for Nodemon Config",
-      "hash": "33653ef9cee6fdf94c57a107b96e913275da7b4c8e9d749338a246d37c783346",
-      "generated_at": "2026-11-30T21:03:28Z",
+      "hash": "de6f756e8831c699ef543c8c95cd3bca08d5028e5735bfd2c76fdcf3d46de40a",
+      "generated_at": "2026-12-09T07:12:52Z",
       "bucket": "pass",
       "cases": [
         {
           "description": "test/nodemon/nodemon-alt-types.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/nodemon/nodemon-env-events.json",
           "valid": true,
           "outcome": "match"
         },
@@ -42874,12 +42960,17 @@
       "file": "schemastore/nycrc.json",
       "tier": "schemastore",
       "group": "nycrc",
-      "hash": "71f350d1a49180e1a50d36303969f4e42b803318fb8efbfd5ef40c7b4728d704",
-      "generated_at": "2026-11-30T21:03:28Z",
+      "hash": "11b42ef66c58ef29d1795e87c48cb02796e64847a9580a53509dde45e992ff1e",
+      "generated_at": "2026-12-09T07:12:52Z",
       "bucket": "pass",
       "cases": [
         {
           "description": "test/nycrc/nycrc.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/nycrc/thresholds.json",
           "valid": true,
           "outcome": "match"
         }
@@ -43321,8 +43412,8 @@
       "file": "schemastore/package.json",
       "tier": "schemastore",
       "group": "JSON schema for NPM package.json files",
-      "hash": "ab732a667e0cb82228da16dbd4a9f7a9cec3c124e3239e5356a37ad8d2662f17",
-      "generated_at": "2026-11-30T21:03:28Z",
+      "hash": "68d9beb2152e3290a40fd0abbafaaefc9ae75d471a3990fa39e8b945b42712e1",
+      "generated_at": "2026-12-09T07:12:52Z",
       "bucket": "generation_error",
       "error": "IRNoEmptyUnions: Trying to make an empty union - do you have an impossible type in your schema?",
       "cases": [
@@ -44235,108 +44326,100 @@
       "file": "schemastore/pnpm-workspace.json",
       "tier": "schemastore",
       "group": "pnpm Workspace Specification",
-      "hash": "5f2ecd75925df327eb8db7f88f07555ec45dec177f4927d19bd27dbb16e013ec",
-      "generated_at": "2026-11-30T21:03:28Z",
-      "bucket": "mixed",
-      "error": "test/pnpm-workspace/pnpm-workspace.yaml: Invalid value for key \"include\" on Root. Expected an optional object but got {\"../pnpm-settings.yml\":\"*\",\"./config/release.yaml\":[\"nodeLinker\"],\"./pnpm-policy.yaml\":\"*\",\"@example/pnpm-config\":[\"minimumReleaseAge\",\"trustPolicy\"]}",
+      "hash": "7bdeb707cc3171e50b92b2ea4682565e87d17d7729e38ffb0b8e6d8c2c7073d8",
+      "generated_at": "2026-12-09T07:12:52Z",
+      "bucket": "compile_fail",
+      "error": "g_c2233be9facc224d.ts(1218,5): error TS2411: Property 'entries' of type 'string | { [key: string]: string; }' is not assignable to 'string' index type 'string'.",
       "cases": [
         {
           "description": "test/pnpm-workspace/pnpm-workspace.yaml",
           "valid": true,
-          "outcome": "false_reject",
-          "error": "Invalid value for key \"include\" on Root. Expected an optional object but got {\"../pnpm-settings.yml\":\"*\",\"./config/release.yaml\":[\"nodeLinker\"],\"./pnpm-policy.yaml\":\"*\",\"@example/pnpm-config\":[\"minimumReleaseAge\",\"trustPolicy\"]}"
+          "outcome": "not_run"
         },
         {
           "description": "test/pnpm-workspace/pnpm-workspace2.yaml",
           "valid": true,
-          "outcome": "match"
+          "outcome": "not_run"
         },
         {
           "description": "test/pnpm-workspace/pnpm-workspace3.yaml",
           "valid": true,
-          "outcome": "match"
+          "outcome": "not_run"
         },
         {
           "description": "test/pnpm-workspace/pnpm-workspace4.yaml",
           "valid": true,
-          "outcome": "match"
+          "outcome": "not_run"
         },
         {
           "description": "test/pnpm-workspace/pnpm-workspace5.yaml",
           "valid": true,
-          "outcome": "match"
+          "outcome": "not_run"
         },
         {
           "description": "test/pnpm-workspace/virtual-store-type-env-fallback-on-empty.yaml",
           "valid": true,
-          "outcome": "match"
+          "outcome": "not_run"
         },
         {
           "description": "test/pnpm-workspace/virtual-store-type-env-fallback.yaml",
           "valid": true,
-          "outcome": "match"
+          "outcome": "not_run"
         },
         {
           "description": "test/pnpm-workspace/virtual-store-type-env.yaml",
           "valid": true,
-          "outcome": "match"
+          "outcome": "not_run"
         },
         {
           "description": "negative_test/pnpm-workspace/frozen-lockfile-type.yaml",
           "valid": false,
-          "outcome": "match",
-          "error": "Invalid value for key \"frozenLockfile\" on Root. Expected an optional boolean but got \"true\""
+          "outcome": "not_run"
         },
         {
           "description": "negative_test/pnpm-workspace/include-array.yaml",
           "valid": false,
-          "outcome": "match",
-          "error": "Invalid value for key \"include\" on Root. Expected an optional object but got [\"./pnpm-policy.yaml\"]"
+          "outcome": "not_run"
         },
         {
           "description": "negative_test/pnpm-workspace/include-config-dependency-wildcard.yaml",
           "valid": false,
-          "outcome": "match",
-          "error": "Invalid value for key \"include\" on Root. Expected an optional object but got {\"@example/pnpm-config\":\"*\"}"
+          "outcome": "not_run"
         },
         {
           "description": "negative_test/pnpm-workspace/include-delegation-type.yaml",
           "valid": false,
-          "outcome": "match",
-          "error": "Invalid value for key \"include\" on Root. Expected an optional object but got {\"./pnpm-policy.yaml\":\"minimumReleaseAge\"}"
+          "outcome": "not_run"
         },
         {
           "description": "negative_test/pnpm-workspace/lockfile-unknown-key.yaml",
           "valid": false,
-          "outcome": "match",
-          "error": "Invalid value for key \"lockfile\" on Root. Expected an optional object but got {\"foo\":true}"
+          "outcome": "not_run"
         },
         {
           "description": "negative_test/pnpm-workspace/permissions-skills-list-item-type.yaml",
           "valid": false,
-          "outcome": "match",
-          "error": "Invalid value for key \"permissions\" on Root. Expected an optional object but got {\"drizzle-kit\":{\"skills\":[\"guide\",1]}}"
+          "outcome": "not_run"
         },
         {
           "description": "negative_test/pnpm-workspace/permissions-unknown-key.yaml",
           "valid": false,
-          "outcome": "match",
-          "error": "Invalid value for key \"permissions\" on Root. Expected an optional object but got {\"esbuild\":{\"run\":true}}"
+          "outcome": "not_run"
         },
         {
           "description": "negative_test/pnpm-workspace/virtual-store-type-env-empty.yaml",
           "valid": false,
-          "outcome": "false_accept"
+          "outcome": "not_run"
         },
         {
           "description": "negative_test/pnpm-workspace/virtual-store-type-env-unbraced.yaml",
           "valid": false,
-          "outcome": "false_accept"
+          "outcome": "not_run"
         },
         {
           "description": "negative_test/pnpm-workspace/virtual-store-type-unknown.yaml",
           "valid": false,
-          "outcome": "false_accept"
+          "outcome": "not_run"
         }
       ]
     },
@@ -44611,8 +44694,8 @@
       "file": "schemastore/postcssrc.json",
       "tier": "schemastore",
       "group": "postcssrc",
-      "hash": "41523e3262beafb6e7da00bdc6d9a455c302c421c733b74a15507f0231dad19c",
-      "generated_at": "2026-11-30T21:03:28Z",
+      "hash": "e8800906773061d3e4985b91d48e112e80486b64ff5018794dcf490bb2354dda",
+      "generated_at": "2026-12-09T07:12:52Z",
       "bucket": "pass",
       "cases": [
         {
@@ -44632,6 +44715,11 @@
         },
         {
           "description": "test/postcssrc/plugins.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/postcssrc/sourcemap-object.json",
           "valid": true,
           "outcome": "match"
         },
@@ -44791,11 +44879,16 @@
       "file": "schemastore/pre-commit-config.json",
       "tier": "schemastore",
       "group": "JSON schema for .pre-commit-config.yaml",
-      "hash": "de1718a10d13db09c35e9848cb8566e16446dcb3a43111500dc5de69de8ecbdb",
-      "generated_at": "2026-11-30T21:03:28Z",
+      "hash": "aee508b2ac38fa00679a37b1efff46ce3a6e01235fa372b1d864fc59f9975526",
+      "generated_at": "2026-12-09T07:12:52Z",
       "bucket": "false_accept",
       "error": "accepted `negative_test/pre-commit-config/invalid-meta-id.json` though valid: false",
       "cases": [
+        {
+          "description": "test/pre-commit-config/hook-serial-and-fail-fast.yaml",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/pre-commit-config/pre-commit-config-test.json",
           "valid": true,
@@ -47586,10 +47679,15 @@
       "file": "schemastore/semantic-release.json",
       "tier": "schemastore",
       "group": "semantic-release Schema",
-      "hash": "71357d9a622484772933da32139602f7a4d55de9a78970dc3e9ec20be4507741",
-      "generated_at": "2026-11-30T21:03:28Z",
+      "hash": "5de44d0e1065fd3de2bcb8eccc43a3b03a394a136cf59db488b6dc11bcc0fd50",
+      "generated_at": "2026-12-09T07:12:52Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/semantic-release/channel-false-and-preset.json",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/semantic-release/example1.json",
           "valid": true,

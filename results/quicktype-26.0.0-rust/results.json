@@ -6,7 +6,7 @@
   "kind": "generator",
   "generator": "quicktype",
   "homepage": "https://quicktype.io",
-  "generated_at": "2026-12-01T03:00:20Z",
+  "generated_at": "2026-12-09T07:12:48Z",
   "groups": [
     {
       "id": "additionalProperties.json::additionalProperties being false does not allow other properties",
@@ -26468,8 +26468,8 @@
       "file": "schemastore/ava.json",
       "tier": "schemastore",
       "group": "AVA Config Schema",
-      "hash": "a28dc2affed2829b01ea39536ea1af56d7ffe2364a16d92ea1c713be4f94f0fe",
-      "generated_at": "2026-12-01T03:00:20Z",
+      "hash": "6b12307eeb8ccc2950c28829cfd0d9d392a53c92c1d04567c16876cce15fc8e5",
+      "generated_at": "2026-12-09T07:12:48Z",
       "bucket": "false_accept",
       "error": "accepted `negative_test/ava/additional_properties_fails.json` though valid: false",
       "cases": [
@@ -26480,6 +26480,11 @@
         },
         {
           "description": "test/ava/require-single-module.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/ava/schema-and-ms-timeout.json",
           "valid": true,
           "outcome": "match"
         },
@@ -29518,8 +29523,8 @@
       "file": "schemastore/clang-tidy.json",
       "tier": "schemastore",
       "group": "clang-tidy",
-      "hash": "ddd570a6e1d413a9111ac3bb6e7983c954bb46c8aefdf18ef8ab778e7b9610e6",
-      "generated_at": "2026-12-01T03:00:20Z",
+      "hash": "77ffd22b15f53ff57b9afdb77e086221eba54528b47dcb5cda4368e8e69d48a3",
+      "generated_at": "2026-12-09T07:12:48Z",
       "bucket": "pass",
       "cases": [
         {
@@ -29529,6 +29534,11 @@
         },
         {
           "description": "test/clang-tidy/dump-clang-tidy.yaml",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/clang-tidy/removed-args-and-custom-checks.yaml",
           "valid": true,
           "outcome": "match"
         }
@@ -30743,10 +30753,15 @@
       "file": "schemastore/commitlintrc.json",
       "tier": "schemastore",
       "group": "commitlintrc",
-      "hash": "167f08178c17d22d4dc105269a22d4564e71d845db2db5a2fe1288d74eb7d91b",
-      "generated_at": "2026-12-01T03:00:20Z",
+      "hash": "7279fe6ed73e165957a8044af81ff0473a217e689fea99cbea5a561d15a10b08",
+      "generated_at": "2026-12-09T07:12:48Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/commitlintrc/commitlintrc-preset-prompt.json",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/commitlintrc/commitlintrc-test.json",
           "valid": true,
@@ -33272,8 +33287,8 @@
       "file": "schemastore/docker-bake.json",
       "tier": "schemastore",
       "group": "Docker Bake JSON Schema",
-      "hash": "536f2f2b28a89863fc1716ebc931296f411159b3e9b209b6877f2e1edb5a8dbd",
-      "generated_at": "2026-12-01T03:00:20Z",
+      "hash": "8a1b6694b7f9e7ec297b44d8c52d283c7e9e2d19487e9b6ab2dd33f909cf87b5",
+      "generated_at": "2026-12-09T07:12:48Z",
       "bucket": "false_accept",
       "error": "accepted `negative_test/docker-bake/target-resources-unknown-key.json` though valid: false",
       "cases": [
@@ -33289,6 +33304,11 @@
         },
         {
           "description": "test/docker-bake/target-attributes.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/docker-bake/variables.json",
           "valid": true,
           "outcome": "match"
         },
@@ -33748,8 +33768,8 @@
       "file": "schemastore/drupal-services.json",
       "tier": "schemastore",
       "group": "JSON schema for Drupal services file",
-      "hash": "f38f236376fc51dffc73e832dfbd752ec31765427f1c585ad5eefc52e9612840",
-      "generated_at": "2026-12-01T03:00:20Z",
+      "hash": "e27b9c9e839b3f322dabf831e7ca16bfb6580978aa96b8a12ed4d1c7581e1aee",
+      "generated_at": "2026-12-09T07:12:48Z",
       "bucket": "false_accept",
       "error": "accepted `negative_test/drupal-services/drupal-services-alias.yml` though valid: false",
       "cases": [
@@ -33762,6 +33782,12 @@
           "description": "negative_test/drupal-services/drupal-services-alias.yml",
           "valid": false,
           "outcome": "false_accept"
+        },
+        {
+          "description": "negative_test/drupal-services/drupal-services-arguments.yml",
+          "valid": false,
+          "outcome": "match",
+          "error": "data did not match any variant of untagged enum Service"
         },
         {
           "description": "negative_test/drupal-services/drupal-services-autoconfigure.yml",
@@ -36435,10 +36461,15 @@
       "file": "schemastore/github-discussion.json",
       "tier": "schemastore",
       "group": "github-discussion",
-      "hash": "c0294cab6f558f794ed076d9ab38b1e7dfb0e2031bc5c7a391d99f7cba64d29d",
-      "generated_at": "2026-12-01T03:00:20Z",
+      "hash": "df929540cd0d41d29c8fca793aa84084a8788ba1316d7fe40da4c5f3f478e68e",
+      "generated_at": "2026-12-09T07:12:48Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/github-discussion/dropdown-multiple.yaml",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/github-discussion/test.yaml",
           "valid": true,
@@ -39818,6 +39849,23 @@
       ]
     },
     {
+      "id": "schemastore/lerna.json::A JSON schema for lerna.json files",
+      "draft": "draft7",
+      "file": "schemastore/lerna.json",
+      "tier": "schemastore",
+      "group": "A JSON schema for lerna.json files",
+      "hash": "d874dd5c4496e4cadd52a90f7418dd49a16260599347a5127ba3b172af690dc8",
+      "generated_at": "2026-12-09T07:12:48Z",
+      "bucket": "pass",
+      "cases": [
+        {
+          "description": "test/lerna/lerna.json",
+          "valid": true,
+          "outcome": "match"
+        }
+      ]
+    },
+    {
       "id": "schemastore/lgtm.json::lgtm",
       "draft": "draft7",
       "file": "schemastore/lgtm.json",
@@ -39945,6 +39993,28 @@
         },
         {
           "description": "test/linkinator-config/skip-array-config.json",
+          "valid": true,
+          "outcome": "match"
+        }
+      ]
+    },
+    {
+      "id": "schemastore/lintstagedrc.schema.json::lintstagedrc.schema",
+      "draft": "draft7",
+      "file": "schemastore/lintstagedrc.schema.json",
+      "tier": "schemastore",
+      "group": "lintstagedrc.schema",
+      "hash": "8f4e1885c164503ba405532fa9c86805d3da618c1a10d8748ed89e0ae920429d",
+      "generated_at": "2026-12-09T07:12:48Z",
+      "bucket": "pass",
+      "cases": [
+        {
+          "description": "test/lintstagedrc.schema/advanced.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/lintstagedrc.schema/basic.json",
           "valid": true,
           "outcome": "match"
         }
@@ -40882,10 +40952,15 @@
       "file": "schemastore/markdown-link-check.json",
       "tier": "schemastore",
       "group": "markdown-link-check",
-      "hash": "9237c0a0ab001da1c806e2bd6de1f28747f6c24f8ff6d493db9ae448ef233c7f",
-      "generated_at": "2026-12-01T03:00:20Z",
+      "hash": "f139e427cc42245b107b42fb0b0f60707674147d1f0f9ddd90315b7fee2d241e",
+      "generated_at": "2026-12-09T07:12:48Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/markdown-link-check/global-and-options.json",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/markdown-link-check/markdown-link-check.json",
           "valid": true,
@@ -41693,8 +41768,8 @@
       "file": "schemastore/mocharc.json",
       "tier": "schemastore",
       "group": "Mocha JS Configuration File Schema",
-      "hash": "ab885aefe3dcfef155d320a1334ce66c94e49e45dbfa87cd3afdfd43d6e86db9",
-      "generated_at": "2026-12-01T03:00:20Z",
+      "hash": "0e45f7ccfbb8b9917ebc5e57967f29ecc0bb1834af9eeca5200f32507cbbfccd",
+      "generated_at": "2026-12-09T07:12:48Z",
       "bucket": "pass",
       "cases": [
         {
@@ -41704,6 +41779,11 @@
         },
         {
           "description": "test/mocharc/mocha-timeout-disabled.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/mocharc/mocharc-aliases.json",
           "valid": true,
           "outcome": "match"
         },
@@ -42352,12 +42432,17 @@
       "file": "schemastore/nodemon.json",
       "tier": "schemastore",
       "group": "JSON Schema for Nodemon Config",
-      "hash": "f33a73bc68b93736eac9cf9955c3e9c2341b92aa2ec9983e72856fb72818ebca",
-      "generated_at": "2026-12-01T03:00:20Z",
+      "hash": "9ef97db00a29d36d55232fc72031fc4793766bf2f29118e0cce5796fd7c2f3f5",
+      "generated_at": "2026-12-09T07:12:48Z",
       "bucket": "pass",
       "cases": [
         {
           "description": "test/nodemon/nodemon-alt-types.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/nodemon/nodemon-env-events.json",
           "valid": true,
           "outcome": "match"
         },
@@ -42459,12 +42544,17 @@
       "file": "schemastore/nycrc.json",
       "tier": "schemastore",
       "group": "nycrc",
-      "hash": "92c4f8d74009ff389121ec0658d7c9cfcd38f67934b349e3190b0955bd7ad301",
-      "generated_at": "2026-12-01T03:00:20Z",
+      "hash": "d48c1de5f6aee862201546ace179ac31aa4319dcd1b1a80ae3a56d720a4c40e0",
+      "generated_at": "2026-12-09T07:12:48Z",
       "bucket": "pass",
       "cases": [
         {
           "description": "test/nycrc/nycrc.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/nycrc/thresholds.json",
           "valid": true,
           "outcome": "match"
         }
@@ -42899,8 +42989,8 @@
       "file": "schemastore/package.json",
       "tier": "schemastore",
       "group": "JSON schema for NPM package.json files",
-      "hash": "bf970709b24ed53e7908f993d789b6ebe184f9af0e8943995beba6daed10ee41",
-      "generated_at": "2026-12-01T03:00:20Z",
+      "hash": "69aee34ae6abdab37388297ec32fa0089abed7c04477afa9ee056aa27a0dcfaa",
+      "generated_at": "2026-12-09T07:12:48Z",
       "bucket": "generation_error",
       "error": "IRNoEmptyUnions: Trying to make an empty union - do you have an impossible type in your schema?",
       "cases": [
@@ -43816,8 +43906,8 @@
       "file": "schemastore/pnpm-workspace.json",
       "tier": "schemastore",
       "group": "pnpm Workspace Specification",
-      "hash": "c0c6aafdd942484640c37cccaf2d0889802ba46a5a0def598375b18ab8cfbcb8",
-      "generated_at": "2026-12-01T03:00:20Z",
+      "hash": "5dec54e777f951b1ac5f1b0bd2c27be0dbc0070c74f218610191c811593aad9b",
+      "generated_at": "2026-12-09T07:12:48Z",
       "bucket": "mixed",
       "error": "test/pnpm-workspace/pnpm-workspace.yaml: invalid type: string \"*\", expected a sequence",
       "cases": [
@@ -44187,8 +44277,8 @@
       "file": "schemastore/postcssrc.json",
       "tier": "schemastore",
       "group": "postcssrc",
-      "hash": "aaea0eb3db564bdb63c0a6a7e49a543ed0679ac22eb8bb14a7df31a8b3cd063c",
-      "generated_at": "2026-12-01T03:00:20Z",
+      "hash": "acabffe570196c4d19e939d4fdef38a2a783c6c0bb7c1a88b4e5345b5c60be6a",
+      "generated_at": "2026-12-09T07:12:48Z",
       "bucket": "pass",
       "cases": [
         {
@@ -44208,6 +44298,11 @@
         },
         {
           "description": "test/postcssrc/plugins.json",
+          "valid": true,
+          "outcome": "match"
+        },
+        {
+          "description": "test/postcssrc/sourcemap-object.json",
           "valid": true,
           "outcome": "match"
         },
@@ -44366,11 +44461,16 @@
       "file": "schemastore/pre-commit-config.json",
       "tier": "schemastore",
       "group": "JSON schema for .pre-commit-config.yaml",
-      "hash": "7ed36fe46eef6624be2bd9b4203e1348ba9c7b7c84fa3f86afb0c868b0a932ab",
-      "generated_at": "2026-12-01T03:00:20Z",
+      "hash": "8bf7a0eee6ac6809e3a9cce0f416a01541c1428d422fce5916339bd5ca2086be",
+      "generated_at": "2026-12-09T07:12:48Z",
       "bucket": "false_accept",
       "error": "accepted `negative_test/pre-commit-config/invalid-meta-id.json` though valid: false",
       "cases": [
+        {
+          "description": "test/pre-commit-config/hook-serial-and-fail-fast.yaml",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/pre-commit-config/pre-commit-config-test.json",
           "valid": true,
@@ -44380,7 +44480,7 @@
           "description": "negative_test/pre-commit-config/deprecated-config.json",
           "valid": false,
           "outcome": "match",
-          "error": "invalid length 1, expected struct Root with 9 elements"
+          "error": "invalid type: map, expected a string"
         },
         {
           "description": "negative_test/pre-commit-config/invalid-meta-id.json",
@@ -47144,10 +47244,15 @@
       "file": "schemastore/semantic-release.json",
       "tier": "schemastore",
       "group": "semantic-release Schema",
-      "hash": "34e4528536464fea6481ae2b6129816c73a563ba3df3f0b7d2679bf95a0b9fe1",
-      "generated_at": "2026-12-01T03:00:20Z",
+      "hash": "d22bc315ed761f57d38aedf2b77d6f2dae88973f7f05afc9f76830229e750cf6",
+      "generated_at": "2026-12-09T07:12:48Z",
       "bucket": "pass",
       "cases": [
+        {
+          "description": "test/semantic-release/channel-false-and-preset.json",
+          "valid": true,
+          "outcome": "match"
+        },
         {
           "description": "test/semantic-release/example1.json",
           "valid": true,

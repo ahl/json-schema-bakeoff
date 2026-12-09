@@ -8,7 +8,7 @@ TypeBox needs a separate generator; this row uses schema2typebox, the one
 TypeBox's readme points at. Most of what it can't express becomes
 `Type.Unknown()`.
 
-_generated 2026-11-30T20:42:29Z_
+_generated 2026-12-09T07:13:00Z_
 
 **59 of 540 standard groups pass (10.9%)**
 
@@ -559,13 +559,13 @@ Per group:
 
 | ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Pass rate |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 271 | 30 | 72 | 4 | 0 | 78 | 197 | 117 | 769 | 35.2% |
+| 272 | 30 | 71 | 5 | 0 | 78 | 198 | 117 | 771 | 35.3% |
 
 ### Per-case match rate
 
 | Matched | Reached run | Rate (reached) | Total cases | Rate (all) |
 |---:|---:|---:|---:|---:|
-| 1238 | 1469 | 84.3% | 3954 | 31.3% |
+| 1247 | 1478 | 84.4% | 3970 | 31.4% |
 
 ### Chart
 
@@ -574,7 +574,7 @@ Per group:
 | schemastore/a* | 28 | 3 | 37 | 0 | 0 | 4 | 33 | 19 | 124 | 🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🚧🚧🚧🚧🚧🚧🚧🚧❌🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🦀🤯🦀✅✅❌❌❌✅✅✅❌❌❌❌❌❌❌❌❌❌❌❌❌❌❌🙈🚧🤯✅✅✅✅✅✅🙈✅✅❌🦀✅❌🦀❌❌✅❌🚧🤯🤯🚧✅✅✅✅🙈✅🤯🤯🤯🤯✅🤯✅✅❌❌❌❌❌✅🚧❌❌❌❌✅🚧✅✅✅ |
 | schemastore/b* | 9 | 3 | 5 | 2 | 0 | 4 | 10 | 4 | 37 | 🤯🤯🚧✅🦀🤯❌❌✅❌❌❌❌❌❌❌🚧🦀🦀✅🙈🙈🙈✅✅✅✅🤯✅✅❌🦀🚧🚧🚧🤪🤪 |
 | schemastore/c* | 15 | 7 | 1 | 1 | 0 | 14 | 16 | 3 | 57 | 🙈🤯🦀❌❌✅❌✅🚧🤪❌🦀✅🙈🦀🦀❌❌🦀🦀🦀❌✅✅🦀❌❌🦀🦀🙈✅🙈❌🤯✅🙈🦀❌🦀🦀🦀❌✅❌✅✅❌🤯✅❌🙈✅🙈✅✅✅❌ |
-| schemastore/d* | 29 | 1 | 3 | 0 | 0 | 4 | 5 | 4 | 46 | ❌❌🤯✅✅🚧✅✅❌✅✅✅✅✅✅✅✅✅✅🤯✅✅❌✅✅🤯🚧🦀✅❌✅🤯🙈🦀✅✅✅✅✅✅✅🦀✅✅🚧🦀 |
+| schemastore/d* | 28 | 1 | 3 | 1 | 0 | 4 | 5 | 4 | 46 | ❌❌🤯✅✅🚧✅✅❌✅✅✅✅✅✅✅✅✅✅🤯✅✅❌✅✅🤯🚧🦀✅❌✅🤯🙈🦀✅✅✅✅✅✅✅🦀✅🤪🚧🦀 |
 | schemastore/e* | 27 | 3 | 3 | 0 | 0 | 8 | 6 | 31 | 78 | 🦀🦀🚧✅🚧✅✅✅✅✅✅✅✅✅✅✅✅🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯✅✅✅🙈🙈🙈✅✅✅🤯🤯🤯✅✅✅🦀✅✅❌❌✅✅✅🚧🤯🦀🦀🦀🦀🦀❌❌❌❌ |
 | schemastore/f* | 1 | 0 | 1 | 0 | 0 | 0 | 7 | 1 | 10 | ❌🚧❌✅🤯❌❌❌❌❌ |
 | schemastore/g* | 16 | 1 | 3 | 0 | 0 | 7 | 10 | 2 | 39 | 🚧🦀✅✅❌❌❌✅✅✅🦀✅✅❌🦀🦀✅🚧✅🙈❌🦀✅✅✅🤯✅🚧❌🦀🦀✅🤯❌❌❌❌✅✅ |
@@ -582,11 +582,11 @@ Per group:
 | schemastore/i* | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 5 | ✅✅✅✅🤯 |
 | schemastore/j* | 6 | 1 | 0 | 0 | 0 | 1 | 9 | 3 | 20 | ✅🤯❌❌❌✅❌❌❌❌✅🦀❌✅✅❌🤯🤯✅🙈 |
 | schemastore/k* | 2 | 0 | 1 | 0 | 0 | 0 | 10 | 0 | 13 | ❌❌❌❌❌❌❌❌✅🚧❌✅❌ |
-| schemastore/l* | 11 | 1 | 2 | 0 | 0 | 2 | 2 | 3 | 21 | ✅🦀🚧❌✅✅✅❌✅✅✅✅🤯🤯🦀🤯🚧✅✅✅🙈 |
+| schemastore/l* | 12 | 1 | 2 | 0 | 0 | 2 | 3 | 3 | 23 | ✅🦀🚧❌✅✅✅✅❌✅✅❌✅✅🤯🤯🦀🤯🚧✅✅✅🙈 |
 | schemastore/m* | 20 | 1 | 0 | 1 | 0 | 5 | 14 | 5 | 46 | 🦀🤯🤪🤯✅❌❌❌❌❌✅✅🙈✅❌❌✅🦀✅✅✅🤯✅🤯❌✅🤯✅✅✅❌✅✅✅✅🦀❌🦀❌🦀✅❌✅❌❌✅ |
 | schemastore/n* | 7 | 0 | 0 | 0 | 0 | 1 | 5 | 2 | 15 | ✅🤯❌❌❌❌🤯❌✅✅✅✅🦀✅✅ |
 | schemastore/o* | 6 | 1 | 0 | 0 | 0 | 5 | 1 | 2 | 15 | ✅🦀✅🦀🤯🤯✅✅❌🙈🦀🦀🦀✅✅ |
-| schemastore/p* | 16 | 3 | 2 | 0 | 0 | 6 | 16 | 6 | 49 | ❌✅✅❌❌❌❌❌🤯✅🤯✅❌❌❌🦀✅✅✅✅🦀🤯❌✅🚧✅🦀❌✅🦀🙈❌🦀❌🤯❌✅✅🤯✅✅❌🚧✅🙈🙈🤯🦀❌ |
+| schemastore/p* | 17 | 3 | 1 | 0 | 0 | 6 | 16 | 6 | 49 | ❌✅✅❌❌❌❌❌🤯✅🤯✅❌❌❌🦀✅✅✅✅🦀🤯❌✅✅✅🦀❌✅🦀🙈❌🦀❌🤯❌✅✅🤯✅✅❌🚧✅🙈🙈🤯🦀❌ |
 | schemastore/q* | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 4 | ✅🦀🤯✅ |
 | schemastore/r* | 8 | 0 | 3 | 0 | 0 | 0 | 8 | 1 | 20 | 🚧✅❌✅❌❌✅❌❌✅❌❌🚧🚧🤯✅✅✅❌✅ |
 | schemastore/s* | 19 | 0 | 2 | 0 | 0 | 5 | 11 | 19 | 56 | ✅✅✅🚧✅🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯🤯❌🚧❌❌❌❌🦀❌🦀✅🦀🦀✅✅❌✅❌❌✅✅✅🦀🤯✅🤯🤯🤯✅✅✅✅❌🤯✅❌✅🤯✅ |
@@ -597,7 +597,7 @@ Per group:
 | schemastore/x* | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 🚧 |
 | schemastore/y* | 2 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 4 | ✅❌✅🦀 |
 | schemastore/z* | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 3 | 6 | ❌🤯🤯❌❌🤯 |
-| **Total** | **271** | **30** | **72** | **4** | **0** | **78** | **197** | **117** | **769** |  |
+| **Total** | **272** | **30** | **71** | **5** | **0** | **78** | **198** | **117** | **771** |  |
 
 ### Failures
 
@@ -662,9 +662,9 @@ Per group:
 - `schemastore/enonic-xp-mixin-8.0.0-B5.json::enonic-xp-mixin-8.0.0-B5 (2020-12)` — `TypeError: Converting circular structure to JSON`
 - … and 67 more
 
-#### ❌ `generation_error` (197)
+#### ❌ `generation_error` (198)
 
-142 distinct first-line errors; most common:
+143 distinct first-line errors; most common:
 
 - **12×** `Error: Unsupported schema. Did not match any type of the parsers. Schema was: {"properties":{"EmailRecipients":{"maxItems":10,"minItems":0,"type":"array"},"Enab…`
 - **8×** `ResolverError: Error reading "<repo>/generators/typebox/base.json": the bakeoff forbids filesystem access`
@@ -724,7 +724,7 @@ Per group:
 - `schemastore/cibuildwheel.json::cibuildwheel (7)` — `ResolverError: Error reading "<repo>/generators/typebox/partial-cibuildwheel.json": the bakeoff forbids filesystem access`
 - `schemastore/cinnamon-spice.info.json::Cinnamon Spice info.json schema (7)` — `ResolverError: Error reading "<repo>/generators/typebox/base.json": the bakeoff forbids filesystem access`
 - `schemastore/clangd.json::clangd (7)` — `ResolverError: Error reading "<repo>/generators/typebox/base.json": the bakeoff forbids filesystem access`
-- … and 147 more
+- … and 148 more
 
 #### 🦀 `compile_fail` (78)
 
@@ -732,9 +732,9 @@ Per group:
 
 - **1×** `g_014210b5950528f5.ts(180,44): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
 - **1×** `g_070d85aabfc0d5db.ts(1763,36): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- **1×** `g_087f8b323f5b7fa2.ts(1164,42): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
 - **1×** `g_0c0b1b4ea5d40a2d.ts(130,36): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
 - **1×** `g_0cd0ac049befb220.ts(71,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
-- **1×** `g_0e4d3d1784adc935.ts(68,33): error TS2345: Argument of type 'TString' is not assignable to parameter of type 'TSchema[]'.`
 
 Per group:
 
@@ -752,7 +752,7 @@ Per group:
 - `schemastore/chutzpah.json::JSON schema for Chutzpah test runner settings files (7)` — `g_65d4c0c256553ee4.ts(447,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
 - `schemastore/clang-format-18.x.json::.clang-format config (7)` — `g_803a0d18fddcfad8.ts(1315,11): error TS2739: Type '{ enum: string[]; type: string; }' is missing the following properties from type 'TSchema': params, static, …`
 - `schemastore/clang-format-21.x.json::.clang-format config (7)` — `g_5165e76f11eaf9ae.ts(1562,11): error TS2739: Type '{ const: string; }' is missing the following properties from type 'TSchema': params, static, [Kind]`
-- `schemastore/clang-tidy.json::clang-tidy (7)` — `g_453b02e103063594.ts(157,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/clang-tidy.json::clang-tidy (7)` — `g_7269b275c71513b9.ts(184,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
 - `schemastore/claude-code-launch.json::launch configuration (7)` — `g_3b5d3acf6f5b0517.ts(86,36): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
 - `schemastore/claude-code-settings.json::Claude Code Settings (7)` — `g_860402ed3e24f6c4.ts(13625,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
 - `schemastore/clib.json::clib (7)` — `g_2838aaa420d51b8b.ts(78,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
@@ -787,10 +787,10 @@ Per group:
 - `schemastore/litertlm_manifest.json::litertlm deployment manifest (7)` — `g_8221ee9d77328b6e.ts(177,34): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
 - `schemastore/madge.json::Madge configuration (7)` — `g_487b4c0dd4d186cb.ts(105,46): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
 - `schemastore/minecraft-custom-main-menu-mod.json::Minecraft Custom Main Menu Mod Schema (7)` — `g_956bd36f0cef2b0a.ts(21,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
-- `schemastore/mocharc.json::Mocha JS Configuration File Schema (7)` — `g_8aa2088a8234d9f9.ts(117,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
+- `schemastore/mocharc.json::Mocha JS Configuration File Schema (7)` — `g_0d75bb8e3b47c317.ts(170,30): error TS2345: Argument of type 'boolean' is not assignable to parameter of type 'TSchema'.`
 - … and 28 more
 
-#### 🤪 `mixed` (4)
+#### 🤪 `mixed` (5)
 
 - `schemastore/bxci.schema-2.x.json::bxci.schema-2.x (7)` — `test/bxci.schema-2.x/bxci-cache.yml: Unknown format 'uri' at /config/cache/repository/address`
   - cases: test/bxci.schema-2.x/bxci-cache.yml (rejected), test/bxci.schema-2.x/bxci-vulnerability-scan.yml (rejected), test/bxci.schema-2.x/bxci.yml (rejected), negative_test/bxci.schema-2.x/bxci-output-docker-wrong-args.yml (accepted), negative_test/bxci.schema-2.x/bxci-stages-parallel-stage-no-stages.yml (accepted), negative_test/bxci.schema-2.x/bxci-stages-singe-stage-no-steps.yml (accepted), … and 1 more
@@ -798,12 +798,14 @@ Per group:
   - cases: test/bxci.schema-3.x/bxci.yml (rejected), negative_test/bxci.schema-3.x/bxci-output-docker-image-missing-properties.yml (accepted), negative_test/bxci.schema-3.x/bxci-stages-parallel-stage-no-stages.yml (accepted), negative_test/bxci.schema-3.x/bxci-stages-singe-stage-no-steps.yml (accepted), negative_test/bxci.schema-3.x/bxci-stages-wrong-fail-fast.yml (accepted)
 - `schemastore/chart.json::Helm Chart.yaml (7)` — `test/chart/full.json: Expected union value at /dependencies/0/repository`
   - cases: test/chart/full.json (rejected), negative_test/chart/v2-with-depends-on.json (accepted), negative_test/chart/v2-with-depends-on.yaml (accepted)
+- `schemastore/drupal-services.json::JSON schema for Drupal services file (7)` — `test/drupal-services/drupal-services.yml: Expected kind 'ExtendedOneOf' at /services/example.with_module_handler`
+  - cases: test/drupal-services/drupal-services.yml (rejected), negative_test/drupal-services/drupal-services-arguments.yml (accepted)
 - `schemastore/mail-servers-config.json::Mail Servers Configuration (7)` — `test/mail-servers-config/valid-complete.json: Unknown format 'hostname' at /gmail.com/imap/host`
   - cases: test/mail-servers-config/valid-complete.json (rejected), test/mail-servers-config/valid-default-ports.json (rejected), test/mail-servers-config/valid-minimal-imap-smtp.json (rejected), test/mail-servers-config/valid-multiple-protocols.json (rejected), test/mail-servers-config/valid-pop-only.json (rejected), negative_test/mail-servers-config/empty-object.json (accepted)
 
-#### 🚧 `false_reject` (72)
+#### 🚧 `false_reject` (71)
 
-72 distinct first-line errors; most common:
+71 distinct first-line errors; most common:
 
 - **1×** `test/abc-inventory-module-data-1.0.0/abc-inventory-module-data.json: Expected kind 'ExtendedOneOf' at /ABCTransactions/0`
 - **1×** `test/abc-inventory-module-data-2.0.0/abc-inventory-module-data.json: Expected kind 'ExtendedOneOf' at /ABCTransactions/0`
@@ -913,7 +915,7 @@ Per group:
   - cases: test/evidence-bundle/sample-bundle.json (rejected)
 - `schemastore/feed-1.json::JSON schema for the JSON Feed format (7)` — `test/feed-1/microblog.json: Unknown format 'uri' at /author/avatar`
   - cases: test/feed-1/microblog.json (rejected), test/feed-1/podcast.json (rejected), test/feed-1/simple.json (rejected)
-- … and 22 more
+- … and 21 more
 
 #### 🙈 `false_accept` (30)
 

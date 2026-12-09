@@ -6,7 +6,7 @@ shape is out of scope, so bounds, lengths, patterns, `const`, and `oneOf`
 exclusivity sail through. TypeScript adds a runtime type check; Go leans on
 encoding/json's leniency.
 
-_generated 2026-12-01T03:00:20Z_
+_generated 2026-12-09T07:12:48Z_
 
 **216 of 540 standard groups pass (40.0%)**
 
@@ -701,13 +701,13 @@ Per group:
 
 | ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Pass rate |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 532 | 196 | 8 | 3 | 0 | 11 | 15 | 4 | 769 | 69.2% |
+| 534 | 196 | 8 | 3 | 0 | 11 | 15 | 4 | 771 | 69.3% |
 
 ### Per-case match rate
 
 | Matched | Reached run | Rate (reached) | Total cases | Rate (all) |
 |---:|---:|---:|---:|---:|
-| 2677 | 3531 | 75.8% | 3954 | 67.7% |
+| 2693 | 3547 | 75.9% | 3970 | 67.8% |
 
 ### Chart
 
@@ -724,7 +724,7 @@ Per group:
 | schemastore/i* | 2 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | ✅🙈✅🙈🙈 |
 | schemastore/j* | 15 | 4 | 0 | 0 | 0 | 0 | 0 | 1 | 20 | ✅🤯✅✅🙈✅✅✅✅✅✅✅✅✅✅✅🙈✅🙈🙈 |
 | schemastore/k* | 12 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | ✅✅✅✅✅✅✅✅✅✅✅✅🙈 |
-| schemastore/l* | 14 | 6 | 0 | 0 | 0 | 1 | 0 | 0 | 21 | ✅✅✅✅✅✅✅✅✅✅✅🙈✅🙈🙈🦀✅🙈✅🙈🙈 |
+| schemastore/l* | 16 | 6 | 0 | 0 | 0 | 1 | 0 | 0 | 23 | ✅✅✅✅✅✅✅✅✅✅✅✅✅🙈✅🙈🙈🦀✅🙈✅🙈🙈 |
 | schemastore/m* | 36 | 7 | 2 | 0 | 0 | 0 | 1 | 0 | 46 | 🙈🙈🙈✅✅✅✅✅✅✅🚧✅🙈✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅🙈✅✅✅✅✅✅✅🚧❌🙈🙈✅✅✅✅ |
 | schemastore/n* | 13 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | ✅🙈✅✅✅✅✅🙈✅✅✅✅✅✅✅ |
 | schemastore/o* | 13 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | ✅✅✅✅✅✅✅✅✅🙈🙈✅✅✅✅ |
@@ -739,7 +739,7 @@ Per group:
 | schemastore/x* | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | ✅ |
 | schemastore/y* | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 🙈✅✅🙈 |
 | schemastore/z* | 1 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | ✅🙈🙈🙈🙈🙈 |
-| **Total** | **532** | **196** | **8** | **3** | **0** | **11** | **15** | **4** | **769** |  |
+| **Total** | **534** | **196** | **8** | **3** | **0** | **11** | **15** | **4** | **771** |  |
 
 ### Failures
 

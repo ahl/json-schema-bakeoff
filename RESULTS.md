@@ -8,28 +8,28 @@ Standard is the suite outside `optional/`, less the format cases tagged `format-
 
 | | Standard | Optional | Compound | SchemaStore | Generated |
 |---|:---:|:---:|:---:|:---:|---|
-| [json-schema-rs 0.1.2](results/json-schema-rs-0.1.2/README.md) | 56.3% | 46.9% | 80.0% | 89.7% | 2026-12-09T00:47:05Z |
+| [json-schema-rs 0.1.2](results/json-schema-rs-0.1.2/README.md) | 56.3% | 46.9% | 80.0% | 89.8% | 2026-12-09T07:12:34Z |
 | [json-schema-rs 0.1.1](results/json-schema-rs-0.1.1/README.md) | 56.3% | 46.9% | 80.0% | 89.5% | 2026-12-03T08:06:14Z |
-| [json-schema-rs 0.0.6](results/json-schema-rs-0.0.6/README.md) | 0.9% | 0.0% | 0.0% | 11.8% | 2026-12-03T18:04:22Z |
-| [jsonschema 0.64.1](results/jsonschema-0.64.1/README.md) [𝓥](#notes) | 100.0% | 65.3% | 100.0% | 98.4% | 2026-12-09T00:47:55Z |
-| [quicktype 26.0.0](results/quicktype-26.0.0-rust/README.md) | 40.0% | 14.3% | 0.0% | 69.2% | 2026-12-01T03:00:20Z |
-| [schemafy 0.6.0](results/schemafy-0.6.0/README.md) | 23.3% | 10.2% | 0.0% | 45.3% | 2026-12-01T04:53:56Z |
-| [typify 0.10.2](results/typify-0.10.2/README.md) | 28.1% | 28.6% | 20.0% | 48.4% | 2026-11-30T20:53:31Z |
+| [json-schema-rs 0.0.6](results/json-schema-rs-0.0.6/README.md) | 0.9% | 0.0% | 0.0% | 11.7% | 2026-12-09T07:12:20Z |
+| [jsonschema 0.64.1](results/jsonschema-0.64.1/README.md) [𝓥](#notes) | 100.0% | 65.3% | 100.0% | 98.4% | 2026-12-09T07:12:39Z |
+| [quicktype 26.0.0](results/quicktype-26.0.0-rust/README.md) | 40.0% | 14.3% | 0.0% | 69.3% | 2026-12-09T07:12:48Z |
+| [schemafy 0.6.0](results/schemafy-0.6.0/README.md) | 23.3% | 10.2% | 0.0% | 45.1% | 2026-12-09T07:12:58Z |
+| [typify 0.10.2](results/typify-0.10.2/README.md) | 28.1% | 28.6% | 20.0% | 48.2% | 2026-12-09T07:13:05Z |
 | [typify 0.10.1](results/typify-0.10.1/README.md) | 25.0% | 28.6% | 20.0% |  | 2026-11-22T01:57:31Z |
-| [typify 0.8.0](results/typify-0.8.0/README.md) | 24.6% | 24.5% | 20.0% | 47.9% | 2026-12-01T02:57:44Z |
+| [typify 0.8.0](results/typify-0.8.0/README.md) | 24.6% | 24.5% | 20.0% | 47.7% | 2026-12-09T07:13:09Z |
 
 ## Other languages
 
 | | Standard | Optional | Compound | SchemaStore | Generated |
 |---|:---:|:---:|:---:|:---:|---|
-| [ajv 8.20.0 (js)](results/ajv-8.20.0/README.md) [𝓥](#notes) | 92.2% | 48.0% | 100.0% | 97.4% | 2026-11-30T20:22:39Z |
-| [go-jsonschema v0.24.1 (go)](results/go-jsonschema-v0.24.1/README.md) | 2.6% | 10.2% | 0.0% | 45.6% | 2026-11-30T22:25:12Z |
-| [json-schema-to-zod 2.8.1 + zod 4.6.7 (ts)](results/json-schema-to-zod-2.8.1-zod-4.6.7/README.md) | 32.0% | 22.4% | 80.0% | 70.6% | 2026-11-30T20:38:04Z |
-| [ogen v1.27.0 (go)](results/ogen-v1.27.0/README.md) | 22.0% | 25.5% | 80.0% | 36.3% | 2026-12-05T16:43:44Z |
+| [ajv 8.20.0 (js)](results/ajv-8.20.0/README.md) [𝓥](#notes) | 92.2% | 48.0% | 100.0% | 97.4% | 2026-12-09T07:12:12Z |
+| [go-jsonschema v0.24.1 (go)](results/go-jsonschema-v0.24.1/README.md) | 2.6% | 10.2% | 0.0% | 45.1% | 2026-12-09T07:12:15Z |
+| [json-schema-to-zod 2.8.1 + zod 4.6.7 (ts)](results/json-schema-to-zod-2.8.1-zod-4.6.7/README.md) | 32.0% | 22.4% | 80.0% | 70.7% | 2026-12-09T07:12:36Z |
+| [ogen v1.27.0 (go)](results/ogen-v1.27.0/README.md) | 22.0% | 25.5% | 80.0% | 36.1% | 2026-12-09T07:12:42Z |
 | [ogen v1.24.0 (go)](results/ogen-v1.24.0/README.md) | 19.1% | 25.5% | 80.0% | 34.2% | 2026-11-30T20:59:15Z |
-| [quicktype 26.0.0 (ts)](results/quicktype-26.0.0-typescript/README.md) | 43.0% | 14.3% | 40.0% | 66.3% | 2026-11-30T21:03:28Z |
-| [quicktype 26.0.0 (go)](results/quicktype-26.0.0-go/README.md) | 23.0% | 9.2% | 0.0% | 59.7% | 2026-11-30T21:02:45Z |
-| [typebox 0.34.52 + schema2typebox 1.7.8 (ts)](results/typebox-0.34.52-schema2typebox-1.7.8/README.md) | 10.9% | 15.3% | 100.0% | 35.2% | 2026-11-30T20:42:29Z |
+| [quicktype 26.0.0 (ts)](results/quicktype-26.0.0-typescript/README.md) | 43.0% | 14.3% | 40.0% | 66.3% | 2026-12-09T07:12:52Z |
+| [quicktype 26.0.0 (go)](results/quicktype-26.0.0-go/README.md) | 23.0% | 9.2% | 0.0% | 59.8% | 2026-12-09T07:12:49Z |
+| [typebox 0.34.52 + schema2typebox 1.7.8 (ts)](results/typebox-0.34.52-schema2typebox-1.7.8/README.md) | 10.9% | 15.3% | 100.0% | 35.3% | 2026-12-09T07:13:00Z |
 
 ## Upcoming
 

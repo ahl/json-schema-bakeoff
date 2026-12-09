@@ -5,7 +5,7 @@ must be an object with `properties` or it refuses outright. Constraints come
 out as attributes for its own validator, which serde ignores, so it's
 measured on the little it does model.
 
-_generated 2026-12-03T18:04:22Z_
+_generated 2026-12-09T07:12:20Z_
 
 **5 of 540 standard groups pass (0.9%)**
 
@@ -482,13 +482,13 @@ Per group:
 
 | ✅ | 🙈 | 🚧 | 🤪 | 💀 | 🦀 | ❌ | 🤯 | Total | Pass rate |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 91 | 12 | 29 | 4 | 0 | 376 | 222 | 35 | 769 | 11.8% |
+| 90 | 12 | 30 | 4 | 0 | 377 | 223 | 35 | 771 | 11.7% |
 
 ### Per-case match rate
 
 | Matched | Reached run | Rate (reached) | Total cases | Rate (all) |
 |---:|---:|---:|---:|---:|
-| 266 | 340 | 78.2% | 3954 | 6.7% |
+| 267 | 343 | 77.8% | 3970 | 6.7% |
 
 ### Chart
 
@@ -505,9 +505,9 @@ Per group:
 | schemastore/i* | 1 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 5 | ✅🦀🦀🦀🦀 |
 | schemastore/j* | 1 | 0 | 0 | 0 | 0 | 6 | 11 | 2 | 20 | ❌🦀❌❌❌❌❌❌❌❌❌🦀🤯🦀✅❌🤯🦀🦀🦀 |
 | schemastore/k* | 0 | 0 | 0 | 0 | 0 | 4 | 8 | 1 | 13 | ❌❌🦀❌❌❌❌❌🦀🦀🦀❌🤯 |
-| schemastore/l* | 1 | 1 | 2 | 1 | 0 | 13 | 3 | 0 | 21 | 🦀❌🦀🦀🦀🦀🦀❌🦀🦀🚧🙈🦀🦀🦀❌✅🦀🦀🚧🤪 |
-| schemastore/m* | 5 | 0 | 1 | 0 | 0 | 20 | 20 | 0 | 46 | 🦀🦀❌🦀🚧🦀❌❌❌🦀🦀✅🦀❌❌❌🦀❌✅🦀❌❌❌❌❌✅❌❌🦀🦀❌✅✅🦀🦀🦀🦀🦀🦀❌🦀🦀🦀❌❌❌ |
-| schemastore/n* | 2 | 0 | 2 | 0 | 0 | 8 | 2 | 1 | 15 | 🤯❌🦀🚧✅🚧🦀🦀🦀🦀🦀❌🦀🦀✅ |
+| schemastore/l* | 1 | 1 | 3 | 1 | 0 | 14 | 3 | 0 | 23 | 🦀❌🦀🦀🦀🦀🦀🦀❌🦀🦀🚧🚧🙈🦀🦀🦀❌✅🦀🦀🚧🤪 |
+| schemastore/m* | 5 | 0 | 1 | 0 | 0 | 19 | 21 | 0 | 46 | 🦀🦀❌🦀🚧🦀❌❌❌🦀🦀✅🦀❌❌❌🦀❌✅🦀❌❌❌❌❌✅❌❌🦀🦀❌✅✅🦀🦀❌🦀🦀🦀❌🦀🦀🦀❌❌❌ |
+| schemastore/n* | 1 | 0 | 2 | 0 | 0 | 9 | 2 | 1 | 15 | 🤯❌🦀🚧✅🚧🦀🦀🦀🦀🦀❌🦀🦀🦀 |
 | schemastore/o* | 7 | 0 | 1 | 0 | 0 | 2 | 3 | 2 | 15 | ✅❌✅❌🤯🤯🦀✅✅🚧🦀✅✅✅❌ |
 | schemastore/p* | 3 | 2 | 2 | 0 | 0 | 19 | 19 | 4 | 49 | ❌❌🦀🦀🙈🙈🦀🦀✅🚧❌🦀🦀❌✅🦀❌🤯🦀🦀🤯🦀❌🦀🦀🦀❌❌❌❌❌❌✅❌❌❌🦀🦀🦀🦀🚧❌🤯❌🦀🦀🤯❌❌ |
 | schemastore/q* | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 4 | 🦀🦀🦀🦀 |
@@ -520,7 +520,7 @@ Per group:
 | schemastore/x* | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 🦀 |
 | schemastore/y* | 1 | 0 | 0 | 0 | 0 | 2 | 1 | 0 | 4 | 🦀🦀✅❌ |
 | schemastore/z* | 0 | 0 | 0 | 0 | 0 | 1 | 5 | 0 | 6 | ❌❌❌🦀❌❌ |
-| **Total** | **91** | **12** | **29** | **4** | **0** | **376** | **222** | **35** | **769** |  |
+| **Total** | **90** | **12** | **30** | **4** | **0** | **377** | **223** | **35** | **771** |  |
 
 ### Failures
 
@@ -569,9 +569,9 @@ Per group:
 - `schemastore/unist.json::JSON schema for unist syntax trees (7)` — `exceeded 60 s or 8 GiB of memory; the generator process was killed`
 - `schemastore/web-types.json::JSON schema for Web-Types (7)` — `exceeded 60 s or 8 GiB of memory; the generator process was killed`
 
-#### ❌ `generation_error` (222)
+#### ❌ `generation_error` (223)
 
-53 distinct first-line errors; most common:
+54 distinct first-line errors; most common:
 
 - **69×** `schema at index 0: allOf subschema at index 0 is not object-like (need type "object" or non-empty properties)`
 - **39×** `schema at index 0: root schema must have type "object" and non-empty properties`
@@ -631,17 +631,17 @@ Per group:
 - `schemastore/compilerconfig.json::compilerconfig (7)` — `schema at index 0: root schema must have type "object" and non-empty properties`
 - `schemastore/compilerdefaults.json::compilerdefaults (7)` — `schema at index 0: allOf subschema at index 0 is not object-like (need type "object" or non-empty properties)`
 - `schemastore/complexipy.json::complexipy (7)` — `schema at index 0: allOf subschema at index 0 is not object-like (need type "object" or non-empty properties)`
-- … and 172 more
+- … and 173 more
 
-#### 🦀 `compile_fail` (376)
+#### 🦀 `compile_fail` (377)
 
-152 distinct first-line errors; most common:
+151 distinct first-line errors; most common:
 
-- **110×** `error[E0585]: found a documentation comment that doesn't document anything`
-- **43×** `error[E0277]: the trait bound 'Value: ToJsonSchema' is not satisfied`
+- **111×** `error[E0585]: found a documentation comment that doesn't document anything`
+- **44×** `error[E0277]: the trait bound 'Value: ToJsonSchema' is not satisfied`
 - **33×** `error[E0428]: the name 'LocalizedTextDefOneOf' is defined multiple times`
 - **9×** `error[E0425]: cannot find type 'LocalizedTextDefVariant1' in this scope`
-- **8×** `error[E0425]: cannot find type 'OptConfig' in this scope`
+- **8×** `error[E0308]: mismatched types`
 
 Per group:
 
@@ -695,7 +695,7 @@ Per group:
 - `schemastore/aiproj-1.12.json::aiproj (7)` — `error[E0585]: found a documentation comment that doesn't document anything`
 - `schemastore/aiproj-1.2.json::aiproj (7)` — `error[E0585]: found a documentation comment that doesn't document anything`
 - `schemastore/aiproj-1.3.json::aiproj (7)` — `error[E0585]: found a documentation comment that doesn't document anything`
-- … and 326 more
+- … and 327 more
 
 #### 🤪 `mixed` (4)
 
@@ -708,9 +708,9 @@ Per group:
 - `schemastore/luaurc.json::luaurc (7)` — `test/luaurc/luaurc.json: unknown field 'aliases', expected one of 'globals', 'languageMode', 'lint', 'lintErrors', 'typeErrors'`
   - cases: test/luaurc/luaurc.json (rejected), negative_test/luaurc/invalid-global.json (accepted)
 
-#### 🚧 `false_reject` (29)
+#### 🚧 `false_reject` (30)
 
-29 distinct first-line errors; most common:
+30 distinct first-line errors; most common:
 
 - **1×** `test/agripparc-1.3/complete-js-agripparc.json: unknown field 'reactNative', expected one of '$schema', 'allowOutsideBase', 'baseDir', 'children', 'debug', 'decl…`
 - **1×** `test/agripparc-1.4/complete-js-agripparc.json: unknown field 'reactNative', expected one of '$schema', 'allowOutsideBase', 'baseDir', 'children', 'debug', 'decl…`
@@ -758,6 +758,8 @@ Per group:
   - cases: test/drupal-services/drupal-services.yml (rejected)
 - `schemastore/glamour-style.json::Glamour style (7)` — `test/glamour-style/glamour-style.json: unknown field '_metadata', expected one of '$schema', 'block_quote', 'code', 'code_block', 'definition_description', 'def…`
   - cases: test/glamour-style/glamour-style.json (rejected)
+- `schemastore/lintstagedrc.schema.json::lintstagedrc.schema (7)` — `test/lintstagedrc.schema/advanced.json: invalid value: map, expected map with a single key`
+  - cases: test/lintstagedrc.schema/advanced.json (rejected), test/lintstagedrc.schema/basic.json (rejected)
 - `schemastore/linutil-tab-data.json::tab data (7)` — `test/linutil-tab-data/one-tab.json: unknown field 'command_exists', expected 'environment' or 'file'`
   - cases: test/linutil-tab-data/one-tab.json (rejected)
 - `schemastore/lsd-icons.json::lsd icons.yaml (7)` — `test/lsd-icons/icons.yaml: unknown field 'extension', expected 'filetype'`
