@@ -83,10 +83,9 @@ checklist; keep doing that.
 - Generator pins are bumped by hand, when Adam asks, with the
   `check-new-versions` skill; Dependabot doesn't watch the tools under test.
 - `.github/`: Dependabot bumps the `suite` submodule weekly, `schemastore`
-  quarterly, and the harness's own dependencies; `results.yml` plans which
-  generators a PR changed, reruns each as its own matrix job, and one final
-  job renders and commits the results; `ci.yml` checks that stored results
-  are current. Needs a `RESULTS_TOKEN` secret on GitHub.
+  quarterly, and the harness's own dependencies; a submodule bump is
+  processed by hand like a tool bump (rerun every generator, commit the
+  results). `ci.yml` checks that stored results are current.
 
 ## Working style
 

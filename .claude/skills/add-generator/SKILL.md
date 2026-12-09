@@ -152,8 +152,7 @@ deviations), it's the harness or a documented policy.
   root naming, what was stripped, batch deps, quirks found.
 - Append the tool to the Generators section of the root README.md.
 - Add a row for the tool to the pin table in
-  `.claude/skills/check-new-versions/SKILL.md`. Every generator with a Rust
-  crate gets a `workspaces` line in `.github/workflows/results.yml`.
+  `.claude/skills/check-new-versions/SKILL.md`.
 - Commit `generators/<name>/`, `results/<id>/`, `RESULTS.md`, README.md.
   Never commit `node_modules/` or anything under `target/`.
 - If the tool exposed a harness limitation, fix the harness in its own

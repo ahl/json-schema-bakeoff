@@ -3,9 +3,9 @@
 # before it lands. Dependabot covers what isn't under test.
 version: 2
 updates:
-  # The test suite and SchemaStore, both submodules. A bump reruns every
-  # generator; the cache means only groups whose schema or cases changed are
-  # recomputed. The suite moves slowly and its groups are small, so it is
+  # The test suite and SchemaStore, both submodules. A bump is processed by
+  # hand: check out the PR, rerun every generator, commit the results; the
+  # cache means only groups whose schema or cases changed are recomputed. The suite moves slowly and its groups are small, so it is
   # checked weekly.
   - package-ecosystem: gitsubmodule
     directory: "/"
@@ -15,7 +15,7 @@ updates:
       - dependency-name: suite
 
   # SchemaStore changes daily, and a bump recomputes every schema it touched
-  # for every generator, which is hours of runner time. Quarterly is plenty.
+  # for every generator, which can take hours. Quarterly is plenty.
   # Dependabot wants each entry's ecosystem, directory and target branch to
   # be unique, so this one names the branch.
   - package-ecosystem: gitsubmodule

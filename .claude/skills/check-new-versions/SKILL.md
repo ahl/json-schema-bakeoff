@@ -49,12 +49,12 @@ right.
 - Rust: edit the exact pin (`=X.Y.Z`) in Cargo.toml, then
   `cargo update -p <crate>` in the generator directory. Check the crate's
   `rust-version`: a newer toolchain means updating the `cargo +<ver>`
-  in `generator.toml` and the toolchain in `.github/workflows/results.yml`.
+  in `generator.toml`.
 - Node: set the exact version in package.json and `npm install` in the
   directory so package-lock.json moves with it.
 - Go: `GOWORK=off go get <module>@vX.Y.Z && GOWORK=off go mod tidy`. If the
-  module raised the `go` directive, the CI Go version in
-  `.github/workflows/results.yml` must be at least that.
+  module raised the `go` directive, local Go must be at least that; the
+  commands run with `GOTOOLCHAIN=local` and fail rather than download one.
 
 `version` reads the pin from the lockfile, so nothing else names the
 version, except prose: check the generator's README and `generator.toml`
